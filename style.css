@@ -109,18 +109,20 @@ body {
   opacity: 0.035;
 }
 
-/* --- Fullscreen Canvas Background (Anti-Gravity Prism) --- */
+/* --- Fullscreen Canvas Background (Animated Moving Particles) --- */
 #gl-canvas {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
   pointer-events: none;
-  opacity: 0.25;
-  transition: opacity 0.3s ease;
+  opacity: 0.9;
+  transition: opacity 0.4s ease;
 }
 
 [data-theme="light"] #gl-canvas {
-  opacity: 0.12;
+  opacity: 0.75;
 }
 
 /* --- Blueprint Rail Structures --- */
@@ -693,205 +695,178 @@ body:not(.sound-muted) .eq-bar:nth-child(3) {
   color: var(--accent-cyan);
 }
 
-/* --- Terminal Console Module --- */
-.terminal-module-wrap {
-  border-color: var(--border);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
-  transition: all 0.3s ease;
-}
-
-.terminal-module-wrap:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), 0 0 16px rgba(var(--accent-cyan-rgb), 0.15);
-}
-
-.console-box {
-  background: rgba(10, 10, 15, 0.92);
-  border-radius: 10px;
+/* --- Live Status & Focus Hub Card --- */
+.status-hub-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
   display: flex;
   flex-direction: column;
-  height: 225px;
-  overflow: hidden;
+  gap: 0.85rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
   position: relative;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
 }
 
-[data-theme="light"] .console-box {
-  background: rgba(248, 250, 252, 0.94);
+.status-hub-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #10b981, var(--accent-cyan), var(--accent-orchid));
+  opacity: 0.85;
 }
 
-.console-header {
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid var(--border);
-  padding: 0.45rem 0.75rem;
+.status-hub-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), 0 0 16px rgba(var(--accent-cyan-rgb), 0.15);
+}
+
+.status-hub-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-}
-
-[data-theme="light"] .console-header {
-  background: rgba(0, 0, 0, 0.03);
-}
-
-.console-dots {
-  display: flex;
-  gap: 5px;
   align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
-.console-dot-red, .console-dot-yellow, .console-dot-green {
-  width: 8px;
-  height: 8px;
+.status-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 0.25rem 0.6rem;
+  border-radius: 100px;
+}
+
+.live-beacon-pulse {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  display: inline-block;
-  cursor: pointer;
-  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s;
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: beaconPing 2s infinite ease-in-out;
 }
 
-.console-dot-red { background-color: #ef4444; }
-.console-dot-yellow { background-color: #f59e0b; }
-.console-dot-green { background-color: #10b981; }
+@keyframes beaconPing {
+  0% { transform: scale(0.9); box-shadow: 0 0 4px #10b981; }
+  50% { transform: scale(1.25); box-shadow: 0 0 12px #10b981, 0 0 20px rgba(16, 185, 129, 0.4); }
+  100% { transform: scale(0.9); box-shadow: 0 0 4px #10b981; }
+}
 
-.console-dot-red:hover { transform: scale(1.25); box-shadow: 0 0 8px #ef4444; }
-.console-dot-yellow:hover { transform: scale(1.25); box-shadow: 0 0 8px #f59e0b; }
-.console-dot-green:hover { transform: scale(1.25); box-shadow: 0 0 8px #10b981; }
+.status-hub-title {
+  font-size: 0.63rem;
+  font-weight: 700;
+  color: #10b981;
+  letter-spacing: 0.06em;
+}
 
-.console-header-center {
-  display: flex;
+.location-pill {
+  font-size: 0.63rem;
+  color: var(--text-muted);
+  display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
+  opacity: 0.9;
+}
+
+.location-pill i {
+  color: var(--accent-cyan);
+}
+
+.status-hub-body {
+  display: flex;
+  flex-direction: column;
   gap: 0.35rem;
 }
 
-.console-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #10b981;
-  box-shadow: 0 0 6px #10b981;
-  animation: statusBlink 2s infinite ease-in-out;
-}
-
-.console-title {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.console-header-badge {
-  font-size: 0.58rem;
+.status-hub-role {
+  font-size: 0.88rem;
   font-weight: 700;
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  padding: 1px 5px;
-  border-radius: 3px;
-  letter-spacing: 0.05em;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
 }
 
-.console-body {
-  flex: 1;
-  padding: 0.65rem 0.75rem;
-  overflow-y: auto;
-  font-size: 0.7rem;
+.status-hub-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
   line-height: 1.5;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+  margin: 0;
 }
 
-.console-body::-webkit-scrollbar {
-  width: 4px;
-}
-.console-body::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 2px;
-}
-
-.console-line {
-  word-break: break-word;
-  white-space: pre-wrap;
-}
-
-.console-quick-cmds {
+.status-tech-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  padding: 0.4rem 0.65rem;
-  background: rgba(255, 255, 255, 0.02);
-  border-top: 1px solid var(--border);
+  gap: 0.35rem;
+  margin-top: 0.15rem;
 }
 
-[data-theme="light"] .console-quick-cmds {
-  background: rgba(0, 0, 0, 0.02);
-}
-
-.cmd-pill {
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  padding: 2px 7px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text-muted);
-  cursor: pointer;
+.hub-tech-chip {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.55rem;
+  background: rgba(255, 102, 0, 0.08);
+  border: 1px solid rgba(255, 102, 0, 0.2);
+  color: var(--accent-cyan);
+  border-radius: 100px;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  gap: 0.3rem;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
   user-select: none;
+  cursor: pointer;
 }
 
-.cmd-pill i {
-  font-size: 0.58rem;
-  opacity: 0.8;
-}
-
-.cmd-pill:hover {
+.hub-tech-chip:hover {
+  background: rgba(255, 102, 0, 0.2);
   border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-  background: rgba(var(--accent-cyan-rgb), 0.1);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(var(--accent-cyan-rgb), 0.25);
+  box-shadow: 0 0 10px rgba(255, 102, 0, 0.3);
+  transform: translateY(-1.5px);
 }
 
-.console-input-row {
-  display: flex;
-  align-items: center;
+.status-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.45rem;
-  padding: 0.45rem 0.75rem;
-  background: rgba(0, 0, 0, 0.5);
+  padding-top: 0.65rem;
   border-top: 1px solid var(--border);
+  margin-top: 0.15rem;
 }
 
-[data-theme="light"] .console-input-row {
-  background: rgba(0, 0, 0, 0.04);
+.metric-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.25rem;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
-.console-prompt {
-  font-size: 0.68rem;
+.metric-box:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-cyan);
+}
+
+.metric-val {
+  font-size: 0.95rem;
   font-weight: 700;
-  flex-shrink: 0;
-  color: #10b981;
+  line-height: 1.2;
 }
 
-.console-input {
-  background: none;
-  border: none;
-  color: var(--foreground);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  outline: none;
-  width: 100%;
-}
-
-.console-input::placeholder {
+.metric-lbl {
+  font-size: 0.52rem;
   color: var(--text-muted);
-  opacity: 0.6;
+  letter-spacing: 0.05em;
+  margin-top: 0.2rem;
+  opacity: 0.85;
 }
 
 /* --- GitHub Contributions Module & Animated Matrix --- */
@@ -1068,16 +1043,6 @@ body:not(.sound-muted) .eq-bar:nth-child(3) {
   100% { opacity: 0.5; transform: scale(1); }
 }
 
-/* Background Canvas (Anti-Gravity Prism Sphere) */
-#gl-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: -1;
-}
-
 .github-chart-footer {
   display: flex;
   justify-content: space-between;
@@ -1212,16 +1177,64 @@ body:not(.sound-muted) .eq-bar:nth-child(3) {
   background-color: var(--card);
   color: var(--text-secondary);
   border-radius: 6px;
-  transition: all 0.2s;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  text-decoration: none;
 }
 
-.social-pill:hover {
-  background-color: rgba(255, 255, 255, 0.03);
-  color: var(--foreground);
-  border-color: var(--accent-cyan);
+/* Original Brand Colors on Hover */
+
+/* 1. GitHub: Classic Dark/Charcoal Brand Color */
+.social-pill-github:hover,
+.social-pill[href*="github"]:hover {
+  background-color: #24292f !important;
+  color: #ffffff !important;
+  border-color: #57606a !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+.social-pill-github:hover i,
+.social-pill[href*="github"]:hover i {
+  color: #ffffff !important;
+}
+
+/* 2. LinkedIn: Official LinkedIn Blue (#0a66c2) */
+.social-pill-linkedin:hover,
+.social-pill[href*="linkedin"]:hover {
+  background-color: #0a66c2 !important;
+  color: #ffffff !important;
+  border-color: #0a66c2 !important;
+  box-shadow: 0 4px 16px rgba(10, 102, 194, 0.45);
+  transform: translateY(-2px);
+}
+.social-pill-linkedin:hover i,
+.social-pill[href*="linkedin"]:hover i {
+  color: #ffffff !important;
+}
+
+/* 3. Call / Phone: Official Vibrant Phone Green (#16a34a) */
+.social-pill-call:hover,
+.social-pill[href*="tel"]:hover {
+  background-color: #16a34a !important;
+  color: #ffffff !important;
+  border-color: #16a34a !important;
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.45);
+  transform: translateY(-2px);
+}
+.social-pill-call:hover i,
+.social-pill[href*="tel"]:hover i {
+  color: #ffffff !important;
+}
+
+/* Header GitHub Handle Original Hover */
+.profile-github-handle:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+[data-theme="light"] .profile-github-handle:hover {
+  color: #24292f !important;
 }
 
 /* --- Projects Blueprint Grid --- */

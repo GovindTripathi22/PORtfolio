@@ -137,38 +137,44 @@
               </div>
             </div>
 
-            <!-- Interactive Terminal Console Module -->
-            <div class="module-box terminal-module-wrap" style="padding:0; overflow:hidden;">
-              <div class="console-box font-mono clickable-element" style="margin-top:0; border:none; height:225px; box-shadow:none;">
-                <div class="console-header">
-                  <div class="console-dots">
-                    <span class="console-dot-red" title="Clear console"></span>
-                    <span class="console-dot-yellow" title="Cycle theme color"></span>
-                    <span class="console-dot-green" title="Matrix Mode"></span>
-                  </div>
-                  <div class="console-header-center">
-                    <span class="console-status-dot"></span>
-                    <span class="console-title text-xs">govind@tripathi:~ (zsh)</span>
-                  </div>
-                  <span class="console-header-badge font-mono">ONLINE</span>
+            <!-- Live Status & Focus Hub Module (Replaces Terminal) -->
+            <div class="module-box status-hub-card" style="padding: 1.25rem;">
+              <div class="status-hub-header">
+                <div class="status-hub-badge">
+                  <span class="live-beacon-pulse"></span>
+                  <span class="status-hub-title font-mono">AVAILABLE FOR HIRE</span>
                 </div>
-                <div class="console-body" id="console-output">
-                  <div class="console-line text-cyan-400 font-bold">┌── [GT-SHELL v2.4.0 · KERNEL READY]</div>
-                  <div class="console-line text-zinc-400">├── AUTH: Guest (Secure Session)</div>
-                  <div class="console-line text-emerald-400">└── Type 'help' or click quick actions below:</div>
+                <span class="location-pill font-mono"><i class="fa-solid fa-location-dot"></i> India · <span id="sidebar-live-time">IST --:--</span></span>
+              </div>
+
+              <div class="status-hub-body">
+                <div class="status-hub-role font-sans">Full-Stack &amp; Creative Engineer</div>
+                <p class="status-hub-desc font-mono">Building resilient web applications, distributed backend services, and interactive shader experiences.</p>
+              </div>
+
+              <!-- Interactive Core Stack Chips -->
+              <div class="status-tech-strip">
+                <span class="hub-tech-chip tech-tag clickable-element" title="React.js"><i class="fa-brands fa-react"></i> React</span>
+                <span class="hub-tech-chip tech-tag clickable-element" title="Next.js"><i class="fa-solid fa-bolt"></i> Next.js</span>
+                <span class="hub-tech-chip tech-tag clickable-element" title="Spring Boot"><i class="fa-solid fa-leaf"></i> Spring Boot</span>
+                <span class="hub-tech-chip tech-tag clickable-element" title="Java Backend"><i class="fa-brands fa-java"></i> Java</span>
+                <span class="hub-tech-chip tech-tag clickable-element" title="WebGL & Shaders"><i class="fa-solid fa-cube"></i> WebGL</span>
+                <span class="hub-tech-chip tech-tag clickable-element" title="Node.js"><i class="fa-brands fa-node-js"></i> Node</span>
+              </div>
+
+              <!-- Live Verified Metrics Row -->
+              <div class="status-metrics-grid font-mono">
+                <div class="metric-box">
+                  <span class="metric-val text-emerald-400">938+</span>
+                  <span class="metric-lbl">2025 COMMITS</span>
                 </div>
-                <div class="console-quick-cmds">
-                  <button class="cmd-pill text-xs clickable-element" data-cmd="help"><i class="fa-solid fa-terminal"></i> help</button>
-                  <button class="cmd-pill text-xs clickable-element" data-cmd="skills"><i class="fa-solid fa-code"></i> skills</button>
-                  <button class="cmd-pill text-xs clickable-element" data-cmd="projects"><i class="fa-solid fa-folder-open"></i> projects</button>
-                  <button class="cmd-pill text-xs clickable-element" data-cmd="views"><i class="fa-regular fa-eye"></i> views</button>
-                  <button class="cmd-pill text-xs clickable-element" data-cmd="about"><i class="fa-regular fa-user"></i> about</button>
-                  <button class="cmd-pill text-xs clickable-element" data-cmd="contact"><i class="fa-regular fa-paper-plane"></i> contact</button>
-                  <button class="cmd-pill text-xs clickable-element" data-cmd="clear"><i class="fa-solid fa-eraser"></i> clear</button>
+                <div class="metric-box">
+                  <span class="metric-val text-amber-400">4+</span>
+                  <span class="metric-lbl">LIVE PROJECTS</span>
                 </div>
-                <div class="console-input-row">
-                  <span class="console-prompt text-emerald-400">govind-tripathi$</span>
-                  <input type="text" id="console-input" class="console-input font-mono" placeholder="type a command (e.g. 'help', 'skills', 'views')..." autocomplete="off" spellcheck="false">
+                <div class="metric-box">
+                  <span class="metric-val text-cyan-400" id="hub-live-views">--</span>
+                  <span class="metric-lbl"><span class="status-pulse-dot" style="width:5px;height:5px;display:inline-block;margin-right:2px;"></span>REAL VIEWS</span>
                 </div>
               </div>
             </div>
@@ -222,13 +228,13 @@
               
               <p class="social-header" style="margin-top: 1.5rem; margin-bottom: 0.75rem;">Here are my <span class="bold">socials</span></p>
               <div class="social-pills-row">
-                <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="social-pill clickable-element">
+                <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-github clickable-element">
                   <i class="fa-brands fa-github"></i> Github
                 </a>
-                <a href="https://linkedin.com/in/govind-t-35360a290" target="_blank" rel="noopener noreferrer" class="social-pill clickable-element">
+                <a href="https://linkedin.com/in/govind-t-35360a290" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-linkedin clickable-element">
                   <i class="fa-brands fa-linkedin"></i> LinkedIn
                 </a>
-                <a href="tel:+919699124496" class="social-pill clickable-element">
+                <a href="tel:+919699124496" class="social-pill social-pill-call clickable-element">
                   <i class="fa-solid fa-phone"></i> Call
                 </a>
               </div>

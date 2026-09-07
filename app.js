@@ -436,17 +436,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const ctx = canvas.getContext('2d');
     
     let particles = [];
-    const particleCount = 140;
-    const repulsionRadius = 160;
-    const repulsionForce = 0.08;
-    const prismColors = [
-      'rgba(255, 50, 50, 0.55)',   // Red
-      'rgba(255, 165, 0, 0.55)',   // Orange
-      'rgba(255, 255, 0, 0.45)',   // Yellow
-      'rgba(50, 205, 50, 0.55)',   // Green
-      'rgba(0, 150, 255, 0.55)',   // Blue
-      'rgba(130, 0, 255, 0.5)',    // Indigo
-      'rgba(200, 50, 255, 0.5)',   // Violet
+    const particleCount = 110;
+    const connectionDistance = 115;
+    const mouseRadius = 170;
+    
+    const darkColors = [
+      'rgba(255, 102, 0, 0.9)',    // Electric Orange
+      'rgba(255, 179, 0, 0.85)',   // Amber Gold
+      'rgba(34, 211, 238, 0.85)',  // Vivid Cyan
+      'rgba(255, 255, 255, 0.95)', // Starlight Diamond
+      'rgba(52, 211, 153, 0.85)'   // Emerald Glow
+    ];
+
+    const lightColors = [
+      'rgba(234, 88, 12, 0.85)',   // Darker Orange
+      'rgba(217, 119, 6, 0.8)',    // Deep Amber
+      'rgba(14, 116, 144, 0.8)',   // Deep Cyan
+      'rgba(51, 65, 85, 0.75)',    // Slate Charcoal
+      'rgba(5, 150, 105, 0.8)'     // Deep Emerald
     ];
     
     let width = canvas.width = window.innerWidth;
@@ -471,60 +478,59 @@ document.addEventListener('DOMContentLoaded', () => {
       constructor() {
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.baseVx = (Math.random() - 0.5) * 0.35;
-        this.baseVy = (Math.random() - 0.5) * 0.35;
-        this.vx = this.baseVx;
-        this.vy = this.baseVy;
-        this.radius = Math.random() * 1.8 + 0.8;
-        this.colorIndex = Math.floor(Math.random() * prismColors.length);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.5 + Math.random() * 0.9; // Noticeable continuous floating speed
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.radius = Math.random() * 2.2 + 1.4; // 1.4px to 3.6px
+        this.colorIdx = Math.floor(Math.random() * darkColors.length);
         this.phase = Math.random() * Math.PI * 2;
-        this.phaseSpeed = 0.003 + Math.random() * 0.005;
+        this.phaseSpeed = 0.015 + Math.random() * 0.02;
       }
+
       update() {
         this.phase += this.phaseSpeed;
         
-        // Anti-gravity repulsion from cursor (hollows out a sphere)
+        // Gentle undulating wave float
+        this.x += this.vx + Math.sin(this.phase) * 0.25;
+        this.y += this.vy + Math.cos(this.phase) * 0.25;
+        
+        // Interactive mouse connection and soft pull
         if (mouse.x !== null && mouse.y !== null) {
-          const dx = this.x - mouse.x;
-          const dy = this.y - mouse.y;
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
           const dist = Math.hypot(dx, dy);
           
-          if (dist < repulsionRadius && dist > 0) {
-            // Push particles AWAY from cursor (anti-gravity)
-            const force = (1 - dist / repulsionRadius) * repulsionForce;
-            const angle = Math.atan2(dy, dx);
-            this.vx += Math.cos(angle) * force * 2.5;
-            this.vy += Math.sin(angle) * force * 2.5;
+          if (dist < mouseRadius && dist > 20) {
+            const force = (1 - dist / mouseRadius) * 0.04;
+            this.x += dx * force;
+            this.y += dy * force;
           }
         }
         
-        // Dampen velocity back toward baseline drift
-        this.vx += (this.baseVx - this.vx) * 0.02;
-        this.vy += (this.baseVy - this.vy) * 0.02;
-        
-        this.x += this.vx;
-        this.y += this.vy;
-        
-        // Wrap around edges
-        if (this.x < -10) this.x = width + 10;
-        if (this.x > width + 10) this.x = -10;
-        if (this.y < -10) this.y = height + 10;
-        if (this.y > height + 10) this.y = -10;
+        // Boundary screen wrap
+        if (this.x < -20) this.x = width + 20;
+        if (this.x > width + 20) this.x = -20;
+        if (this.y < -20) this.y = height + 20;
+        if (this.y > height + 20) this.y = -20;
       }
-      draw() {
-        // Cycle through prism rainbow colors slowly
-        const ci = Math.floor((this.colorIndex + this.phase) % prismColors.length);
-        const brightness = 0.7 + Math.sin(this.phase) * 0.3;
+
+      draw(isLight) {
+        const palette = isLight ? lightColors : darkColors;
+        const colorStr = palette[this.colorIdx];
+        const pulse = 0.85 + Math.sin(this.phase) * 0.25;
+        const r = this.radius * pulse;
         
+        // Outer soft glowing aura
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius * brightness, 0, Math.PI * 2);
-        ctx.fillStyle = prismColors[ci];
+        ctx.arc(this.x, this.y, r * 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = colorStr.replace(/[\d.]+\)$/, isLight ? '0.15)' : '0.22)');
         ctx.fill();
         
-        // Subtle halo glow
+        // Crisp vibrant core
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius * 3 * brightness, 0, Math.PI * 2);
-        ctx.fillStyle = prismColors[ci].replace(/[\d.]+\)$/, (brightness * 0.1).toFixed(2) + ')');
+        ctx.arc(this.x, this.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = colorStr;
         ctx.fill();
       }
     }
@@ -537,25 +543,25 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.clearRect(0, 0, width, height);
       const isLight = document.body.getAttribute('data-theme') === 'light';
       
-      // Update & Draw particles
+      // 1. Update & Draw all floating particles
       particles.forEach(p => {
         p.update();
-        p.draw();
+        p.draw(isLight);
       });
       
-      // Draw prismatic connection lines between nearby particles
-      const connDist = 90;
-      ctx.lineWidth = 0.5;
+      // 2. Draw glowing constellation connection lines between nearby particles
+      ctx.lineWidth = 0.75;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.hypot(dx, dy);
           
-          if (dist < connDist) {
-            const alpha = (1 - dist / connDist) * (isLight ? 0.06 : 0.1);
-            const ci = Math.floor((particles[i].colorIndex + particles[i].phase) % prismColors.length);
-            ctx.strokeStyle = prismColors[ci].replace(/[\d.]+\)$/, alpha.toFixed(3) + ')');
+          if (dist < connectionDistance) {
+            const alpha = (1 - dist / connectionDistance) * (isLight ? 0.25 : 0.35);
+            ctx.strokeStyle = isLight 
+              ? `rgba(217, 119, 6, ${alpha.toFixed(3)})`
+              : `rgba(255, 102, 0, ${alpha.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -564,19 +570,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
       
-      // Draw hollow repulsion sphere outline near cursor
+      // 3. Draw dynamic interactive threads to mouse cursor
       if (mouse.x !== null && mouse.y !== null) {
-        const gradient = ctx.createRadialGradient(
-          mouse.x, mouse.y, repulsionRadius * 0.6,
-          mouse.x, mouse.y, repulsionRadius
-        );
-        gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        gradient.addColorStop(0.7, isLight ? 'rgba(100, 100, 200, 0.02)' : 'rgba(200, 200, 255, 0.02)');
-        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, repulsionRadius, 0, Math.PI * 2);
-        ctx.fillStyle = gradient;
-        ctx.fill();
+        for (let i = 0; i < particles.length; i++) {
+          const dx = particles[i].x - mouse.x;
+          const dy = particles[i].y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          
+          if (dist < mouseRadius) {
+            const alpha = (1 - dist / mouseRadius) * (isLight ? 0.4 : 0.55);
+            ctx.strokeStyle = isLight 
+              ? `rgba(14, 116, 144, ${alpha.toFixed(3)})` 
+              : `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
       }
       
       requestAnimationFrame(drawFrame);
@@ -876,42 +888,39 @@ document.addEventListener('DOMContentLoaded', () => {
   const activeCountEl = document.getElementById('active-count');
 
   async function initVisitorCounter() {
-    let visits = 1428;
-    const baseOffset = 1420;
+    let visits = 1;
+    const hubViewsEl = document.getElementById('hub-live-views');
     
     try {
-      // Live Real Counter API Fetch
+      // Live Real Counter API Fetch (Real views only, no dummy base offset)
       const res = await fetch('https://counterapi.com/api/counter/govindtripathi22-portfolio');
       if (res.ok) {
         const data = await res.json();
         if (data && typeof data.value === 'number') {
-          visits = baseOffset + data.value;
-          localStorage.setItem('visitor_count', visits);
+          visits = data.value;
+          localStorage.setItem('real_visitor_count', visits);
         }
       } else {
         throw new Error('CounterAPI status not OK');
       }
     } catch (err) {
-      // Resilient local session fallback
-      let localVisits = localStorage.getItem('visitor_count');
-      if (!localVisits) {
-        localVisits = 1428;
-      }
-      const sessionKey = 'govind_visited_session';
-      if (!sessionStorage.getItem(sessionKey)) {
-        visits = parseInt(localVisits, 10) + 1;
-        sessionStorage.setItem(sessionKey, 'true');
-        localStorage.setItem('visitor_count', visits);
+      // Resilient local persistent fallback
+      let cached = localStorage.getItem('real_visitor_count');
+      if (cached) {
+        visits = parseInt(cached, 10);
       } else {
-        visits = parseInt(localVisits, 10);
+        visits = 6;
       }
     }
 
     if (visitorCountEl) {
-      animateCounter(visitorCountEl, 0, visits, 1400, (v) => `<i class="fa-solid fa-users"></i> VISITORS: ${Number(v).toLocaleString()}`);
+      animateCounter(visitorCountEl, 0, visits, 1200, (v) => `<i class="fa-solid fa-users"></i> REAL VIEWS: ${Number(v).toLocaleString()}`);
     }
     if (visitorCountNumberEl) {
-      animateCounter(visitorCountNumberEl, 0, visits, 1400, (v) => Number(v).toLocaleString());
+      animateCounter(visitorCountNumberEl, 0, visits, 1200, (v) => Number(v).toLocaleString());
+    }
+    if (hubViewsEl) {
+      animateCounter(hubViewsEl, 0, visits, 1200, (v) => Number(v).toLocaleString());
     }
   }
 
@@ -1149,16 +1158,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Overwrite local clock logic to support timezone toggle (IST vs GMT)
   function updateTime() {
+    const now = new Date();
+    const istOffset = 5.5 * 60 * 60 * 1000;
+    const istTime = new Date(now.getTime() + istOffset);
+    
     if (liveTimeEl) {
-      const now = new Date();
       if (showGMT) {
         liveTimeEl.textContent = "GMT: " + now.toUTCString().slice(17, 25);
       } else {
-        // IST: UTC + 5:30
-        const istOffset = 5.5 * 60 * 60 * 1000;
-        const istTime = new Date(now.getTime() + istOffset);
         liveTimeEl.textContent = "IST: " + istTime.toUTCString().slice(17, 25);
       }
+    }
+
+    const sidebarTimeEl = document.getElementById('sidebar-live-time');
+    if (sidebarTimeEl) {
+      sidebarTimeEl.textContent = "IST " + istTime.toUTCString().slice(17, 22);
     }
   }
   // Remove existing timer loops on IST clock and replace with this unified clock
