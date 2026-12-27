@@ -122,21 +122,28 @@
       </div>
 
       <div class="inspector-row">
-        <span class="inspector-label font-mono">Screen</span>
+        <span class="inspector-label font-mono">Apps</span>
         <div class="chip-bar">
-          <button class="screen-chip active clickable-element" data-screen="desktop">Code</button>
-          <button class="screen-chip clickable-element" data-screen="prismhand">01</button>
-          <button class="screen-chip clickable-element" data-screen="voyage">02</button>
-          <button class="screen-chip clickable-element" data-screen="obsidian">03</button>
-          <button class="screen-chip clickable-element" data-screen="ocms">04</button>
+          <button class="screen-chip active clickable-element" data-screen="editor">Code</button>
+          <button class="screen-chip clickable-element" data-screen="terminal">Shell</button>
+          <button class="screen-chip clickable-element" data-screen="browser">Work</button>
+          <button class="screen-chip clickable-element" data-screen="notes">Notes</button>
+          <button class="screen-chip clickable-element" data-screen="settings">Prefs</button>
         </div>
       </div>
     </div>
 
+    <div class="inspector-hint font-mono" id="inspector-hint" hidden>
+      Type or click 3D keys · Drag mouse, trackpad or left dial · Drag empty space to orbit
+    </div>
+
     <div class="inspector-bar">
       <button class="inspector-toggle clickable-element" id="inspect-toggle" aria-pressed="false">
-        <i class="fa-solid fa-cube"></i>
-        <span id="inspect-toggle-label">Inspect 3D</span>
+        <i class="fa-solid fa-laptop"></i>
+        <span id="inspect-toggle-label">Use 3D Laptop</span>
+      </button>
+      <button class="inspector-close clickable-element" id="focus-screen-btn" hidden title="Zoom straight onto screen and keyboard">
+        Focus
       </button>
       <button class="inspector-close clickable-element" id="inspect-exit" hidden aria-label="Exit inspect mode">
         Done

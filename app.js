@@ -55,6 +55,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const inspectLabel = document.getElementById('inspect-toggle-label');
   const inspectorControls = document.getElementById('inspector-controls');
   const inspectExit = document.getElementById('inspect-exit');
+  const focusScreenBtn = document.getElementById('focus-screen-btn');
+  const inspectorHint = document.getElementById('inspector-hint');
   const lidSlider = document.getElementById('lid-angle-slider');
   const finishSwatches = document.querySelectorAll('.finish-swatch');
   const screenChips = document.querySelectorAll('.screen-chip');
@@ -118,10 +120,21 @@ document.addEventListener('DOMContentLoaded', () => {
     setMenuOpen(!open);
   });
 
-  // Initialize 3D Stage
+  // Initialize 3D Stage with full OS & mechanical sound callbacks
   let sceneApi = null;
   try {
-    sceneApi = initPortfolioScene({});
+    sceneApi = initPortfolioScene({
+      onKeySound: (kind) => {
+        if (kind === 'key') playTone(320 + Math.random() * 90, 0.025, 0.018);
+        else playTone(780, 0.022, 0.014);
+      },
+      onThemeChange: (theme) => applyThemeChoice(theme),
+      onFinishChange: (finish) => syncFinishSwatch(finish),
+      onOpenProject: (id) => {
+        setInspectMode(false);
+        setTimeout(() => openModal(id), 120);
+      }
+    });
   } catch (err) {
     console.warn('3D scene failed:', err);
     const fb = document.getElementById('webgl-fallback');
@@ -157,12 +170,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3D Inspector Mode
+  // 3D Inspector / Interactive Laptop Mode
   function setInspectMode(on) {
     document.body.classList.toggle('inspect-mode', on);
     inspectToggle?.setAttribute('aria-pressed', String(on));
-    if (inspectLabel) inspectLabel.textContent = on ? 'Dragging 3D' : 'Inspect 3D';
+    if (inspectLabel) inspectLabel.textContent = on ? 'Interactive' : 'Use 3D Laptop';
     if (inspectorControls) inspectorControls.hidden = !on;
+    if (focusScreenBtn) focusScreenBtn.hidden = !on;
+    if (inspectorHint) inspectorHint.hidden = !on;
     if (inspectExit) inspectExit.hidden = !on;
     if (on) setMenuOpen(false);
     if (sceneApi) sceneApi.setInspectMode(on);
@@ -170,6 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
   inspectToggle?.addEventListener('click', () => {
     setInspectMode(inspectToggle.getAttribute('aria-pressed') !== 'true');
   });
+  focusScreenBtn?.addEventListener('click', () => sceneApi?.focusLaptop?.());
   inspectExit?.addEventListener('click', () => setInspectMode(false));
 
   finishSwatches.forEach((btn) => {

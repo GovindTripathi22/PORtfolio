@@ -430,6 +430,19 @@ body.inspect-mode .chapter-rail {
   pointer-events: none;
 }
 
+.inspector-hint {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  text-align: center;
+  max-width: calc(100vw - 1.5rem);
+}
+.inspector-hint[hidden] { display: none; }
+
 .inspector-bar {
   display: flex;
   align-items: center;
