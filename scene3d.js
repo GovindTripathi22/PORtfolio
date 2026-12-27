@@ -34,21 +34,32 @@ const FINISH_PRESETS = {
     accentMetal: 0x8e929b
   },
   bronze: {
-    chassis: 0x6b5c50,
-    deck: 0x605247,
-    keycap: 0x151311,
-    well: 0x0e0c0b,
-    metalness: 0.88,
-    roughness: 0.34,
-    dial: 0x5c4f44,
-    mouse: 0x2f2a26,
-    accentMetal: 0x9c8b7c
+    chassis: 0x8f857a,
+    deck: 0x847a70,
+    keycap: 0x161412,
+    well: 0x0e0d0b,
+    metalness: 0.9,
+    roughness: 0.31,
+    dial: 0x7d746a,
+    mouse: 0x3b3632,
+    accentMetal: 0xd4c5a9
+  },
+  titanium: {
+    chassis: 0x948a7e,
+    deck: 0x887f74,
+    keycap: 0x161513,
+    well: 0x0f0e0d,
+    metalness: 0.92,
+    roughness: 0.3,
+    dial: 0x7f766b,
+    mouse: 0x45403a,
+    accentMetal: 0xd9cbb2
   }
 };
 
 // Desktop camera keyframes — calm neutral studio angles, zero edge clipping
 const KEYFRAMES = [
-  { t: 0.00, cam: [-0.35, 2.38, 8.45], target: [0.0, 0.94, 0.0], stageX: 1.30, stageRotY: -0.32, lidDeg: 105, explode: 0.0, screen: 'desktop' },
+  { t: 0.00, cam: [-0.28, 2.52, 8.85], target: [0.0, 0.92, 0.0], stageX: 1.56, stageRotY: -0.34, lidDeg: 105, explode: 0.0, screen: 'desktop' },
   { t: 0.14, cam: [0.85, 2.1, 7.25], target: [0.0, 0.92, 0.0], stageX: -1.35, stageRotY: 0.38, lidDeg: 108, explode: 0.0, screen: 'desktop' },
   { t: 0.28, cam: [-0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: 1.32, stageRotY: -0.18, lidDeg: 101, explode: 0.0, screen: 'prismhand' },
   { t: 0.42, cam: [0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: -1.32, stageRotY: 0.18, lidDeg: 101, explode: 0.0, screen: 'voyage' },
@@ -117,31 +128,32 @@ function createPlateTexture(index, title, subtitle, isLight) {
   c.height = 512;
   const ctx = c.getContext('2d');
 
-  ctx.fillStyle = isLight ? 'rgba(244, 244, 241, 0.94)' : 'rgba(19, 19, 22, 0.94)';
+  // Luxury Swiss-precision obsidian-to-pearl plate textures with hairline titanium edge
+  ctx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.96)' : 'rgba(12, 12, 14, 0.95)';
   ctx.fillRect(0, 0, 1024, 512);
 
-  ctx.strokeStyle = isLight ? 'rgba(17, 17, 19, 0.24)' : 'rgba(244, 244, 241, 0.26)';
+  ctx.strokeStyle = isLight ? 'rgba(133, 111, 76, 0.55)' : 'rgba(212, 197, 169, 0.52)';
   ctx.lineWidth = 4;
   ctx.strokeRect(20, 20, 984, 472);
 
-  // Fine architectural drafting rule
-  ctx.strokeStyle = isLight ? 'rgba(17, 17, 19, 0.08)' : 'rgba(255, 255, 255, 0.07)';
+  // Fine inner border rule
+  ctx.strokeStyle = isLight ? 'rgba(14, 14, 16, 0.08)' : 'rgba(247, 246, 242, 0.08)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(56, 138);
   ctx.lineTo(968, 138);
   ctx.stroke();
 
-  ctx.fillStyle = isLight ? 'rgba(17, 17, 19, 0.55)' : 'rgba(244, 244, 241, 0.55)';
-  ctx.font = '500 34px "JetBrains Mono", monospace';
+  ctx.fillStyle = isLight ? '#856f4c' : '#d4c5a9';
+  ctx.font = '500 32px "JetBrains Mono", monospace';
   ctx.fillText(index, 56, 98);
 
-  ctx.fillStyle = isLight ? '#111113' : '#f4f4f1';
-  ctx.font = '600 84px "Inter", system-ui, sans-serif';
+  ctx.fillStyle = isLight ? '#0e0e10' : '#f7f6f2';
+  ctx.font = '700 84px "Plus Jakarta Sans", system-ui, sans-serif';
   ctx.fillText(title, 56, 286);
 
-  ctx.fillStyle = isLight ? 'rgba(17, 17, 19, 0.68)' : 'rgba(244, 244, 241, 0.68)';
-  ctx.font = '400 34px "JetBrains Mono", monospace';
+  ctx.fillStyle = isLight ? 'rgba(14, 14, 16, 0.65)' : 'rgba(247, 246, 242, 0.66)';
+  ctx.font = '400 32px "JetBrains Mono", monospace';
   ctx.fillText(subtitle, 56, 376);
 
   const tex = new THREE.CanvasTexture(c);
@@ -179,8 +191,8 @@ export function initPortfolioScene(options = {}) {
   renderer.toneMappingExposure = 1.08;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0c0c0d);
-  scene.fog = new THREE.FogExp2(0x0c0c0d, 0.036);
+  scene.background = new THREE.Color(0x050506);
+  scene.fog = new THREE.FogExp2(0x050506, 0.032);
 
   // Neutral studio reflections for anodized aluminum
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -207,20 +219,20 @@ export function initPortfolioScene(options = {}) {
     return clamp(halfWidth / (tanHalfFov * Math.max(0.36, camera.aspect)), 6.2, 17.5);
   }
 
-  // Clean 3-point softbox lighting (neutral white + warm tungsten fill, NO neon tints)
-  const hemiLight = new THREE.HemisphereLight(0xf1f3f6, 0x1e1d1b, 0.65);
+  // Gallery softbox lighting: crisp pearl key + cool silver fill + subtle champagne-titanium rim
+  const hemiLight = new THREE.HemisphereLight(0xf7f6f2, 0x1a1917, 0.62);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-  keyLight.position.set(5.5, 9.0, 6.0);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.75);
+  keyLight.position.set(5.2, 9.2, 6.2);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xe4e8ef, 1.0);
-  fillLight.position.set(-6.5, 4.2, 2.5);
+  const fillLight = new THREE.DirectionalLight(0xe6e8ee, 1.05);
+  fillLight.position.set(-6.5, 4.4, 2.8);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xf5efe6, 1.35);
-  rimLight.position.set(0.8, 4.5, -7.2);
+  const rimLight = new THREE.DirectionalLight(0xe6d6b8, 1.75);
+  rimLight.position.set(0.9, 4.2, -6.8);
   scene.add(rimLight);
 
   // Materials
@@ -318,61 +330,81 @@ export function initPortfolioScene(options = {}) {
     sCtx.clearRect(0, 0, W, H);
 
     if (mode === 'desktop') {
-      // Calm, realistic dark graphite code editor workspace (no glowing neon wallpaper!)
-      sCtx.fillStyle = '#0e0e10';
+      // Luxury Swiss-monochrome studio wallpaper + floating obsidian editor window
+      const wall = sCtx.createRadialGradient(920, 220, 40, 640, 420, 860);
+      wall.addColorStop(0, '#2a2926');
+      wall.addColorStop(0.45, '#151518');
+      wall.addColorStop(1, '#09090b');
+      sCtx.fillStyle = wall;
       sCtx.fillRect(0, 0, W, H);
+
+      // Subtle architectural contour arcs on wallpaper
+      sCtx.strokeStyle = 'rgba(212, 197, 169, 0.14)';
+      sCtx.lineWidth = 1.5;
+      [300, 460, 640].forEach((r) => {
+        sCtx.beginPath();
+        sCtx.arc(980, 320, r, 0, Math.PI * 2);
+        sCtx.stroke();
+      });
+
       drawMenuBar('portfolio.ts');
 
-      // Sidebar file tree
-      sCtx.fillStyle = '#121215';
-      sCtx.fillRect(0, 42, 250, H - 42);
-      sCtx.strokeStyle = 'rgba(255,255,255,0.07)';
-      sCtx.beginPath();
-      sCtx.moveTo(250, 42);
-      sCtx.lineTo(250, H);
+      // Floating dark-glass editor frame
+      roundRect(sCtx, 72, 92, 1136, 616, 18);
+      sCtx.fillStyle = 'rgba(13, 13, 16, 0.92)';
+      sCtx.fill();
+      sCtx.strokeStyle = 'rgba(247, 246, 242, 0.14)';
+      sCtx.lineWidth = 2;
       sCtx.stroke();
 
-      sCtx.fillStyle = 'rgba(244,244,241,0.38)';
+      // Editor sidebar
+      sCtx.strokeStyle = 'rgba(255,255,255,0.07)';
+      sCtx.beginPath();
+      sCtx.moveTo(300, 92);
+      sCtx.lineTo(300, 708);
+      sCtx.stroke();
+
+      sCtx.fillStyle = '#d4c5a9';
       sCtx.font = '500 13px "JetBrains Mono", monospace';
-      sCtx.fillText('WORKSPACE', 28, 86);
+      sCtx.fillText('WORKSPACE', 102, 142);
 
       const files = ['portfolio.ts', 'api/auth.java', 'projects.json', 'scene3d.js', 'README.md'];
       files.forEach((f, i) => {
-        const y = 128 + i * 38;
+        const y = 186 + i * 40;
         if (i === 0) {
-          sCtx.fillStyle = 'rgba(255,255,255,0.07)';
-          sCtx.fillRect(14, y - 22, 222, 32);
+          roundRect(sCtx, 88, y - 24, 196, 34, 6);
+          sCtx.fillStyle = 'rgba(247,246,242,0.08)';
+          sCtx.fill();
         }
-        sCtx.fillStyle = i === 0 ? '#f4f4f1' : 'rgba(244,244,241,0.52)';
+        sCtx.fillStyle = i === 0 ? '#f7f6f2' : 'rgba(247,246,242,0.48)';
         sCtx.font = '400 15px "JetBrains Mono", monospace';
-        sCtx.fillText(f, 28, y);
+        sCtx.fillText(f, 104, y);
       });
 
-      // Editor lines — muted monochrome + understated syntax contrast
       const lines = [
-        [['export const ', '#9ca3af'], ['developer', '#f4f4f1'], [' = {', '#9ca3af']],
-        [['  name', '#d4d4d8'], [': ', '#71717a'], ['"Govind Tripathi"', '#a7f3d0'], [',', '#71717a']],
-        [['  location', '#d4d4d8'], [': ', '#71717a'], ['"India (IST)"', '#a7f3d0'], [',', '#71717a']],
-        [['  focus', '#d4d4d8'], [': [', '#71717a'], ['"React"', '#e4e4e7'], [', ', '#71717a'], ['"Next.js"', '#e4e4e7'], [', ', '#71717a'], ['"Spring Boot"', '#e4e4e7'], ['],', '#71717a']],
-        [['  databases', '#d4d4d8'], [': [', '#71717a'], ['"PostgreSQL"', '#e4e4e7'], [', ', '#71717a'], ['"MongoDB"', '#e4e4e7'], [', ', '#71717a'], ['"Redis"', '#e4e4e7'], ['],', '#71717a']],
+        [['export const ', '#a1a1aa'], ['developer', '#f7f6f2'], [' = {', '#a1a1aa']],
+        [['  name', '#e4e4e7'], [': ', '#71717a'], ['"Govind Tripathi"', '#d4c5a9'], [',', '#71717a']],
+        [['  location', '#e4e4e7'], [': ', '#71717a'], ['"India (IST)"', '#d4c5a9'], [',', '#71717a']],
+        [['  focus', '#e4e4e7'], [': [', '#71717a'], ['"React"', '#f7f6f2'], [', ', '#71717a'], ['"Next.js"', '#f7f6f2'], [', ', '#71717a'], ['"Spring Boot"', '#f7f6f2'], ['],', '#71717a']],
+        [['  data', '#e4e4e7'], [': [', '#71717a'], ['"PostgreSQL"', '#f7f6f2'], [', ', '#71717a'], ['"MongoDB"', '#f7f6f2'], [', ', '#71717a'], ['"Redis"', '#f7f6f2'], ['],', '#71717a']],
         [['', '#000']],
-        [['  projects', '#d4d4d8'], [': {', '#71717a']],
-        [['    prismhand', '#d4d4d8'], [': ', '#71717a'], ['"WebGL + MediaPipe"', '#a7f3d0'], [',', '#71717a']],
-        [['    gamanChakra', '#d4d4d8'], [': ', '#71717a'], ['"gaman-chakra.vercel.app"', '#a7f3d0'], [',', '#71717a']],
-        [['    obsidian', '#d4d4d8'], [': ', '#71717a'], ['"Markdown graph workspace"', '#a7f3d0'], [',', '#71717a']],
-        [['    ocms', '#d4d4d8'], [': ', '#71717a'], ['"ocms-one.vercel.app"', '#a7f3d0']],
+        [['  selectedWork', '#e4e4e7'], [': {', '#71717a']],
+        [['    prismhand', '#e4e4e7'], [': ', '#71717a'], ['"WebGL + MediaPipe"', '#d4c5a9'], [',', '#71717a']],
+        [['    gamanChakra', '#e4e4e7'], [': ', '#71717a'], ['"gaman-chakra.vercel.app"', '#d4c5a9'], [',', '#71717a']],
+        [['    obsidian', '#e4e4e7'], [': ', '#71717a'], ['"Markdown graph workspace"', '#d4c5a9'], [',', '#71717a']],
+        [['    ocms', '#e4e4e7'], [': ', '#71717a'], ['"ocms-one.vercel.app"', '#d4c5a9']],
         [['  },', '#71717a']],
         [['', '#000']],
-        [['  openToWork', '#d4d4d8'], [': ', '#71717a'], ['true', '#86efac']],
-        [['};', '#9ca3af']]
+        [['  available', '#e4e4e7'], [': ', '#71717a'], ['true', '#86efac']],
+        [['};', '#a1a1aa']]
       ];
 
-      sCtx.font = '400 22px "JetBrains Mono", monospace';
+      sCtx.font = '400 20px "JetBrains Mono", monospace';
       lines.forEach((parts, r) => {
-        const y = 132 + r * 38;
-        sCtx.fillStyle = 'rgba(255,255,255,0.18)';
-        sCtx.fillText(String(r + 1).padStart(2, '0'), 286, y);
-        let x = 342;
+        const y = 160 + r * 35;
+        sCtx.fillStyle = 'rgba(255,255,255,0.2)';
+        sCtx.fillText(String(r + 1).padStart(2, '0'), 332, y);
+        let x = 384;
         parts.forEach(([txt, color]) => {
           if (!txt) return;
           sCtx.fillStyle = color;
@@ -381,17 +413,9 @@ export function initPortfolioScene(options = {}) {
         });
       });
 
-      // Subtle terminal bar at bottom
-      sCtx.fillStyle = '#111114';
-      sCtx.fillRect(250, 712, W - 250, 88);
-      sCtx.strokeStyle = 'rgba(255,255,255,0.07)';
-      sCtx.beginPath();
-      sCtx.moveTo(250, 712);
-      sCtx.lineTo(W, 712);
-      sCtx.stroke();
-      sCtx.fillStyle = '#86efac';
-      sCtx.font = '400 17px "JetBrains Mono", monospace';
-      sCtx.fillText('● Ready — 63 public repositories synced', 286, 762);
+      sCtx.fillStyle = '#d4c5a9';
+      sCtx.font = '400 14px "JetBrains Mono", monospace';
+      sCtx.fillText('●  63 public repositories synced  ·  IST Ready', 332, 756);
     } else if (projectImages[mode]) {
       const titles = {
         prismhand: 'PrismHand',
@@ -457,6 +481,15 @@ export function initPortfolioScene(options = {}) {
   laptopShadow.rotation.x = -Math.PI / 2;
   laptopShadow.position.set(0, 0.004, 0.04);
   stageGroup.add(laptopShadow);
+
+  // Subtle champagne-titanium inlaid plinth ring framing the desk mat cleanly
+  const plinthRing = new THREE.Mesh(
+    new THREE.TorusGeometry(2.86, 0.005, 12, 128),
+    new THREE.MeshStandardMaterial({ color: 0x9b8f7a, metalness: 0.9, roughness: 0.28, transparent: true, opacity: 0.68 })
+  );
+  plinthRing.rotation.x = Math.PI / 2;
+  plinthRing.position.y = 0.006;
+  stageGroup.add(plinthRing);
 
   const deskMat = new THREE.Mesh(
     new THREE.ExtrudeGeometry(createRoundedRectShape(5.2, 3.0, 0.2), {
@@ -715,15 +748,16 @@ export function initPortfolioScene(options = {}) {
   function applyTheme(theme) {
     state.theme = theme;
     const isLight = theme === 'light';
-    const bgHex = isLight ? 0xf4f4f1 : 0x0c0c0d;
+    const bgHex = isLight ? 0xf6f5f1 : 0x050506;
     scene.background.setHex(bgHex);
     scene.fog.color.setHex(bgHex);
-    scene.environmentIntensity = isLight ? 1.0 : 0.88;
-    hemiLight.intensity = isLight ? 0.95 : 0.65;
-    keyLight.intensity = isLight ? 2.6 : 2.4;
-    fillLight.intensity = isLight ? 1.3 : 1.0;
-    rimLight.intensity = isLight ? 0.9 : 1.35;
-    deskMatMaterial.color.setHex(isLight ? 0xdeded8 : 0x101013);
+    scene.environmentIntensity = isLight ? 1.05 : 0.9;
+    hemiLight.intensity = isLight ? 0.95 : 0.62;
+    keyLight.intensity = isLight ? 2.7 : 2.75;
+    fillLight.intensity = isLight ? 1.3 : 1.05;
+    rimLight.intensity = isLight ? 1.0 : 1.75;
+    plinthRing.material.color.setHex(isLight ? 0x9a8d76 : 0x9b8f7a);
+    deskMatMaterial.color.setHex(isLight ? 0xe6e3dc : 0x0e0e11);
     laptopShadow.material.opacity = isLight ? 0.28 : 0.72;
     dialShadow.material.opacity = isLight ? 0.22 : 0.55;
     mouseShadow.material.opacity = isLight ? 0.2 : 0.5;

@@ -7,7 +7,7 @@
 
   <meta name="description" content="Govind Tripathi — B.Tech CS student and freelance full-stack developer building web apps with React, Next.js, Java, Spring Boot, and Three.js.">
   <meta name="author" content="Govind Tripathi">
-  <meta name="theme-color" content="#0c0c0d">
+  <meta name="theme-color" content="#050506">
 
   <meta property="og:title" content="Govind Tripathi — Full-Stack Developer">
   <meta property="og:description" content="Full-stack web apps, Spring Boot APIs, and interactive 3D work by Govind Tripathi.">
@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <script type="importmap">
@@ -36,6 +36,7 @@
 
   <!-- Fixed Full-Viewport 3D Studio Stage -->
   <div class="scene-3d-wrap" id="scene-3d-wrap">
+    <div class="studio-backdrop" aria-hidden="true"></div>
     <canvas id="scene-3d-canvas" aria-label="Interactive 3D developer laptop"></canvas>
     <div class="stage-fade" aria-hidden="true"></div>
     <div class="webgl-fallback" id="webgl-fallback" hidden>
@@ -109,9 +110,9 @@
       <div class="inspector-row">
         <span class="inspector-label font-mono">Finish</span>
         <div class="swatch-group">
-          <button class="finish-swatch active clickable-element" data-finish="space-black" aria-label="Space Black" style="--swatch:#26282e;"></button>
-          <button class="finish-swatch clickable-element" data-finish="silver" aria-label="Silver" style="--swatch:#d0d4dc;"></button>
-          <button class="finish-swatch clickable-element" data-finish="bronze" aria-label="Dark Bronze" style="--swatch:#6b5b4f;"></button>
+          <button class="finish-swatch active clickable-element" data-finish="space-black" aria-label="Obsidian" title="Obsidian" style="--swatch:#22242a;"></button>
+          <button class="finish-swatch clickable-element" data-finish="silver" aria-label="Pearl Silver" title="Pearl Silver" style="--swatch:#dcdfe4;"></button>
+          <button class="finish-swatch clickable-element" data-finish="titanium" aria-label="Natural Titanium" title="Natural Titanium" style="--swatch:#948a7e;"></button>
         </div>
       </div>
 
@@ -158,9 +159,11 @@
           </p>
 
           <h1 class="hero-title">
-            Full-stack apps,<br>
-            clean APIs &amp; 3D web.
+            <span class="title-strong">Full-stack apps,</span><br>
+            <span class="title-light">clean APIs &amp; 3D web.</span>
           </h1>
+
+          <div class="hero-rule" aria-hidden="true"></div>
 
           <p class="hero-lead">
             I'm Govind Tripathi, a Computer Science student building web software with React, Next.js, Java, Spring Boot, and Three.js.
@@ -168,7 +171,8 @@
 
           <div class="btn-row">
             <a href="#proj-prismhand" class="btn btn-solid clickable-element" data-scroll-to="proj-prismhand">
-              View projects
+              <span>View projects</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a href="mailto:govindtripathi62@gmail.com?subject=Project%20Inquiry" class="btn btn-outline clickable-element">
               Get in touch

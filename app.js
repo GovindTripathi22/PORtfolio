@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f4f4f1' : '#0c0c0d');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f6f5f1' : '#050506');
     if (sceneApi) sceneApi.setTheme(theme);
     syncFinishSwatch(theme === 'light' ? 'silver' : 'space-black');
   }
