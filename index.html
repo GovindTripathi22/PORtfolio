@@ -3,642 +3,734 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Govind Tripathi | Full Stack Developer</title>
-  
+  <title>Govind Tripathi — Full-Stack &amp; Creative Engineer</title>
+
   <!-- SEO Meta Tags -->
-  <meta name="description" content="Portfolio of Govind Tripathi, B.Tech Computer Science student & Freelance Full Stack Developer specializing in React, Spring Boot, WebGL, and Node.js.">
-  <meta name="keywords" content="Govind Tripathi, Full Stack Developer, Java, Spring Boot, React, WebGL, Creative Coding, Portfolio">
+  <meta name="description" content="Interactive 3D portfolio of Govind Tripathi — Full-Stack Developer & Creative Engineer building resilient web systems, Spring Boot APIs, and WebGL experiences.">
+  <meta name="keywords" content="Govind Tripathi, Full Stack Developer, Creative Engineer, Three.js, WebGL, React, Next.js, Spring Boot, Java, Portfolio">
   <meta name="author" content="Govind Tripathi">
-  
+
   <!-- Open Graph -->
-  <meta property="og:title" content="Govind Tripathi | Full Stack Developer">
-  <meta property="og:description" content="B.Tech Computer Science student with production experience in full-stack web development and backend engineering.">
+  <meta property="og:title" content="Govind Tripathi — Full-Stack & Creative Engineer">
+  <meta property="og:description" content="An interactive 3D workstation showcase of Govind Tripathi's full-stack products, creative WebGL work, and engineering architecture.">
   <meta property="og:type" content="website">
-  
+
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Import Map for Three.js 0.170.0 -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="antialiased">
+<body data-theme="dark">
 
-  <!-- Aesthetic Paper Grain Noise Overlay -->
-  <div class="noise-overlay" aria-hidden="true"></div>
+  <!-- Subtle editorial grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Background Interactive Canvas (Anti-Gravity Prism Sphere) -->
-  <canvas id="gl-canvas"></canvas>
-
-  <!-- Ambient Parallax Orbs -->
-  <div class="parallax-orb parallax-orb-1" data-parallax-mouse="-0.03" aria-hidden="true"></div>
-  <div class="parallax-orb parallax-orb-2" data-parallax-mouse="0.04" aria-hidden="true"></div>
-
-  <!-- Page Shell (Centered 840px content strip flanked by vertical rails) -->
-  <div class="page-shell">
-    
-    <!-- Left & Right Side Margin Rails -->
-    <div class="side-rail side-rail-left" aria-hidden="true">
-      <div class="junction-node" data-parallax-speed="0.1" style="top: 0;"></div>
-      <div class="junction-node" data-parallax-speed="-0.08" style="top: 100px;"></div>
-      <div class="junction-node" data-parallax-speed="0.15" style="top: 220px;"></div>
-      <div class="junction-node" data-parallax-speed="-0.12" style="top: 50%;"></div>
-      <div class="junction-node" data-parallax-speed="0.2" style="top: 80%;"></div>
-    </div>
-    <div class="side-rail side-rail-right" aria-hidden="true">
-      <div class="junction-node" data-parallax-speed="-0.1" style="top: 0;"></div>
-      <div class="junction-node" data-parallax-speed="0.12" style="top: 100px;"></div>
-      <div class="junction-node" data-parallax-speed="-0.15" style="top: 220px;"></div>
-      <div class="junction-node" data-parallax-speed="0.18" style="top: 50%;"></div>
-      <div class="junction-node" data-parallax-speed="-0.2" style="top: 80%;"></div>
-    </div>
-    
-    <div class="content-strip">
-      <!-- Top Dot Grid Matrix Band -->
-      <div class="dot-grid-band" aria-hidden="true"></div>
-      
-      <!-- Main Content Container -->
-      <div class="content-main">
-        
-        <div class="split-workspace">
-          
-          <!-- Left Panel: Sticky Profile Control Center -->
-          <aside class="workspace-sidebar">
-            
-            <!-- Header Bio Card Module -->
-            <div class="module-box header-bio-module pt-4 relative" style="padding-top: 1rem; overflow: visible;">
-              <div class="header-flex" style="position: relative;">
-                <div class="profile-avatar-frame-wrap relative">
-                  <div class="profile-avatar-aura" id="profile-avatar-aura" aria-hidden="true"></div>
-                  <span class="profile-avatar-frame clickable-element" id="profile-avatar-switch" title="Click avatar or top button to switch">
-                    <img id="avatar-img-main" src="images/profile.jpg" alt="Govind Tripathi Profile" class="avatar-img active">
-                    <img id="avatar-img-alt" src="images/profile_alt.jpg" alt="Ashoka Lion Emblem" class="avatar-img" style="display:none;">
-                  </span>
-                </div>
-                
-                <div class="profile-details">
-                  <button class="theme-icon-indicator clickable-element" id="theme-visual-btn" title="Switch Avatar Profile" aria-label="Switch Avatar Profile">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-half"><path d="M12 2v20"/><path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"/></svg>
-                  </button>
-                  <h1 class="profile-name">
-                    <span class="inline-flex items-center gap-1.5">
-                      Govind Tripathi
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#42A5F5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="verified-badge"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
-                    </span>
-                  </h1>
-                  <span class="profile-title">Full-stack developer</span>
-                  <div class="relative inline-block group/github">
-                    <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="profile-github-handle clickable-element"><i class="fa-brands fa-github"></i> github.com/GovindTripathi22</a>
-                    
-                    <!-- Floating Github Card Preview -->
-                    <div class="github-hover-card" id="github-hover-card">
-                      <div class="github-card-header">
-                        <img id="github-avatar" src="images/profile.jpg" alt="Github Avatar">
-                        <div class="github-card-meta">
-                          <span id="github-name" class="font-bold">Govind Tripathi</span>
-                          <span id="github-username" class="font-mono text-xs">@GovindTripathi22</span>
-                        </div>
-                      </div>
-                      <div id="github-bio" class="github-card-bio">Full Stack Developer & Creative Coder</div>
-                      <div class="github-card-stats font-mono">
-                        <div class="stat-item"><span id="github-repos" class="stat-num">-</span><span>Repos</span></div>
-                        <div class="stat-item"><span id="github-followers" class="stat-num">-</span><span>Followers</span></div>
-                        <div class="stat-item"><span id="github-following" class="stat-num">-</span><span>Following</span></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                <!-- Controls on Right -->
-                <div class="header-controls-column" style="display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem; margin-left:auto;">
-                  <div class="header-controls" style="display:flex; gap:0.5rem; align-items:center;">
-                    <button class="control-btn clickable-element" id="mute-toggle" aria-label="Toggle Audio" style="display:flex; align-items:center; gap:0.4rem;">
-                      <div class="audio-equalizer-bars">
-                        <span class="eq-bar"></span>
-                        <span class="eq-bar"></span>
-                        <span class="eq-bar"></span>
-                      </div>
-                      <i class="fa-solid fa-volume-xmark"></i>
-                    </button>
-                    <div class="theme-switch-wrap clickable-element" id="theme-toggle" aria-label="Toggle Theme">
-                      <div class="theme-switch-knob">
-                        <i class="fa-solid fa-moon icon-dark"></i>
-                        <i class="fa-solid fa-sun icon-light"></i>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="visitor-counter-wrap font-mono" id="visitor-count-header" style="font-size:0.75rem; color:var(--text-muted); display:flex; align-items:center; gap:0.35rem; margin-top:0.25rem;">
-                    <i class="fa-regular fa-eye"></i>
-                    <span id="visitor-count-number">0</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Live Status & Focus Hub Module (Replaces Terminal) -->
-            <div class="module-box status-hub-card" style="padding: 1.25rem;">
-              <div class="status-hub-header">
-                <div class="status-hub-badge">
-                  <span class="live-beacon-pulse"></span>
-                  <span class="status-hub-title font-mono">AVAILABLE FOR HIRE</span>
-                </div>
-                <span class="location-pill font-mono"><i class="fa-solid fa-location-dot"></i> India · <span id="sidebar-live-time">IST --:--</span></span>
-              </div>
-
-              <div class="status-hub-body">
-                <div class="status-hub-role font-sans">Full-Stack &amp; Creative Engineer</div>
-                <p class="status-hub-desc font-mono">Building resilient web applications, distributed backend services, and interactive shader experiences.</p>
-              </div>
-
-              <!-- Interactive Core Stack Chips -->
-              <div class="status-tech-strip">
-                <span class="hub-tech-chip tech-tag clickable-element" title="React.js"><i class="fa-brands fa-react"></i> React</span>
-                <span class="hub-tech-chip tech-tag clickable-element" title="Next.js"><i class="fa-solid fa-bolt"></i> Next.js</span>
-                <span class="hub-tech-chip tech-tag clickable-element" title="Spring Boot"><i class="fa-solid fa-leaf"></i> Spring Boot</span>
-                <span class="hub-tech-chip tech-tag clickable-element" title="Java Backend"><i class="fa-brands fa-java"></i> Java</span>
-                <span class="hub-tech-chip tech-tag clickable-element" title="WebGL & Shaders"><i class="fa-solid fa-cube"></i> WebGL</span>
-                <span class="hub-tech-chip tech-tag clickable-element" title="Node.js"><i class="fa-brands fa-node-js"></i> Node</span>
-              </div>
-
-              <!-- Live Verified Metrics Row -->
-              <div class="status-metrics-grid font-mono">
-                <div class="metric-box">
-                  <span class="metric-val text-emerald-400">938+</span>
-                  <span class="metric-lbl">2025 COMMITS</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-val text-amber-400">4+</span>
-                  <span class="metric-lbl">LIVE PROJECTS</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-val text-cyan-400" id="hub-live-views">--</span>
-                  <span class="metric-lbl"><span class="status-pulse-dot" style="width:5px;height:5px;display:inline-block;margin-right:2px;"></span>REAL VIEWS</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- GitHub Contributions Module -->
-            <div class="github-chart-card clickable-element" style="margin-top: 0; width: 100%;">
-              <div class="github-chart-header font-mono text-xs text-muted-foreground mb-2" style="display:flex; justify-content:space-between; width:100%;">
-                <span>[LOG_ID: 08_GH_COMMITS]</span>
-                <span id="github-contrib-total" class="text-emerald-400">Activity: -- Commits</span>
-              </div>
-              <div class="github-chart-wrap" id="github-grid-container" style="padding: 6px 0;">
-                <!-- Dynamically populated native glow grid -->
-              </div>
-              <div class="github-chart-footer font-mono text-xs text-muted-foreground mt-2" style="display:flex; justify-content:space-between; width:100%; font-size: 0.65rem; opacity: 0.85; align-items:center;">
-                <span>@GovindTripathi22</span>
-                <div class="github-legend" style="display:flex; gap:3px; align-items:center;">
-                  <span>Less</span>
-                  <span class="legend-box lvl-0" style="width:8px; height:8px; border-radius:1px; display:inline-block;"></span>
-                  <span class="legend-box lvl-1" style="width:8px; height:8px; border-radius:1px; display:inline-block;"></span>
-                  <span class="legend-box lvl-2" style="width:8px; height:8px; border-radius:1px; display:inline-block;"></span>
-                  <span class="legend-box lvl-3" style="width:8px; height:8px; border-radius:1px; display:inline-block;"></span>
-                  <span class="legend-box lvl-4" style="width:8px; height:8px; border-radius:1px; display:inline-block;"></span>
-                  <span>More</span>
-                </div>
-              </div>
-            </div>
-
-          </aside>
-          
-          <!-- Right Panel: Scrollable Workspace Board -->
-          <main class="workspace-board">
-            
-            <!-- Bio & CTA Core Card -->
-            <section class="section-wrap" style="padding: 1.5rem; background-color: var(--card); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-              <p class="bio-paragraph" style="margin-top: 0;">
-                I'm Govind, a full-stack developer who builds products with precision.
-                <span class="block mt-3">I blend clean engineering with interaction and visual hierarchy, paying attention to performance, scalability, and the subtle details most people overlook.</span>
-                <span class="block mt-3">I adapt to the stack a product demands, using modern frameworks and scalable systems to ship solutions that feel simple, fast, and intentional.</span>
-              </p>
-              
-              <div class="cta-actions" style="margin-top: 1.5rem;">
-                <a href="mailto:govindtripathi62@gmail.com?subject=Inquiry" class="cta-pill fill clickable-element">
-                  <svg class="btn-border" viewBox="0 0 140 38" preserveAspectRatio="none"><rect x="1" y="1" width="138" height="36" rx="6" /></svg>
-                  <span class="btn-text"><i class="fa-solid fa-coffee"></i> Book a call</span>
-                </a>
-                <a href="mailto:govindtripathi62@gmail.com" class="cta-pill outline clickable-element">
-                  <svg class="btn-border" viewBox="0 0 140 38" preserveAspectRatio="none"><rect x="1" y="1" width="138" height="36" rx="6" /></svg>
-                  <span class="btn-text"><i class="fa-solid fa-envelope"></i> Send an email</span>
-                </a>
-              </div>
-              
-              <p class="social-header" style="margin-top: 1.5rem; margin-bottom: 0.75rem;">Here are my <span class="bold">socials</span></p>
-              <div class="social-pills-row">
-                <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-github clickable-element">
-                  <i class="fa-brands fa-github"></i> Github
-                </a>
-                <a href="https://linkedin.com/in/govind-t-35360a290" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-linkedin clickable-element">
-                  <i class="fa-brands fa-linkedin"></i> LinkedIn
-                </a>
-                <a href="tel:+919699124496" class="social-pill social-pill-call clickable-element">
-                  <i class="fa-solid fa-phone"></i> Call
-                </a>
-              </div>
-            </section>
-            
-            <!-- Projects Section -->
-            <section class="section-wrap">
-              <div class="section-title-rails">
-                <div class="horizontal-rail title-top-rail" aria-hidden="true"></div>
-                <h2 class="section-heading">Projects</h2>
-                <div class="horizontal-rail title-bottom-rail" aria-hidden="true"></div>
-              </div>
-              
-              <div class="projects-grid">
-                
-                <!-- Project 1: PrismHand -->
-                <div class="project-grid-item">
-                  <div class="border rounded-md p-1 border-zinc-200 dark:border-zinc-800">
-                    <a class="project-card group relative w-full overflow-hidden block" data-project-id="prismhand" href="#" rel="noopener noreferrer">
-                      <span class="absolute left-3 top-3 z-20 font-mono text-xs text-muted-foreground transition-all duration-300 group-hover:left-1/2 group-hover:top-3 group-hover:-translate-x-1/2 group-hover:font-semibold group-hover:text-zinc-850 dark:group-hover:text-zinc-150">
-                        WebGL / MediaPipe
-                      </span>
-                      <div class="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <div class="gradient-overlay mesh-1 scale-105" style="width:100%; height:100%;"></div>
-                        <div class="absolute inset-0 bg-black/5 dark:bg-black/20"></div>
-                      </div>
-                      <div class="mt-12 relative h-48 w-full overflow-hidden rounded-md border-2 border-white dark:border-black transition-transform duration-300 ease-out group-hover:translate-y-4 shadow-sm">
-                        <img src="images/prismhand.jpg" class="object-cover w-full h-full rounded-md" alt="PrismHand Screen">
-                      </div>
-                    </a>
-                  </div>
-                  <div class="flex flex-col pt-2 gap-1.5">
-                    <div class="flex justify-between pr-2">
-                      <span class="font-mono font-bold text-zinc-800 dark:text-zinc-200 text-sm">PrismHand</span>
-                      <div class="inline-flex items-center gap-1.5">
-                        <span class="relative flex h-2 w-2">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        <span class="font-mono text-xs text-muted-foreground">Code</span>
-                      </div>
-                    </div>
-                    <span class="font-mono text-xs text-muted-foreground">Fingertip Prismatic WebGL Shader sculpting.</span>
-                    <a class="group inline-flex items-center gap-1 w-fit" data-project-id="prismhand" href="#" rel="noopener noreferrer">
-                      <span class="font-mono cursor-pointer text-xs hover:text-zinc-800 dark:hover:text-zinc-200 text-muted-foreground">View Details</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right -rotate-45 text-zinc-400 h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-0"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Project 2: Voyage -->
-                <div class="project-grid-item">
-                  <div class="border rounded-md p-1 border-zinc-200 dark:border-zinc-800">
-                    <a class="project-card group relative w-full overflow-hidden block" data-project-id="voyage" href="#" rel="noopener noreferrer">
-                      <span class="absolute left-3 top-3 z-20 font-mono text-xs text-muted-foreground transition-all duration-300 group-hover:left-1/2 group-hover:top-3 group-hover:-translate-x-1/2 group-hover:font-semibold group-hover:text-zinc-850 dark:group-hover:text-zinc-150">
-                        Full Stack Planner
-                      </span>
-                      <div class="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <div class="gradient-overlay mesh-2 scale-105" style="width:100%; height:100%;"></div>
-                        <div class="absolute inset-0 bg-black/5 dark:bg-black/20"></div>
-                      </div>
-                      <div class="mt-12 relative h-48 w-full overflow-hidden rounded-md border-2 border-white dark:border-black transition-transform duration-300 ease-out group-hover:translate-y-4 shadow-sm">
-                        <img src="images/voyage.jpg" class="object-cover w-full h-full rounded-md" alt="Voyage Screen">
-                      </div>
-                    </a>
-                  </div>
-                  <div class="flex flex-col pt-2 gap-1.5">
-                    <div class="flex justify-between pr-2">
-                      <span class="font-mono font-bold text-zinc-800 dark:text-zinc-200 text-sm">Voyage</span>
-                      <div class="inline-flex items-center gap-1.5">
-                        <span class="relative flex h-2 w-2">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        <span class="font-mono text-xs text-muted-foreground">Live</span>
-                      </div>
-                    </div>
-                    <span class="font-mono text-xs text-muted-foreground">AI-assisted travel planner with dynamic itineraries.</span>
-                    <a class="group inline-flex items-center gap-1 w-fit" data-project-id="voyage" href="#" rel="noopener noreferrer">
-                      <span class="font-mono cursor-pointer text-xs hover:text-zinc-800 dark:hover:text-zinc-200 text-muted-foreground">View Details</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right -rotate-45 text-zinc-400 h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-0"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Project 3: Obsidian -->
-                <div class="project-grid-item">
-                  <div class="border rounded-md p-1 border-zinc-200 dark:border-zinc-800">
-                    <a class="project-card group relative w-full overflow-hidden block" data-project-id="obsidian" href="#" rel="noopener noreferrer">
-                      <span class="absolute left-3 top-3 z-20 font-mono text-xs text-muted-foreground transition-all duration-300 group-hover:left-1/2 group-hover:top-3 group-hover:-translate-x-1/2 group-hover:font-semibold group-hover:text-zinc-850 dark:group-hover:text-zinc-150">
-                        Canvas Workspace
-                      </span>
-                      <div class="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <div class="gradient-overlay mesh-3 scale-105" style="width:100%; height:100%;"></div>
-                        <div class="absolute inset-0 bg-black/5 dark:bg-black/20"></div>
-                      </div>
-                      <div class="mt-12 relative h-48 w-full overflow-hidden rounded-md border-2 border-white dark:border-black transition-transform duration-300 ease-out group-hover:translate-y-4 shadow-sm">
-                        <img src="images/obsidian.jpg" class="object-cover w-full h-full rounded-md" alt="Obsidian Screen">
-                      </div>
-                    </a>
-                  </div>
-                  <div class="flex flex-col pt-2 gap-1.5">
-                    <div class="flex justify-between pr-2">
-                      <span class="font-mono font-bold text-zinc-800 dark:text-zinc-200 text-sm">Obsidian</span>
-                      <div class="inline-flex items-center gap-1.5">
-                        <span class="relative flex h-2 w-2">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        <span class="font-mono text-xs text-muted-foreground">Code</span>
-                      </div>
-                    </div>
-                    <span class="font-mono text-xs text-muted-foreground">Offline-first local Markdown workspace with note graph.</span>
-                    <a class="group inline-flex items-center gap-1 w-fit" data-project-id="obsidian" href="#" rel="noopener noreferrer">
-                      <span class="font-mono cursor-pointer text-xs hover:text-zinc-800 dark:hover:text-zinc-200 text-muted-foreground">View Details</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right -rotate-45 text-zinc-400 h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-0"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Project 4: OCMS -->
-                <div class="project-grid-item">
-                  <div class="border rounded-md p-1 border-zinc-200 dark:border-zinc-800">
-                    <a class="project-card group relative w-full overflow-hidden block" data-project-id="ocms" href="#" rel="noopener noreferrer">
-                      <span class="absolute left-3 top-3 z-20 font-mono text-xs text-muted-foreground transition-all duration-300 group-hover:left-1/2 group-hover:top-3 group-hover:-translate-x-1/2 group-hover:font-semibold group-hover:text-zinc-850 dark:group-hover:text-zinc-150">
-                        Java REST API
-                      </span>
-                      <div class="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <div class="gradient-overlay mesh-4 scale-105" style="width:100%; height:100%;"></div>
-                        <div class="absolute inset-0 bg-black/5 dark:bg-black/20"></div>
-                      </div>
-                      <div class="mt-12 relative h-48 w-full overflow-hidden rounded-md border-2 border-white dark:border-black transition-transform duration-300 ease-out group-hover:translate-y-4 shadow-sm">
-                        <img src="images/ocms.jpg" class="object-cover w-full h-full rounded-md" alt="OCMS Screen">
-                      </div>
-                    </a>
-                  </div>
-                  <div class="flex flex-col pt-2 gap-1.5">
-                    <div class="flex justify-between pr-2">
-                      <span class="font-mono font-bold text-zinc-800 dark:text-zinc-200 text-sm">OCMS</span>
-                      <div class="inline-flex items-center gap-1.5">
-                        <span class="relative flex h-2 w-2">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                        </span>
-                        <span class="font-mono text-xs text-muted-foreground">Code</span>
-                      </div>
-                    </div>
-                    <span class="font-mono text-xs text-muted-foreground">Spring Boot college management system with JWT auth.</span>
-                    <a class="group inline-flex items-center gap-1 w-fit" data-project-id="ocms" href="#" rel="noopener noreferrer">
-                      <span class="font-mono cursor-pointer text-xs hover:text-zinc-800 dark:hover:text-zinc-200 text-muted-foreground">View Details</span>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right -rotate-45 text-zinc-400 h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-0"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-                    </a>
-                  </div>
-                </div>
-
-              </div>
-            </section>
-            
-            <!-- Experiences Section -->
-            <section class="section-wrap">
-              <div class="section-title-rails">
-                <div class="horizontal-rail title-top-rail" aria-hidden="true"></div>
-                <h2 class="section-heading">Experiences</h2>
-                <div class="horizontal-rail title-bottom-rail" aria-hidden="true"></div>
-              </div>
-              
-              <div class="experience-list">
-                <div class="experience-accordion">
-                  <button class="experience-trigger clickable-element" aria-expanded="false">
-                    <div class="company-logo-frame">
-                      <div class="logo-placeholder">FL</div>
-                    </div>
-                    <div class="trigger-layout">
-                      <div class="trigger-left">
-                        <div class="company-title-row">
-                          <h3>Independent Contractor</h3>
-                          <span class="type-badge" style="background-color: rgba(255, 102, 0, 0.1); color: var(--accent-cyan); border-color: rgba(255, 102, 0, 0.2);">Freelance</span>
-                        </div>
-                        <p class="role-title">Full Stack Developer</p>
-                      </div>
-                      <div class="trigger-right">
-                        <div class="time-location">
-                          <span class="duration">Oct, 2025 - Present</span>
-                          <i class="fa-solid fa-chevron-down arrow-indicator"></i>
-                        </div>
-                        <span class="location">Remote</span>
-                      </div>
-                    </div>
-                  </button>
-                  <div class="experience-content">
-                    <ul class="bullet-list">
-                      <li>Shipped end-to-end full-stack web applications using React, Next.js, and Spring Boot for international clients.</li>
-                      <li>Architected robust RESTful APIs, optimizing query execution times by 40% through index optimization and database caching.</li>
-                      <li>Implemented low-latency, real-time collaboration modules using Socket.IO and WebSockets.</li>
-                      <li>Configured containerized deployments with Docker and automated deployment pipelines.</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Skills Section -->
-            <section class="section-wrap">
-              <div class="section-title-rails">
-                <div class="horizontal-rail title-top-rail" aria-hidden="true"></div>
-                <h2 class="section-heading">Skills &amp; Technology</h2>
-                <div class="horizontal-rail title-bottom-rail" aria-hidden="true"></div>
-              </div>
-              
-              <div class="skills-tags-cloud">
-                <span class="tech-tag clickable-element">React</span>
-                <span class="tech-tag clickable-element">Next.js</span>
-                <span class="tech-tag clickable-element">Express</span>
-                <span class="tech-tag clickable-element">Node.js</span>
-                <span class="tech-tag clickable-element">Spring Boot</span>
-                <span class="tech-tag clickable-element">Java</span>
-                <span class="tech-tag clickable-element">JavaScript</span>
-                <span class="tech-tag clickable-element">WebGL / Shaders</span>
-                <span class="tech-tag clickable-element">SQL / MySQL</span>
-                <span class="tech-tag clickable-element">MongoDB</span>
-                <span class="tech-tag clickable-element">Docker</span>
-                <span class="tech-tag clickable-element">Git / GitHub</span>
-                <span class="tech-tag clickable-element">Postman</span>
-              </div>
-            </section>
-
-            <!-- Certifications Section -->
-            <section class="section-wrap">
-              <div class="section-title-rails">
-                <div class="horizontal-rail title-top-rail" aria-hidden="true"></div>
-                <h2 class="section-heading">Certifications</h2>
-                <div class="horizontal-rail title-bottom-rail" aria-hidden="true"></div>
-              </div>
-              
-              <div class="certifications-pills">
-                <div class="cert-pill clickable-element">
-                  <span class="cert-name">CCNA Cyber Ops</span>
-                  <span class="cert-authority">Cisco (2025)</span>
-                </div>
-                <div class="cert-pill clickable-element">
-                  <span class="cert-name">Fundamentals of Deep Learning</span>
-                  <span class="cert-authority">NVIDIA DLI (2024)</span>
-                </div>
-                <div class="cert-pill clickable-element">
-                  <span class="cert-name">Google AI & ML</span>
-                  <span class="cert-authority">Google (2024)</span>
-                </div>
-                <div class="cert-pill clickable-element">
-                  <span class="cert-name">JS Essentials</span>
-                  <span class="cert-authority">Cisco (2024)</span>
-                </div>
-              </div>
-            </section>
-
-          </main>
-          
-        </div>
-        
+  <!-- Minimal Studio Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">GOVIND TRIPATHI</div>
+      <div class="preloader-track">
+        <div class="preloader-bar" id="preloader-bar"></div>
       </div>
-      
-      <!-- Bottom Dot Grid Matrix Band -->
-      <div class="dot-grid-band" aria-hidden="true"></div>
+      <div class="preloader-meta font-mono">
+        <span id="preloader-status">ASSEMBLING 3D WORKSTATION</span>
+        <span id="preloader-pct">00%</span>
+      </div>
     </div>
-
-        <!-- Floating Terminal Status Bar -->
-        <div class="terminal-status-bar">
-          <div class="status-item font-mono"><span class="status-pulse-dot"></span>SYS.ACTIVE</div>
-          <div class="status-item font-mono" id="live-time">IST: --:--:--</div>
-          <div class="status-item font-mono" id="visitor-count"><i class="fa-solid fa-users"></i> VISITORS: 1420</div>
-          <div class="status-item font-mono" id="active-count"><span class="active-pulse-dot"></span>ACTIVE: 3</div>
-        </div>
-
-        <!-- Footer Quote Section -->
-        <footer>
-          <div class="footer-container">
-            <blockquote class="footer-quote">
-              "Talk is cheap. Show me the code."
-            </blockquote>
-            <cite class="footer-cite">— Linus Torvalds</cite>
-          </div>
-        </footer>
-    
   </div>
 
-  <!-- Project Details Modal Overlay -->
-  <div class="project-modal" id="project-modal" aria-hidden="true">
-    <div class="modal-backdrop" id="modal-backdrop"></div>
-    <div class="modal-content font-mono">
-      <button class="modal-close clickable-element" id="modal-close" aria-label="Close Details">
+  <!-- Fixed Full-Viewport 3D Hardware Stage -->
+  <div class="scene-3d-wrap" id="scene-3d-wrap" aria-hidden="false">
+    <canvas id="scene-3d-canvas"></canvas>
+    <!-- Soft radial vignette to keep text margins high-contrast -->
+    <div class="stage-vignette" aria-hidden="true"></div>
+    <!-- Subtle CSS 3D Fallback (shown only if WebGL fails) -->
+    <div class="webgl-fallback" id="webgl-fallback" hidden>
+      <div class="fallback-laptop">
+        <div class="fallback-lid">
+          <div class="fallback-screen">
+            <img src="images/prismhand.jpg" alt="Portfolio Preview">
+          </div>
+        </div>
+        <div class="fallback-base"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Top Glass Navigation -->
+  <header class="site-nav" id="site-nav">
+    <a href="#intro" class="nav-brand clickable-element" data-scroll-to="intro">
+      <span class="nav-monogram">GT</span>
+      <span class="nav-brand-text">
+        <span class="nav-name">Govind Tripathi</span>
+        <span class="nav-status font-mono"><span class="status-dot"></span>Available</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#about" class="nav-link clickable-element" data-scroll-to="about">About</a>
+      <a href="#work" class="nav-link clickable-element" data-scroll-to="work">Work</a>
+      <a href="#stack" class="nav-link clickable-element" data-scroll-to="stack">Stack</a>
+      <a href="#experience" class="nav-link clickable-element" data-scroll-to="experience">Experience</a>
+      <a href="#connect" class="nav-link clickable-element" data-scroll-to="connect">Connect</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="views-pill font-mono" id="visitor-count-header" title="Verified live portfolio views via CounterAPI">
+        <i class="fa-regular fa-eye"></i>
+        <span id="visitor-count-number">--</span>
+      </div>
+      <button class="icon-btn clickable-element" id="mute-toggle" aria-label="Toggle Sound FX" title="Toggle Sound FX">
+        <i class="fa-solid fa-volume-xmark"></i>
+      </button>
+      <button class="icon-btn theme-btn clickable-element" id="theme-toggle" aria-label="Toggle Theme" title="Switch Space Black / Natural Silver">
+        <i class="fa-solid fa-moon icon-moon"></i>
+        <i class="fa-solid fa-sun icon-sun"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Vertical Chapter Progress Rail -->
+  <aside class="chapter-rail" id="chapter-rail" aria-label="Chapter progress">
+    <button class="rail-dot active clickable-element" data-target="intro" aria-label="Intro">
+      <span class="rail-label font-mono">00 Intro</span>
+    </button>
+    <button class="rail-dot clickable-element" data-target="about" aria-label="About">
+      <span class="rail-label font-mono">01 Profile</span>
+    </button>
+    <button class="rail-dot clickable-element" data-target="proj-prismhand" aria-label="PrismHand">
+      <span class="rail-label font-mono">02 PrismHand</span>
+    </button>
+    <button class="rail-dot clickable-element" data-target="proj-voyage" aria-label="GamanChakra">
+      <span class="rail-label font-mono">03 GamanChakra</span>
+    </button>
+    <button class="rail-dot clickable-element" data-target="proj-obsidian" aria-label="Obsidian">
+      <span class="rail-label font-mono">04 Obsidian</span>
+    </button>
+    <button class="rail-dot clickable-element" data-target="proj-ocms" aria-label="OCMS">
+      <span class="rail-label font-mono">05 OCMS</span>
+    </button>
+    <button class="rail-dot clickable-element" data-target="stack" aria-label="Architecture">
+      <span class="rail-label font-mono">06 Stack</span>
+    </button>
+    <button class="rail-dot clickable-element" data-target="connect" aria-label="Connect">
+      <span class="rail-label font-mono">07 Connect</span>
+    </button>
+  </aside>
+
+  <!-- Floating 3D Hardware Inspector Bar -->
+  <div class="inspector-dock" id="inspector-dock">
+    <button class="inspector-toggle clickable-element" id="inspect-toggle" aria-pressed="false">
+      <i class="fa-solid fa-cube"></i>
+      <span id="inspect-toggle-label">Inspect 3D</span>
+    </button>
+
+    <div class="inspector-controls" id="inspector-controls" hidden>
+      <div class="inspector-group">
+        <span class="inspector-label font-mono">FINISH</span>
+        <button class="finish-swatch active clickable-element" data-finish="space-black" title="Space Black" style="--swatch:#2a2b30;"></button>
+        <button class="finish-swatch clickable-element" data-finish="silver" title="Natural Silver" style="--swatch:#d4d6dc;"></button>
+        <button class="finish-swatch clickable-element" data-finish="copper" title="Titanium Copper" style="--swatch:#a4633e;"></button>
+      </div>
+
+      <div class="inspector-divider"></div>
+
+      <div class="inspector-group inspector-lid-group">
+        <span class="inspector-label font-mono">LID</span>
+        <input type="range" id="lid-angle-slider" min="0" max="125" value="106" aria-label="Laptop lid angle">
+      </div>
+
+      <div class="inspector-divider"></div>
+
+      <div class="inspector-group">
+        <span class="inspector-label font-mono">SCREEN</span>
+        <button class="screen-chip active clickable-element" data-screen="desktop">OS</button>
+        <button class="screen-chip clickable-element" data-screen="prismhand">01</button>
+        <button class="screen-chip clickable-element" data-screen="voyage">02</button>
+        <button class="screen-chip clickable-element" data-screen="obsidian">03</button>
+        <button class="screen-chip clickable-element" data-screen="ocms">04</button>
+      </div>
+
+      <button class="inspector-exit clickable-element" id="inspect-exit" title="Return to story">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      
-      <div class="modal-body-container">
-        <div class="dot-grid-band" aria-hidden="true" style="min-height: 40px; opacity:0.3;"></div>
-        
-        <div class="modal-main-content">
-          <span class="modal-tag" id="modal-proj-tag">Category</span>
-          <h2 class="modal-title" id="modal-proj-title">Project Name</h2>
-          
-          <div class="modal-image-frame">
-            <img src="" id="modal-proj-img" alt="Project Screenshot">
+    </div>
+  </div>
+
+  <!-- Main Scrollytelling Editorial Content -->
+  <main class="story-container" id="story-container">
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 00: HERO — PRODUCT INTRODUCTION                          -->
+    <!-- ================================================================ -->
+    <section class="chapter chapter-hero" id="intro" data-chapter="0" data-screen="desktop">
+      <div class="chapter-inner align-left">
+        <div class="hero-copy" data-parallax-y="-0.08">
+          <div class="eyebrow font-mono">
+            <span class="eyebrow-dot"></span>
+            <span>FULL-STACK &amp; CREATIVE ENGINEER · INDIA</span>
           </div>
-          
-          <div class="modal-description-section">
-            <h3 class="modal-section-heading">Description</h3>
-            <p id="modal-proj-desc" class="modal-text">Detailed description goes here...</p>
+
+          <h1 class="display-title">
+            Engineering<br>
+            <em class="serif-italic">tactile</em> digital<br>
+            products.
+          </h1>
+
+          <p class="hero-subtitle">
+            I'm <strong>Govind Tripathi</strong> — crafting resilient full-stack systems,
+            Spring Boot APIs, and precision 3D web experiences engineered to feel effortless.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary clickable-element" data-scroll-to="proj-prismhand">
+              <span>Explore Work</span>
+              <i class="fa-solid fa-arrow-down-long"></i>
+            </a>
+            <a href="mailto:govindtripathi62@gmail.com?subject=Project%20Inquiry" class="btn btn-ghost clickable-element">
+              <i class="fa-regular fa-envelope"></i>
+              <span>Book a Call</span>
+            </a>
           </div>
-          
-          <div class="modal-tech-section">
-            <h3 class="modal-section-heading">Tech Stack</h3>
-            <div class="skills-tags-cloud" id="modal-proj-tech" style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.4rem;">
-              <!-- Dynamically populated tags -->
+
+          <div class="hero-spec-strip font-mono">
+            <div class="spec-item">
+              <span class="spec-key">LOCATION</span>
+              <span class="spec-val">India · <span id="hero-live-time">IST --:--</span></span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-key">FOCUS</span>
+              <span class="spec-val">React · Java · WebGL</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-key">STAGE</span>
+              <span class="spec-val">Interactive 3D Rig</span>
             </div>
           </div>
-          
-          <div class="modal-links-section" style="display:flex; gap:0.75rem; margin-top:1rem; flex-wrap:wrap;">
-            <a href="" id="modal-github-link" target="_blank" rel="noopener noreferrer" class="cta-pill outline clickable-element">
-              <svg class="btn-border" viewBox="0 0 140 38" preserveAspectRatio="none"><rect x="1" y="1" width="138" height="36" rx="6" /></svg>
-              <span class="btn-text"><i class="fa-brands fa-github"></i> Repository</span>
+        </div>
+      </div>
+
+      <div class="scroll-cue font-mono" aria-hidden="true">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 01: PROFILE, PHILOSOPHY & LIVE TELEMETRY                 -->
+    <!-- ================================================================ -->
+    <section class="chapter chapter-about" id="about" data-chapter="1" data-screen="desktop">
+      <div class="chapter-inner align-right">
+        <article class="glass-panel about-panel" data-reveal data-parallax-y="0.04">
+          <div class="panel-header-row">
+            <div class="avatar-toggle-wrap">
+              <button class="avatar-btn clickable-element" id="profile-avatar-switch" title="Click to toggle emblem">
+                <img id="avatar-img-main" src="images/profile.jpg" alt="Govind Tripathi">
+                <img id="avatar-img-alt" src="images/profile_alt.jpg" alt="Ashoka Lion Emblem" hidden>
+              </button>
+              <div class="avatar-meta">
+                <div class="avatar-name-row">
+                  <span class="avatar-name">Govind Tripathi</span>
+                  <svg class="verified-icon" viewBox="0 0 24 24" fill="#3b82f6" aria-label="Verified"><path d="M12 2 14.9 4.2l3.6-.3.9 3.5L22 10l-1.5 3.3.5 3.6-3.4 1.3L16 21.5l-4-1.3-4 1.3-1.6-3.3L3 16.9l.5-3.6L2 10l2.6-2.6.9-3.5 3.6.3L12 2Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="avatar-handle font-mono clickable-element">
+                  <i class="fa-brands fa-github"></i> @GovindTripathi22
+                </a>
+              </div>
+            </div>
+            <span class="section-index font-mono">01 / PROFILE</span>
+          </div>
+
+          <h2 class="section-title">
+            Precision code meets <em class="serif-italic">editorial</em> craft.
+          </h2>
+
+          <p class="body-copy">
+            I'm a B.Tech Computer Science student and freelance full-stack developer building products end-to-end — from low-latency RESTful APIs in Java &amp; Spring Boot to tactile React interfaces and interactive shaders.
+          </p>
+          <p class="body-copy">
+            I obsess over hierarchy, speed, and the physical feel of software — shipping systems that stay fast, clean, and intentional under real-world traffic.
+          </p>
+
+          <!-- Live Verified Telemetry Grid -->
+          <div class="telemetry-grid">
+            <div class="telemetry-card">
+              <span class="telemetry-val" id="stat-gh-repos">63</span>
+              <span class="telemetry-lbl font-mono">PUBLIC REPOS</span>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-val" id="stat-gh-commits">--</span>
+              <span class="telemetry-lbl font-mono">YEARLY COMMITS</span>
+            </div>
+            <div class="telemetry-card">
+              <span class="telemetry-val" id="hub-live-views">--</span>
+              <span class="telemetry-lbl font-mono"><span class="live-dot"></span>REAL VIEWS</span>
+            </div>
+          </div>
+
+          <!-- Real GitHub Contribution Activity Matrix -->
+          <div class="gh-activity-block">
+            <div class="gh-activity-head font-mono">
+              <span>GITHUB ACTIVITY</span>
+              <span id="github-contrib-total" class="text-emerald">Loading...</span>
+            </div>
+            <div class="github-grid-wrap" id="github-grid-container"></div>
+            <div class="gh-activity-foot font-mono">
+              <span>Last 24 weeks · Live API</span>
+              <div class="gh-legend">
+                <span>Less</span>
+                <span class="legend-box lvl-0"></span>
+                <span class="legend-box lvl-1"></span>
+                <span class="legend-box lvl-2"></span>
+                <span class="legend-box lvl-3"></span>
+                <span class="legend-box lvl-4"></span>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTERS 02–05: SCROLL-SYNCED 3D WORKSTATION PROJECT SHOWCASE    -->
+    <!-- ================================================================ -->
+    <div id="work" class="work-anchor">
+
+      <!-- Project 01: PrismHand -->
+      <section class="chapter chapter-project" id="proj-prismhand" data-chapter="2" data-screen="prismhand">
+        <div class="chapter-inner align-left">
+          <article class="glass-panel project-panel" data-reveal data-parallax-y="-0.05">
+            <div class="project-meta font-mono">
+              <span class="section-index">02 / 05</span>
+              <span class="project-badge badge-cyan"><span class="live-dot dot-cyan"></span>WebGL · MediaPipe</span>
+            </div>
+
+            <div class="mobile-project-preview">
+              <img src="images/prismhand.jpg" alt="PrismHand interface preview">
+            </div>
+
+            <h2 class="project-title">PrismHand</h2>
+            <p class="project-summary">
+              Real-time fingertip tracking and prismatic shader sculpting in the browser. Tracks 21 3D hand landmarks through MediaPipe to paint, warp, and refract glowing spring-physics geometry at high frame rates.
+            </p>
+
+            <div class="chip-row">
+              <span class="chip">WebGL</span>
+              <span class="chip">Three.js</span>
+              <span class="chip">MediaPipe</span>
+              <span class="chip">React</span>
+              <span class="chip">GLSL</span>
+            </div>
+
+            <div class="project-actions">
+              <button class="btn btn-primary clickable-element" data-project-id="prismhand">
+                <span>Case Study</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+              <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="btn btn-ghost clickable-element">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub</span>
+              </a>
+            </div>
+            <div class="screen-sync-hint font-mono">
+              <i class="fa-solid fa-display"></i> Live preview active on 3D display
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Project 02: Voyage / GamanChakra -->
+      <section class="chapter chapter-project" id="proj-voyage" data-chapter="3" data-screen="voyage">
+        <div class="chapter-inner align-right">
+          <article class="glass-panel project-panel" data-reveal data-parallax-y="0.05">
+            <div class="project-meta font-mono">
+              <span class="section-index">03 / 05</span>
+              <span class="project-badge badge-emerald"><span class="live-dot"></span>Live · Vercel</span>
+            </div>
+
+            <div class="mobile-project-preview">
+              <img src="images/voyage.jpg" alt="Voyage GamanChakra interface preview">
+            </div>
+
+            <h2 class="project-title">Voyage <span class="title-sub">/ GamanChakra</span></h2>
+            <p class="project-summary">
+              AI-powered travel planner and dynamic itinerary orchestrator. Synthesizes multi-city routes, accommodation picks, and budget analytics over interactive vector maps tailored to real traveler preferences.
+            </p>
+
+            <div class="chip-row">
+              <span class="chip">TypeScript</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">Spring Boot</span>
+              <span class="chip">AI Planning</span>
+              <span class="chip">Maps</span>
+            </div>
+
+            <div class="project-actions">
+              <button class="btn btn-primary clickable-element" data-project-id="voyage">
+                <span>Case Study</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+              <a href="https://gaman-chakra.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-ghost clickable-element">
+                <i class="fa-solid fa-globe"></i>
+                <span>Live App</span>
+              </a>
+              <a href="https://github.com/GovindTripathi22/GamanChakra" target="_blank" rel="noopener noreferrer" class="btn btn-icon clickable-element" aria-label="GamanChakra Repository">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+            <div class="screen-sync-hint font-mono">
+              <i class="fa-solid fa-display"></i> Live preview active on 3D display
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Project 03: Obsidian -->
+      <section class="chapter chapter-project" id="proj-obsidian" data-chapter="4" data-screen="obsidian">
+        <div class="chapter-inner align-left">
+          <article class="glass-panel project-panel" data-reveal data-parallax-y="-0.04">
+            <div class="project-meta font-mono">
+              <span class="section-index">04 / 05</span>
+              <span class="project-badge badge-violet"><span class="live-dot dot-violet"></span>Canvas · TypeScript</span>
+            </div>
+
+            <div class="mobile-project-preview">
+              <img src="images/obsidian.jpg" alt="Obsidian Workspace interface preview">
+            </div>
+
+            <h2 class="project-title">Obsidian</h2>
+            <p class="project-summary">
+              Visual knowledge canvas &amp; AI-assisted web workspace. Connects Markdown notes, concepts, and wiki-links into a responsive force-directed graph built for speed and clarity.
+            </p>
+
+            <div class="chip-row">
+              <span class="chip">TypeScript</span>
+              <span class="chip">React</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">D3 Graph</span>
+              <span class="chip">Markdown</span>
+            </div>
+
+            <div class="project-actions">
+              <button class="btn btn-primary clickable-element" data-project-id="obsidian">
+                <span>Case Study</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+              <a href="https://github.com/GovindTripathi22/Obsidian" target="_blank" rel="noopener noreferrer" class="btn btn-ghost clickable-element">
+                <i class="fa-brands fa-github"></i>
+                <span>Repository</span>
+              </a>
+            </div>
+            <div class="screen-sync-hint font-mono">
+              <i class="fa-solid fa-display"></i> Live preview active on 3D display
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Project 04: OCMS -->
+      <section class="chapter chapter-project" id="proj-ocms" data-chapter="5" data-screen="ocms">
+        <div class="chapter-inner align-right">
+          <article class="glass-panel project-panel" data-reveal data-parallax-y="0.04">
+            <div class="project-meta font-mono">
+              <span class="section-index">05 / 05</span>
+              <span class="project-badge badge-emerald"><span class="live-dot"></span>Live · Vercel</span>
+            </div>
+
+            <div class="mobile-project-preview">
+              <img src="images/ocms.jpg" alt="OCMS Portal interface preview">
+            </div>
+
+            <h2 class="project-title">OCMS Portal</h2>
+            <p class="project-summary">
+              Full-stack College Management System handling students, faculty, course enrollment, attendance analytics, and real-time JWT security logs backed by a layered Java / Spring Boot REST API.
+            </p>
+
+            <div class="chip-row">
+              <span class="chip">Java</span>
+              <span class="chip">Spring Boot</span>
+              <span class="chip">JWT Auth</span>
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">TypeScript</span>
+            </div>
+
+            <div class="project-actions">
+              <button class="btn btn-primary clickable-element" data-project-id="ocms">
+                <span>Case Study</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+              <a href="https://ocms-one.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-ghost clickable-element">
+                <i class="fa-solid fa-globe"></i>
+                <span>Live App</span>
+              </a>
+              <a href="https://github.com/GovindTripathi22/OCMS" target="_blank" rel="noopener noreferrer" class="btn btn-icon clickable-element" aria-label="OCMS Repository">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+            <div class="screen-sync-hint font-mono">
+              <i class="fa-solid fa-display"></i> Live preview active on 3D display
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 06: EXPLODED ARCHITECTURE STACK, CERTS & EXPERIENCE      -->
+    <!-- ================================================================ -->
+    <section class="chapter chapter-stack" id="stack" data-chapter="6" data-screen="architecture">
+      <div class="chapter-inner align-left">
+        <article class="glass-panel stack-panel" data-reveal>
+          <div class="panel-header-row">
+            <span class="eyebrow-inline font-mono">EXPLODED SYSTEM VIEW</span>
+            <span class="section-index font-mono">06 / STACK</span>
+          </div>
+
+          <h2 class="section-title">
+            Layered from <em class="serif-italic">pixel</em> to packet.
+          </h2>
+          <p class="body-copy">
+            Notice the 3D workstation separating into four glass strata beside this panel — mirroring how I architect every production product from UI shaders down to database indices and deployment pipelines.
+          </p>
+
+          <div class="stack-layers">
+            <div class="stack-layer-row">
+              <span class="layer-num font-mono">L1</span>
+              <div class="layer-body">
+                <strong>Interface &amp; 3D Craft</strong>
+                <span class="layer-tags">React · Next.js · TypeScript · Three.js · WebGL / GLSL · CSS3</span>
+              </div>
+            </div>
+            <div class="stack-layer-row">
+              <span class="layer-num font-mono">L2</span>
+              <div class="layer-body">
+                <strong>Services &amp; Realtime APIs</strong>
+                <span class="layer-tags">Java · Spring Boot · Node.js · Express · JWT · WebSockets</span>
+              </div>
+            </div>
+            <div class="stack-layer-row">
+              <span class="layer-num font-mono">L3</span>
+              <div class="layer-body">
+                <strong>Data &amp; Persistence</strong>
+                <span class="layer-tags">PostgreSQL · MySQL · MongoDB · Redis · Query Tuning</span>
+              </div>
+            </div>
+            <div class="stack-layer-row">
+              <span class="layer-num font-mono">L4</span>
+              <div class="layer-body">
+                <strong>Cloud, Security &amp; Delivery</strong>
+                <span class="layer-tags">Docker · Git / GitHub Actions · Linux · Postman · Vercel</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certifications Compact Strip -->
+          <div class="certs-block">
+            <div class="sub-heading font-mono">CERTIFICATIONS</div>
+            <div class="certs-grid">
+              <div class="cert-card clickable-element">
+                <span class="cert-name">CCNA Cyber Ops</span>
+                <span class="cert-org font-mono">Cisco · 2025</span>
+              </div>
+              <div class="cert-card clickable-element">
+                <span class="cert-name">Deep Learning</span>
+                <span class="cert-org font-mono">NVIDIA DLI · 2024</span>
+              </div>
+              <div class="cert-card clickable-element">
+                <span class="cert-name">Google AI &amp; ML</span>
+                <span class="cert-org font-mono">Google · 2024</span>
+              </div>
+              <div class="cert-card clickable-element">
+                <span class="cert-name">JS Essentials</span>
+                <span class="cert-org font-mono">Cisco · 2024</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- More Shipped GitHub Repositories -->
+          <div class="more-repos-block">
+            <div class="sub-heading font-mono">MORE ON GITHUB</div>
+            <div class="more-repos-links">
+              <a href="https://travel-os-eight-liard.vercel.app" target="_blank" rel="noopener noreferrer" class="repo-chip clickable-element">Travel-OS <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="https://github.com/GovindTripathi22/FinRag" target="_blank" rel="noopener noreferrer" class="repo-chip clickable-element">FinRag <i class="fa-brands fa-github"></i></a>
+              <a href="https://github.com/GovindTripathi22/DocGuru" target="_blank" rel="noopener noreferrer" class="repo-chip clickable-element">DocGuru <i class="fa-brands fa-github"></i></a>
+              <a href="https://github.com/GovindTripathi22/AutoApply" target="_blank" rel="noopener noreferrer" class="repo-chip clickable-element">AutoApply <i class="fa-brands fa-github"></i></a>
+              <a href="https://github.com/GovindTripathi22/NewsPulse" target="_blank" rel="noopener noreferrer" class="repo-chip clickable-element">NewsPulse <i class="fa-brands fa-github"></i></a>
+              <a href="https://github.com/GovindTripathi22/Sarthi" target="_blank" rel="noopener noreferrer" class="repo-chip clickable-element">Sarthi <i class="fa-brands fa-github"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- EXPERIENCE STRIP (Embedded cleanly before Connect)               -->
+    <!-- ================================================================ -->
+    <section class="chapter chapter-experience" id="experience" data-chapter="6" data-screen="architecture">
+      <div class="chapter-inner align-right">
+        <article class="glass-panel exp-panel" data-reveal>
+          <div class="panel-header-row">
+            <span class="eyebrow-inline font-mono">WORK HISTORY</span>
+            <span class="section-index font-mono">EXPERIENCE</span>
+          </div>
+
+          <div class="exp-accordion expanded" id="exp-main">
+            <button class="exp-trigger clickable-element" aria-expanded="true">
+              <div class="exp-logo">FL</div>
+              <div class="exp-head-info">
+                <div class="exp-title-row">
+                  <h3>Independent Contractor</h3>
+                  <span class="exp-badge font-mono">Freelance</span>
+                </div>
+                <p class="exp-role">Full-Stack Developer</p>
+              </div>
+              <div class="exp-meta font-mono">
+                <span>Oct 2025 – Present</span>
+                <span class="exp-loc">Remote</span>
+              </div>
+              <i class="fa-solid fa-chevron-down exp-chevron"></i>
+            </button>
+            <div class="exp-content">
+              <ul class="exp-list">
+                <li>Shipped end-to-end full-stack web applications using React, Next.js, and Spring Boot for international clients.</li>
+                <li>Architected RESTful APIs and reduced query execution latency by 40% via indexing and strategic caching.</li>
+                <li>Built low-latency real-time collaboration features powered by Socket.IO and WebSockets.</li>
+                <li>Containerized services with Docker and automated CI/CD release workflows.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- CHAPTER 07: FINALE & CONNECT                                     -->
+    <!-- ================================================================ -->
+    <section class="chapter chapter-connect" id="connect" data-chapter="7" data-screen="standby">
+      <div class="chapter-inner align-center">
+        <div class="connect-stage" data-reveal>
+          <div class="eyebrow font-mono" style="justify-content:center;">
+            <span class="eyebrow-dot"></span>
+            <span>OPEN FOR FREELANCE, INTERNSHIPS &amp; FULL-TIME ROLES</span>
+          </div>
+
+          <h2 class="connect-title">
+            Let's build something<br>
+            <em class="serif-italic">unforgettable.</em>
+          </h2>
+
+          <p class="connect-subtitle">
+            Have a product to ship, a backend to harden, or an interactive 3D idea? Reach out directly — I reply within 24 hours.
+          </p>
+
+          <div class="connect-actions">
+            <a href="mailto:govindtripathi62@gmail.com?subject=Let's%20Work%20Together" class="btn btn-primary btn-lg clickable-element">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>govindtripathi62@gmail.com</span>
             </a>
-            <a href="" id="modal-demo-link" target="_blank" rel="noopener noreferrer" class="cta-pill fill clickable-element">
-              <svg class="btn-border" viewBox="0 0 140 38" preserveAspectRatio="none"><rect x="1" y="1" width="138" height="36" rx="6" /></svg>
-              <span class="btn-text"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</span>
-            </a>
-            <button id="modal-expand-link" class="cta-pill outline clickable-element" style="border:none; background:transparent; padding:0;">
-              <svg class="btn-border" viewBox="0 0 140 38" preserveAspectRatio="none"><rect x="1" y="1" width="138" height="36" rx="6" /></svg>
-              <span class="btn-text"><i class="fa-solid fa-maximize"></i> Expand View</span>
+            <button class="btn btn-ghost btn-lg clickable-element" id="copy-email-btn">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy Email</span>
             </button>
           </div>
+
+          <!-- Brand-accurate Hover Social Pills -->
+          <div class="social-pills-row">
+            <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-github clickable-element">
+              <i class="fa-brands fa-github"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/govind-t-35360a290" target="_blank" rel="noopener noreferrer" class="social-pill social-pill-linkedin clickable-element">
+              <i class="fa-brands fa-linkedin"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="tel:+919699124496" class="social-pill social-pill-call clickable-element">
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 96991 24496</span>
+            </a>
+          </div>
         </div>
-        
-        <div class="dot-grid-band" aria-hidden="true" style="min-height: 40px; opacity:0.3;"></div>
+      </div>
+
+      <!-- Minimal Architectural Footer -->
+      <footer class="site-footer">
+        <div class="footer-inner font-mono">
+          <div class="footer-left">
+            <span class="status-dot"></span>
+            <button class="footer-clock clickable-element" id="live-time" title="Click to toggle IST / GMT">IST: --:--:--</button>
+            <span class="footer-sep">·</span>
+            <span id="visitor-count"><i class="fa-regular fa-eye"></i> REAL VIEWS: --</span>
+          </div>
+          <blockquote class="footer-quote">
+            "Talk is cheap. Show me the code." — <span>Linus Torvalds</span>
+          </blockquote>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Project Quick-View Modal -->
+  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close clickable-element" id="modal-close" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-visual">
+          <img src="" id="modal-proj-img" alt="Project screenshot">
+        </div>
+        <div class="modal-info">
+          <span class="modal-category font-mono" id="modal-proj-tag">Category</span>
+          <h2 class="modal-heading" id="modal-proj-title">Project Name</h2>
+          <p class="modal-desc" id="modal-proj-desc"></p>
+
+          <div class="modal-sub-block">
+            <h3 class="sub-heading font-mono">ARCHITECTURE</h3>
+            <p class="modal-arch" id="modal-proj-arch"></p>
+          </div>
+
+          <div class="modal-sub-block">
+            <h3 class="sub-heading font-mono">TECH STACK</h3>
+            <div class="chip-row" id="modal-proj-tech"></div>
+          </div>
+
+          <div class="modal-actions">
+            <a href="" id="modal-demo-link" target="_blank" rel="noopener noreferrer" class="btn btn-primary clickable-element">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>Live Demo</span>
+            </a>
+            <a href="" id="modal-github-link" target="_blank" rel="noopener noreferrer" class="btn btn-ghost clickable-element">
+              <i class="fa-brands fa-github"></i>
+              <span>Repository</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Project Dedicated Page Overlay -->
-  <div class="project-dedicated-page font-mono" id="project-dedicated-page" aria-hidden="true">
-    <div class="dot-grid-band" aria-hidden="true" style="min-height: 40px; opacity: 0.35;"></div>
-    
-    <div class="dedicated-container">
-      <aside class="dedicated-sidebar">
-        <button class="cta-pill outline clickable-element" id="dedicated-back-btn" style="width: 100%; margin-bottom: 2rem; border:none; background:transparent; padding:0;">
-          <svg class="btn-border" viewBox="0 0 140 38" preserveAspectRatio="none"><rect x="1" y="1" width="138" height="36" rx="6" /></svg>
-          <span class="btn-text"><i class="fa-solid fa-arrow-left"></i> Return to Canvas</span>
-        </button>
-        
-        <div class="module-box">
-          <div class="module-title">[MODULE_ID: STATS]</div>
-          <ul class="module-stats-list">
-            <li><span>STATUS:</span> <span class="text-emerald-400">STABLE</span></li>
-            <li><span>VERSION:</span> <span>v1.2.4</span></li>
-            <li><span>COMPLETED:</span> <span>Q4 2025</span></li>
-            <li><span>LICENSE:</span> <span>MIT</span></li>
-          </ul>
-        </div>
-      </aside>
-      
-      <main class="dedicated-main">
-        <div class="dedicated-header">
-          <span class="modal-tag" id="dedicated-tag">Category</span>
-          <h1 class="dedicated-title" id="dedicated-title">Project Name</h1>
-        </div>
-        
-        <div class="dedicated-media-frame">
-          <img src="" id="dedicated-img" alt="Project Screenshot">
-        </div>
-        
-        <div class="dedicated-sections-grid">
-          <div class="dedicated-card">
-            <h3 class="dedicated-card-title"><i class="fa-solid fa-circle-info"></i> Project Overview</h3>
-            <p id="dedicated-desc" class="dedicated-card-text">Overview content...</p>
-          </div>
-          
-          <div class="dedicated-card">
-            <h3 class="dedicated-card-title"><i class="fa-solid fa-network-wired"></i> Architecture & Flow</h3>
-            <p id="dedicated-arch" class="dedicated-card-text">Architecture details...</p>
-          </div>
-          
-          <div class="dedicated-card">
-            <h3 class="dedicated-card-title"><i class="fa-solid fa-cubes"></i> Technologies Used</h3>
-            <div class="skills-tags-cloud" id="dedicated-tech" style="margin-top:0.5rem; display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
-          </div>
-          
-          <div class="dedicated-card" style="display:flex; flex-direction:column; gap:1rem; justify-content:center;">
-            <h3 class="dedicated-card-title"><i class="fa-solid fa-link"></i> Deployment Links</h3>
-            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-              <a href="" id="dedicated-github-link" target="_blank" rel="noopener noreferrer" class="cta-pill outline clickable-element" style="flex:1; justify-content:center;">
-                <svg class="btn-border" viewBox="0 0 140 38" preserveAspectRatio="none"><rect x="1" y="1" width="138" height="36" rx="6" /></svg>
-                <span class="btn-text"><i class="fa-brands fa-github"></i> Repository</span>
-              </a>
-              <a href="" id="dedicated-demo-link" target="_blank" rel="noopener noreferrer" class="cta-pill fill clickable-element" style="flex:1; justify-content:center;">
-                <svg class="btn-border" viewBox="0 0 140 38" preserveAspectRatio="none"><rect x="1" y="1" width="138" height="36" rx="6" /></svg>
-                <span class="btn-text"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-    
-    <div class="dot-grid-band" aria-hidden="true" style="min-height: 40px; opacity: 0.35; margin-top: auto;"></div>
-  </div>
+  <!-- Toast Notification -->
+  <div class="toast font-mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <!-- Application Script -->
+  <script type="module" src="app.js"></script>
 </body>
 </html>
