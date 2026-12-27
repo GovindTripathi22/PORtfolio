@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AF Gear — Govind Tripathi</title>
+  <meta name="description" content="AF Gear — custom athletic teamwear e-commerce platform with 3D jersey preview, Supabase RLS, Clerk admin CMS, and WhatsApp order flow.">
+  <meta name="theme-color" content="#050506">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body data-theme="dark">
+  <header class="case-nav">
+    <div class="case-nav-inner">
+      <a href="../index.html#proj-afgear" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i><span>Back to portfolio</span>
+      </a>
+      <div class="nav-right">
+        <span class="nav-crumb font-mono">04 / 06 · AF Gear</span>
+        <button class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon icon-moon"></i>
+          <i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-main">
+    <section class="case-hero" data-reveal>
+      <div class="case-eyebrow font-mono">
+        <span>Case study 04</span>
+        <span class="status-pill"><span class="status-dot"></span>Live on Vercel</span>
+      </div>
+      <h1 class="case-title">AF Gear <span class="case-title-sub">/ Teamwear</span></h1>
+      <p class="case-summary">
+        A custom athletic apparel and teamwear storefront built for clubs, schools, and squads — pairing a dark editorial catalog and interactive 3D jersey preview with server-verified pricing, an admin CMS, and WhatsApp checkout.
+      </p>
+      <div class="case-actions">
+        <a href="https://af-gear.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+          Open live site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="https://github.com/GovindTripathi22/AF-Gear" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <i class="fa-brands fa-github"></i> View repository
+        </a>
+      </div>
+    </section>
+
+    <dl class="specs-strip" data-reveal>
+      <div class="spec-block"><dt>Role</dt><dd>Full-Stack Architect</dd></div>
+      <div class="spec-block"><dt>Core Stack</dt><dd>Next.js 16 · React 19 · Three.js</dd></div>
+      <div class="spec-block"><dt>Backend</dt><dd>Supabase (RLS) · Clerk · Resend</dd></div>
+      <div class="spec-block"><dt>Repository</dt><dd class="font-mono">AF-Gear</dd></div>
+    </dl>
+
+    <figure class="showcase-frame" data-reveal>
+      <div class="frame-chrome">
+        <div class="frame-dots"><span></span><span></span><span></span></div>
+        <div class="frame-url font-mono">https://af-gear.vercel.app</div>
+        <a href="https://af-gear.vercel.app" target="_blank" rel="noopener noreferrer" class="frame-ext" aria-label="Open live site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="frame-viewport">
+        <img src="../images/projects/afgear.jpg" alt="Live screenshot of AF Gear at af-gear.vercel.app">
+      </div>
+    </figure>
+
+    <section class="case-grid" data-reveal>
+      <article class="case-card">
+        <span class="card-label font-mono">Overview</span>
+        <h2>Security-first custom apparel storefront.</h2>
+        <p>
+          Designed to take squad orders from browsing and 3D preview straight to verified confirmation: orders are priced server-side to prevent tampering, persisted in Supabase PostgreSQL with Row Level Security, emailed via Resend, and handed off to WhatsApp with a complete itemized summary.
+        </p>
+      </article>
+      <aside class="case-card">
+        <span class="card-label font-mono">Verified Tech Stack</span>
+        <h2>Built from repo dependencies.</h2>
+        <div class="tag-cloud">
+          <span>Next.js 16</span>
+          <span>React 19</span>
+          <span>TypeScript</span>
+          <span>@react-three/fiber</span>
+          <span>@react-three/drei</span>
+          <span>Supabase</span>
+          <span>Clerk</span>
+          <span>Resend</span>
+          <span>Framer Motion</span>
+          <span>Lenis</span>
+        </div>
+      </aside>
+    </section>
+
+    <section data-reveal>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-num font-mono">01</span>
+          <h3>3D jersey preview</h3>
+          <p>Integrated React Three Fiber and Drei viewer letting teams inspect custom kit designs in 3D before placing bulk orders.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">02</span>
+          <h3>Server-side checkout integrity</h3>
+          <p>Prices are verified on the server and protected by sliding-window rate limiting on the checkout endpoint.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">03</span>
+          <h3>Dual-guarded admin CMS</h3>
+          <p>Admin routes enforce both environment allow-lists and Clerk role checks backed by Supabase RLS policies.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">04</span>
+          <h3>ISR catalog &amp; WhatsApp flow</h3>
+          <p>Incremental Static Regeneration (60s) keeps product pages fast with automated Resend receipts and structured WhatsApp order handoff.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="sahyatri.html" class="pager-link">
+        <span class="pager-dir font-mono">← Previous</span>
+        <span class="pager-name">Sahyatri (Travel-OS)</span>
+      </a>
+      <a href="ocms.html" class="pager-link pager-next">
+        <span class="pager-dir font-mono">Next →</span>
+        <span class="pager-name">OCMS Headless CMS</span>
+      </a>
+    </nav>
+
+    <footer class="case-footer font-mono">
+      <span>Govind Tripathi · Real live screenshot captured from af-gear.vercel.app</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+  </main>
+
+  <script src="project.js"></script>
+</body>
+</html>

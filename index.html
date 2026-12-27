@@ -40,7 +40,7 @@
     <canvas id="scene-3d-canvas" aria-label="Interactive 3D developer laptop"></canvas>
     <div class="stage-fade" aria-hidden="true"></div>
     <div class="webgl-fallback" id="webgl-fallback" hidden>
-      <img src="images/prismhand.jpg" alt="Featured project preview">
+      <img src="images/projects/gamanchakra.jpg" alt="Voyage v3 live project screenshot">
     </div>
   </div>
 
@@ -54,7 +54,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#about" class="nav-link clickable-element" data-scroll-to="about">About</a>
-        <a href="#work" class="nav-link clickable-element" data-scroll-to="proj-prismhand">Work</a>
+        <a href="#proj-voyage" class="nav-link clickable-element" data-scroll-to="proj-voyage">Work</a>
         <a href="#stack" class="nav-link clickable-element" data-scroll-to="stack">Stack</a>
         <a href="#experience" class="nav-link clickable-element" data-scroll-to="experience">Experience</a>
         <a href="#connect" class="nav-link clickable-element" data-scroll-to="connect">Contact</a>
@@ -81,7 +81,7 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="#about" class="drawer-link clickable-element" data-scroll-to="about">About</a>
-      <a href="#proj-prismhand" class="drawer-link clickable-element" data-scroll-to="proj-prismhand">Work</a>
+      <a href="#proj-voyage" class="drawer-link clickable-element" data-scroll-to="proj-voyage">Work</a>
       <a href="#stack" class="drawer-link clickable-element" data-scroll-to="stack">Stack</a>
       <a href="#experience" class="drawer-link clickable-element" data-scroll-to="experience">Experience</a>
       <a href="#connect" class="drawer-link clickable-element" data-scroll-to="connect">Contact</a>
@@ -96,10 +96,10 @@
   <aside class="chapter-rail" id="chapter-rail" aria-label="Section index">
     <button class="rail-tick active clickable-element" data-target="intro" aria-label="Intro"><span class="rail-label font-mono">Intro</span></button>
     <button class="rail-tick clickable-element" data-target="about" aria-label="About"><span class="rail-label font-mono">About</span></button>
-    <button class="rail-tick clickable-element" data-target="proj-prismhand" aria-label="PrismHand"><span class="rail-label font-mono">01</span></button>
-    <button class="rail-tick clickable-element" data-target="proj-voyage" aria-label="GamanChakra"><span class="rail-label font-mono">02</span></button>
-    <button class="rail-tick clickable-element" data-target="proj-obsidian" aria-label="Obsidian"><span class="rail-label font-mono">03</span></button>
-    <button class="rail-tick clickable-element" data-target="proj-ocms" aria-label="OCMS"><span class="rail-label font-mono">04</span></button>
+    <button class="rail-tick clickable-element" data-target="proj-voyage" aria-label="Voyage v3"><span class="rail-label font-mono">01</span></button>
+    <button class="rail-tick clickable-element" data-target="proj-pdfzen" aria-label="PDFZen"><span class="rail-label font-mono">02</span></button>
+    <button class="rail-tick clickable-element" data-target="proj-sahyatri" aria-label="Sahyatri"><span class="rail-label font-mono">03</span></button>
+    <button class="rail-tick clickable-element" data-target="proj-afgear" aria-label="AF Gear"><span class="rail-label font-mono">04</span></button>
     <button class="rail-tick clickable-element" data-target="stack" aria-label="Stack"><span class="rail-label font-mono">Stack</span></button>
     <button class="rail-tick clickable-element" data-target="connect" aria-label="Contact"><span class="rail-label font-mono">Contact</span></button>
   </aside>
@@ -177,7 +177,7 @@
           </p>
 
           <div class="btn-row">
-            <a href="#proj-prismhand" class="btn btn-solid clickable-element" data-scroll-to="proj-prismhand">
+            <a href="#proj-voyage" class="btn btn-solid clickable-element" data-scroll-to="proj-voyage">
               <span>View projects</span>
               <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
@@ -267,69 +267,38 @@
       </div>
     </section>
 
-    <!-- 02–05: PROJECTS -->
+    <!-- 02–05: REAL LIVE PROJECTS -->
     <div id="work">
 
-      <!-- 01: PrismHand -->
-      <section class="chapter chapter-project" id="proj-prismhand" data-chapter="2">
+      <!-- 01: Voyage v3 (GamanChakra) -->
+      <section class="chapter chapter-project" id="proj-voyage" data-chapter="2">
         <div class="chapter-inner align-left">
           <article class="panel project-panel" data-reveal>
             <div class="panel-top font-mono">
               <span class="index-tag">01 / 04</span>
-              <span class="status-tag">WebGL · MediaPipe</span>
-            </div>
-
-            <button class="project-thumb clickable-element" data-project-id="prismhand" aria-label="Open PrismHand details">
-              <img src="images/prismhand.jpg" alt="PrismHand interface screenshot" loading="lazy">
-            </button>
-
-            <h2 class="project-title">PrismHand</h2>
-            <p class="panel-copy">
-              Browser-based fingertip tracking using MediaPipe Hands. Tracks 21 3D hand landmarks in real time to drive a spring-physics WebGL particle surface.
-            </p>
-
-            <div class="tag-row font-mono">
-              <span>WebGL</span>
-              <span>Three.js</span>
-              <span>MediaPipe</span>
-              <span>React</span>
-            </div>
-
-            <div class="btn-row">
-              <button class="btn btn-solid clickable-element" data-project-id="prismhand">Details</button>
-              <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="btn btn-outline clickable-element">GitHub</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 02: Voyage / GamanChakra -->
-      <section class="chapter chapter-project" id="proj-voyage" data-chapter="3">
-        <div class="chapter-inner align-right">
-          <article class="panel project-panel" data-reveal>
-            <div class="panel-top font-mono">
-              <span class="index-tag">02 / 04</span>
               <span class="status-tag tag-live">Live</span>
             </div>
 
-            <button class="project-thumb clickable-element" data-project-id="voyage" aria-label="Open Voyage details">
-              <img src="images/voyage.jpg" alt="Voyage GamanChakra interface screenshot" loading="lazy">
-            </button>
+            <a href="projects/voyage.html" class="project-thumb clickable-element" aria-label="Open Voyage v3 case study">
+              <img src="images/projects/gamanchakra.jpg" alt="Live screenshot of Voyage v3 (GamanChakra)" loading="lazy">
+            </a>
 
-            <h2 class="project-title">GamanChakra <span class="title-note">Voyage</span></h2>
+            <h2 class="project-title">Voyage v3 <span class="title-note">GamanChakra</span></h2>
             <p class="panel-copy">
-              AI-assisted trip planner that builds multi-city itineraries, stays, and budget breakdowns over an interactive map interface.
+              Autonomous travel-risk OS pairing real-time world news monitoring with Chakra-Nano (an in-house small language model trained in the repo) and a multilingual voice co-pilot.
             </p>
 
             <div class="tag-row font-mono">
-              <span>TypeScript</span>
               <span>Next.js</span>
-              <span>Spring Boot</span>
-              <span>Maps</span>
+              <span>TypeScript</span>
+              <span>Prisma</span>
+              <span>Leaflet</span>
             </div>
 
             <div class="btn-row">
-              <button class="btn btn-solid clickable-element" data-project-id="voyage">Details</button>
+              <a href="projects/voyage.html" class="btn btn-solid clickable-element">
+                <span>Case study</span><span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
               <a href="https://gaman-chakra.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline clickable-element">Live site</a>
               <a href="https://github.com/GovindTripathi22/GamanChakra" target="_blank" rel="noopener noreferrer" class="btn btn-square clickable-element" aria-label="GamanChakra GitHub">
                 <i class="fa-brands fa-github"></i>
@@ -339,41 +308,84 @@
         </div>
       </section>
 
-      <!-- 03: Obsidian -->
-      <section class="chapter chapter-project" id="proj-obsidian" data-chapter="4">
-        <div class="chapter-inner align-left">
+      <!-- 02: PDFZen -->
+      <section class="chapter chapter-project" id="proj-pdfzen" data-chapter="3">
+        <div class="chapter-inner align-right">
           <article class="panel project-panel" data-reveal>
             <div class="panel-top font-mono">
-              <span class="index-tag">03 / 04</span>
-              <span class="status-tag">TypeScript · React</span>
+              <span class="index-tag">02 / 04</span>
+              <span class="status-tag tag-live">Live</span>
             </div>
 
-            <button class="project-thumb clickable-element" data-project-id="obsidian" aria-label="Open Obsidian details">
-              <img src="images/obsidian.jpg" alt="Obsidian Workspace screenshot" loading="lazy">
-            </button>
+            <a href="projects/pdfzen.html" class="project-thumb clickable-element" aria-label="Open PDFZen case study">
+              <img src="images/projects/pdfzen.jpg" alt="Live screenshot of PDFZen" loading="lazy">
+            </a>
 
-            <h2 class="project-title">Obsidian</h2>
+            <h2 class="project-title">PDFZen <span class="title-note">572+ tools</span></h2>
             <p class="panel-copy">
-              Visual note graph and AI-assisted web workspace that turns Markdown notes and wiki-links into a navigable connection graph.
+              Privacy-first client-side browser tools suite covering PDF, image, developer, text/LaTeX, audio/video, and conversion workflows running locally in browser RAM with zero server uploads.
             </p>
 
             <div class="tag-row font-mono">
-              <span>TypeScript</span>
-              <span>React</span>
-              <span>Node.js</span>
-              <span>Markdown</span>
+              <span>JavaScript</span>
+              <span>PWA</span>
+              <span>WASM</span>
+              <span>OmniConvert</span>
             </div>
 
             <div class="btn-row">
-              <button class="btn btn-solid clickable-element" data-project-id="obsidian">Details</button>
-              <a href="https://github.com/GovindTripathi22/Obsidian" target="_blank" rel="noopener noreferrer" class="btn btn-outline clickable-element">GitHub</a>
+              <a href="projects/pdfzen.html" class="btn btn-solid clickable-element">
+                <span>Case study</span><span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://pdf-m-erger.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline clickable-element">Live site</a>
+              <a href="https://github.com/GovindTripathi22/PDF-MErger" target="_blank" rel="noopener noreferrer" class="btn btn-square clickable-element" aria-label="PDF-MErger GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- 04: OCMS -->
-      <section class="chapter chapter-project" id="proj-ocms" data-chapter="5">
+      <!-- 03: Sahyatri (Travel-OS) -->
+      <section class="chapter chapter-project" id="proj-sahyatri" data-chapter="4">
+        <div class="chapter-inner align-left">
+          <article class="panel project-panel" data-reveal>
+            <div class="panel-top font-mono">
+              <span class="index-tag">03 / 04</span>
+              <span class="status-tag tag-live">Live</span>
+            </div>
+
+            <a href="projects/sahyatri.html" class="project-thumb clickable-element" aria-label="Open Sahyatri case study">
+              <img src="images/projects/travelos.jpg" alt="Live screenshot of Sahyatri (Travel-OS)" loading="lazy">
+            </a>
+
+            <h2 class="project-title">Sahyatri <span class="title-note">Travel-OS</span></h2>
+            <p class="panel-copy">
+              Collaborative group travel OS combining shared timelines, proactive dietary schedule adaptation, group decision voting, expense splitting, and a voice copilot.
+            </p>
+
+            <div class="tag-row font-mono">
+              <span>Next.js 14</span>
+              <span>TypeScript</span>
+              <span>Firebase</span>
+              <span>Tailwind</span>
+            </div>
+
+            <div class="btn-row">
+              <a href="projects/sahyatri.html" class="btn btn-solid clickable-element">
+                <span>Case study</span><span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://travel-os-eight-liard.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline clickable-element">Live site</a>
+              <a href="https://github.com/GovindTripathi22/Travel-OS" target="_blank" rel="noopener noreferrer" class="btn btn-square clickable-element" aria-label="Travel-OS GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04: AF Gear -->
+      <section class="chapter chapter-project" id="proj-afgear" data-chapter="5">
         <div class="chapter-inner align-right">
           <article class="panel project-panel" data-reveal>
             <div class="panel-top font-mono">
@@ -381,26 +393,28 @@
               <span class="status-tag tag-live">Live</span>
             </div>
 
-            <button class="project-thumb clickable-element" data-project-id="ocms" aria-label="Open OCMS details">
-              <img src="images/ocms.jpg" alt="OCMS Portal interface screenshot" loading="lazy">
-            </button>
+            <a href="projects/af-gear.html" class="project-thumb clickable-element" aria-label="Open AF Gear case study">
+              <img src="images/projects/afgear.jpg" alt="Live screenshot of AF Gear" loading="lazy">
+            </a>
 
-            <h2 class="project-title">OCMS Portal</h2>
+            <h2 class="project-title">AF Gear <span class="title-note">Teamwear</span></h2>
             <p class="panel-copy">
-              College management platform for students, faculty, course enrollment, attendance tracking, and JWT-secured authentication logs.
+              Custom athletic apparel e-commerce platform with interactive 3D jersey preview, server-verified pricing, Supabase RLS, Clerk admin CMS, and WhatsApp order checkout.
             </p>
 
             <div class="tag-row font-mono">
-              <span>Java</span>
-              <span>Spring Boot</span>
-              <span>JWT</span>
-              <span>PostgreSQL</span>
+              <span>Next.js 16</span>
+              <span>Three.js</span>
+              <span>Supabase</span>
+              <span>Clerk</span>
             </div>
 
             <div class="btn-row">
-              <button class="btn btn-solid clickable-element" data-project-id="ocms">Details</button>
-              <a href="https://ocms-one.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline clickable-element">Live site</a>
-              <a href="https://github.com/GovindTripathi22/OCMS" target="_blank" rel="noopener noreferrer" class="btn btn-square clickable-element" aria-label="OCMS GitHub">
+              <a href="projects/af-gear.html" class="btn btn-solid clickable-element">
+                <span>Case study</span><span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://af-gear.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-outline clickable-element">Live site</a>
+              <a href="https://github.com/GovindTripathi22/AF-Gear" target="_blank" rel="noopener noreferrer" class="btn btn-square clickable-element" aria-label="AF Gear GitHub">
                 <i class="fa-brands fa-github"></i>
               </a>
             </div>
@@ -462,14 +476,14 @@
           </div>
 
           <div class="sub-section">
-            <h3 class="sub-label font-mono">More repositories</h3>
+            <h3 class="sub-label font-mono">More case studies &amp; repos</h3>
             <div class="repo-links font-mono">
-              <a href="https://travel-os-eight-liard.vercel.app" target="_blank" rel="noopener noreferrer" class="repo-link clickable-element">Travel-OS ↗</a>
+              <a href="projects/ocms.html" class="repo-link clickable-element">OCMS CMS →</a>
+              <a href="projects/gogo.html" class="repo-link clickable-element">GoGo Energy →</a>
+              <a href="https://alpha-script.vercel.app" target="_blank" rel="noopener noreferrer" class="repo-link clickable-element">Alpha Script ↗</a>
+              <a href="https://github.com/GovindTripathi22/Obsidian" target="_blank" rel="noopener noreferrer" class="repo-link clickable-element">Obsidian</a>
               <a href="https://github.com/GovindTripathi22/FinRag" target="_blank" rel="noopener noreferrer" class="repo-link clickable-element">FinRag</a>
               <a href="https://github.com/GovindTripathi22/DocGuru" target="_blank" rel="noopener noreferrer" class="repo-link clickable-element">DocGuru</a>
-              <a href="https://github.com/GovindTripathi22/AutoApply" target="_blank" rel="noopener noreferrer" class="repo-link clickable-element">AutoApply</a>
-              <a href="https://github.com/GovindTripathi22/NewsPulse" target="_blank" rel="noopener noreferrer" class="repo-link clickable-element">NewsPulse</a>
-              <a href="https://github.com/GovindTripathi22/Sarthi" target="_blank" rel="noopener noreferrer" class="repo-link clickable-element">Sarthi</a>
             </div>
           </div>
         </article>

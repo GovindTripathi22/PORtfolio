@@ -6,46 +6,55 @@
 
 import { initPortfolioScene } from './scene3d.js';
 
+const PROJECT_PAGES = {
+  voyage: 'projects/voyage.html',
+  pdfzen: 'projects/pdfzen.html',
+  sahyatri: 'projects/sahyatri.html',
+  afgear: 'projects/af-gear.html',
+  ocms: 'projects/ocms.html',
+  gogo: 'projects/gogo.html'
+};
+
 const PROJECT_DATABASE = {
-  prismhand: {
-    title: 'PrismHand',
-    category: 'WebGL · MediaPipe',
-    desc: 'Browser-based fingertip tracking using MediaPipe Hands. Extracts 21 3D hand landmarks in real time to drive a spring-physics WebGL particle surface.',
-    arch: 'MediaPipe Hands runs client-side in the browser to extract webcam hand coordinates, mapping each landmark onto a GPU-accelerated WebGL stage with spring-physics displacement shaders.',
-    tech: ['WebGL', 'Three.js', 'MediaPipe', 'React'],
-    img: 'images/prismhand.jpg',
-    github: 'https://github.com/GovindTripathi22',
-    demo: ''
-  },
   voyage: {
-    title: 'GamanChakra (Voyage)',
-    category: 'Full-Stack Trip Planner',
-    desc: 'AI-assisted trip planner that generates multi-city itineraries, stays, and budget breakdowns over an interactive map interface.',
-    arch: 'TypeScript and Next.js frontend paired with backend REST services and structured LLM planning prompts, rendering route markers and budget analytics in real time.',
-    tech: ['TypeScript', 'Next.js', 'Spring Boot', 'Maps'],
-    img: 'images/voyage.jpg',
+    title: 'Voyage v3 (GamanChakra)',
+    category: 'Travel-Risk OS · Next.js',
+    desc: 'Autonomous travel-risk OS monitoring live world news with Chakra-Nano (in-house SLM), multilingual voice co-pilot, and automated advisories.',
+    arch: 'Next.js App Router, Prisma, Leaflet/d3-geo maps, fast-xml-parser news feeds, and offline DRILL fallback.',
+    tech: ['Next.js', 'TypeScript', 'Prisma', 'Leaflet'],
+    img: 'images/projects/gamanchakra.jpg',
     github: 'https://github.com/GovindTripathi22/GamanChakra',
     demo: 'https://gaman-chakra.vercel.app'
   },
-  obsidian: {
-    title: 'Obsidian',
-    category: 'TypeScript · React',
-    desc: 'Visual note graph and AI-assisted web workspace that indexes Markdown notes and wiki-links into a navigable connection graph.',
-    arch: 'React and TypeScript client backed by Node.js tooling. Parses [[wiki-link]] syntax into adjacency graphs rendered via force-directed simulation.',
-    tech: ['TypeScript', 'React', 'Node.js', 'Markdown'],
-    img: 'images/obsidian.jpg',
-    github: 'https://github.com/GovindTripathi22/Obsidian',
-    demo: ''
+  pdfzen: {
+    title: 'PDFZen',
+    category: 'Client-Side Browser Tools',
+    desc: 'Privacy-first suite of 572 registered tools (PDF, Image, Dev, Text/LaTeX, Audio & Converter) running locally in browser RAM.',
+    arch: 'Zero-upload client-side processing with service worker caching, OmniConvert, and automated E2E audits.',
+    tech: ['JavaScript', 'PWA', 'WASM', 'OmniConvert'],
+    img: 'images/projects/pdfzen.jpg',
+    github: 'https://github.com/GovindTripathi22/PDF-MErger',
+    demo: 'https://pdf-m-erger.vercel.app'
   },
-  ocms: {
-    title: 'OCMS Portal',
-    category: 'Java · Spring Boot',
-    desc: 'College management platform covering students, faculty, course enrollment, attendance analytics, and JWT authentication logs.',
-    arch: 'Layered Spring Boot controller/service/repository architecture with stateless JWT security filters, PostgreSQL persistence, and a TypeScript dashboard deployed on Vercel.',
-    tech: ['Java', 'Spring Boot', 'JWT', 'PostgreSQL'],
-    img: 'images/ocms.jpg',
-    github: 'https://github.com/GovindTripathi22/OCMS',
-    demo: 'https://ocms-one.vercel.app'
+  sahyatri: {
+    title: 'Sahyatri (Travel-OS)',
+    category: 'Group Travel OS',
+    desc: 'Collaborative group travel OS with proactive dietary schedule adaptation, group decision voting, debt minimization, and Sahayak voice copilot.',
+    arch: 'Next.js 14, TypeScript, Tailwind CSS, and Firebase Auth.',
+    tech: ['Next.js 14', 'TypeScript', 'Firebase', 'Tailwind'],
+    img: 'images/projects/travelos.jpg',
+    github: 'https://github.com/GovindTripathi22/Travel-OS',
+    demo: 'https://travel-os-eight-liard.vercel.app'
+  },
+  afgear: {
+    title: 'AF Gear',
+    category: 'Custom Teamwear E-Commerce',
+    desc: 'Custom athletic apparel storefront featuring 3D jersey preview, server-side checkout pricing, Supabase RLS, Clerk admin CMS, and WhatsApp orders.',
+    arch: 'Next.js 16, React 19, React Three Fiber, Supabase PostgreSQL, Clerk RBAC, and Resend email receipts.',
+    tech: ['Next.js 16', 'Three.js', 'Supabase', 'Clerk'],
+    img: 'images/projects/afgear.jpg',
+    github: 'https://github.com/GovindTripathi22/AF-Gear',
+    demo: 'https://af-gear.vercel.app'
   }
 };
 
@@ -131,8 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
       onThemeChange: (theme) => applyThemeChoice(theme),
       onFinishChange: (finish) => syncFinishSwatch(finish),
       onOpenProject: (id) => {
-        setInspectMode(false);
-        setTimeout(() => openModal(id), 120);
+        if (PROJECT_PAGES[id]) window.location.href = PROJECT_PAGES[id];
+        else { setInspectMode(false); setTimeout(() => openModal(id), 120); }
       }
     });
   } catch (err) {
@@ -239,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
         railTicks.forEach((t) => t.classList.toggle('active', t.dataset.target === id));
-        const mapped = id.startsWith('proj-') ? 'proj-prismhand' : (id === 'intro' ? '__none__' : id);
+        const mapped = id.startsWith('proj-') ? 'proj-voyage' : (id === 'intro' ? '__none__' : id);
         navLinks.forEach((l) => l.classList.toggle('active', l.dataset.scrollTo === mapped));
       });
     },

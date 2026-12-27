@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>OCMS Headless CMS — Govind Tripathi</title>
+  <meta name="description" content="OCMS — local-first, deterministic headless CMS and 3D editor built by team SPACHT with Next.js, AST patching, and GitHub sync.">
+  <meta name="theme-color" content="#050506">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body data-theme="dark">
+  <header class="case-nav">
+    <div class="case-nav-inner">
+      <a href="../index.html#stack" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i><span>Back to portfolio</span>
+      </a>
+      <div class="nav-right">
+        <span class="nav-crumb font-mono">05 / 06 · OCMS</span>
+        <button class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon icon-moon"></i>
+          <i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-main">
+    <section class="case-hero" data-reveal>
+      <div class="case-eyebrow font-mono">
+        <span>Case study 05</span>
+        <span class="status-pill"><span class="status-dot"></span>Live on Vercel</span>
+      </div>
+      <h1 class="case-title">OCMS <span class="case-title-sub">/ by SPACHT</span></h1>
+      <p class="case-summary">
+        A local-first, 100% deterministic headless CMS and 3D workspace. Point it at any website URL to scrape editable DOM nodes, generate typed schemas, visually edit copy/media/3D models, and commit changes straight back to GitHub.
+      </p>
+      <div class="case-actions">
+        <a href="https://ocms-one.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+          Open live site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="https://github.com/GovindTripathi22/OCMS" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <i class="fa-brands fa-github"></i> View repository
+        </a>
+      </div>
+    </section>
+
+    <dl class="specs-strip" data-reveal>
+      <div class="spec-block"><dt>Team</dt><dd>SPACHT</dd></div>
+      <div class="spec-block"><dt>Core Stack</dt><dd>Next.js 14 · Prisma · NextAuth v5</dd></div>
+      <div class="spec-block"><dt>AST &amp; 3D</dt><dd>Babel AST · R3F · glTF-Transform</dd></div>
+      <div class="spec-block"><dt>Repository</dt><dd class="font-mono">OCMS</dd></div>
+    </dl>
+
+    <figure class="showcase-frame" data-reveal>
+      <div class="frame-chrome">
+        <div class="frame-dots"><span></span><span></span><span></span></div>
+        <div class="frame-url font-mono">https://ocms-one.vercel.app</div>
+        <a href="https://ocms-one.vercel.app" target="_blank" rel="noopener noreferrer" class="frame-ext" aria-label="Open live site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="frame-viewport">
+        <img src="../images/projects/ocms.jpg" alt="Live screenshot of OCMS at ocms-one.vercel.app">
+      </div>
+    </figure>
+
+    <p class="notice-note" data-reveal>
+      Note: The public Vercel preview currently displays an environment setup banner because <code>ENCRYPTION_KEY</code> is intentionally omitted on the unauthenticated demo deployment. Run locally with Docker Compose or <code>.env</code> for full GitHub sync.
+    </p>
+
+    <section class="case-grid" data-reveal>
+      <article class="case-card">
+        <span class="card-label font-mono">Overview</span>
+        <h2>Zero AI calls. Zero vendor lock-in.</h2>
+        <p>
+          OCMS uses Cheerio with SSRF protections to extract editable fields, Babel AST parsing/generation to patch source code deterministically, and Octokit to push clean commits directly to GitHub. It also integrates React Three Fiber, glTF-Transform, and Meshoptimizer to optimize and edit 3D models inside the workspace.
+        </p>
+      </article>
+      <aside class="case-card">
+        <span class="card-label font-mono">Verified Tech Stack</span>
+        <h2>Built from repo dependencies.</h2>
+        <div class="tag-cloud">
+          <span>Next.js 14</span>
+          <span>TypeScript</span>
+          <span>Prisma</span>
+          <span>NextAuth v5</span>
+          <span>@babel/parser</span>
+          <span>@babel/traverse</span>
+          <span>@octokit/rest</span>
+          <span>Cheerio</span>
+          <span>@react-three/fiber</span>
+          <span>@gltf-transform/core</span>
+          <span>meshoptimizer</span>
+          <span>AWS S3</span>
+        </div>
+      </aside>
+    </section>
+
+    <section data-reveal>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-num font-mono">01</span>
+          <h3>SSRF-protected web scraper</h3>
+          <p>Fetches external URLs safely and maps DOM hierarchies into structured editable content nodes.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">02</span>
+          <h3>Deterministic AST code patcher</h3>
+          <p>Uses Babel parser, traverse, and generator to apply source edits accurately without LLM guesswork.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">03</span>
+          <h3>Integrated 3D model pipeline</h3>
+          <p>Preview, inspect, and compress GLB/GLTF assets directly inside the CMS with glTF-Transform and Meshoptimizer.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">04</span>
+          <h3>One-click GitHub sync</h3>
+          <p>Commits updated copy, media URLs, and models straight back to your connected repository via Octokit.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="af-gear.html" class="pager-link">
+        <span class="pager-dir font-mono">← Previous</span>
+        <span class="pager-name">AF Gear</span>
+      </a>
+      <a href="gogo.html" class="pager-link pager-next">
+        <span class="pager-dir font-mono">Next →</span>
+        <span class="pager-name">GoGo Imperial Energy</span>
+      </a>
+    </nav>
+
+    <footer class="case-footer font-mono">
+      <span>Govind Tripathi · Real live screenshot captured from ocms-one.vercel.app</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+  </main>
+
+  <script src="project.js"></script>
+</body>
+</html>

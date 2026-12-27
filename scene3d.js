@@ -31,10 +31,10 @@ const FINISH_PRESETS = {
 const KEYFRAMES = [
   { t: 0.00, cam: [-0.28, 2.52, 8.85], target: [0.0, 0.92, 0.0], stageX: 1.56, stageRotY: -0.34, lidDeg: 105, explode: 0.0, screen: 'desktop' },
   { t: 0.14, cam: [0.85, 2.1, 7.25], target: [0.0, 0.92, 0.0], stageX: -1.35, stageRotY: 0.38, lidDeg: 108, explode: 0.0, screen: 'desktop' },
-  { t: 0.28, cam: [-0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: 1.32, stageRotY: -0.18, lidDeg: 101, explode: 0.0, screen: 'prismhand' },
-  { t: 0.42, cam: [0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: -1.32, stageRotY: 0.18, lidDeg: 101, explode: 0.0, screen: 'voyage' },
-  { t: 0.56, cam: [-0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: 1.32, stageRotY: -0.18, lidDeg: 101, explode: 0.0, screen: 'obsidian' },
-  { t: 0.70, cam: [0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: -1.32, stageRotY: 0.18, lidDeg: 101, explode: 0.0, screen: 'ocms' },
+  { t: 0.28, cam: [-0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: 1.32, stageRotY: -0.18, lidDeg: 101, explode: 0.0, screen: 'voyage' },
+  { t: 0.42, cam: [0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: -1.32, stageRotY: 0.18, lidDeg: 101, explode: 0.0, screen: 'pdfzen' },
+  { t: 0.56, cam: [-0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: 1.32, stageRotY: -0.18, lidDeg: 101, explode: 0.0, screen: 'sahyatri' },
+  { t: 0.70, cam: [0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: -1.32, stageRotY: 0.18, lidDeg: 101, explode: 0.0, screen: 'afgear' },
   { t: 0.84, cam: [-1.2, 3.75, 8.4], target: [0.0, 1.48, 0.0], stageX: 1.54, stageRotY: -0.36, lidDeg: 120, explode: 1.0, screen: 'architecture' },
   { t: 1.00, cam: [0.0, 1.8, 7.8], target: [0.0, 0.96, 0.0], stageX: 0.0, stageRotY: 0.0, lidDeg: 84, explode: 0.0, screen: 'standby' }
 ];
@@ -82,19 +82,19 @@ const EDITOR_FILES = {
     'export const developer = {',
     '  name: "Govind Tripathi",',
     '  location: "India (IST)",',
-    '  focus: ["React", "Next.js", "Spring Boot"],',
-    '  data: ["PostgreSQL", "MongoDB", "Redis"],',
+    '  focus: ["Next.js", "TypeScript", "Java", "Three.js"],',
+    '  data: ["PostgreSQL", "Prisma", "Supabase", "Redis"],',
     '',
-    '  selectedWork: {',
-    '    prismhand: "WebGL + MediaPipe",',
-    '    gamanChakra: "gaman-chakra.vercel.app",',
-    '    obsidian: "Markdown graph workspace",',
-    '    ocms: "ocms-one.vercel.app"',
+    '  liveProjects: {',
+    '    voyage: "gaman-chakra.vercel.app",',
+    '    pdfzen: "pdf-m-erger.vercel.app",',
+    '    sahyatri: "travel-os-eight-liard.vercel.app",',
+    '    afGear: "af-gear.vercel.app",',
+    '    ocms: "ocms-one.vercel.app",',
+    '    gogo: "gogo-2.vercel.app"',
     '  },',
-    '',
     '  available: true',
-    '};',
-    '// Click here or type on your keyboard to edit live!'
+    '};'
   ],
   'api/auth.java': [
     '@RestController',
@@ -110,10 +110,12 @@ const EDITOR_FILES = {
   ],
   'projects.json': [
     '[',
-    '  { "id": "prismhand", "stack": "WebGL / MediaPipe" },',
-    '  { "id": "voyage", "url": "gaman-chakra.vercel.app" },',
-    '  { "id": "obsidian", "stack": "TypeScript / Graph" },',
-    '  { "id": "ocms", "url": "ocms-one.vercel.app" }',
+    '  { "id": "voyage",   "url": "gaman-chakra.vercel.app" },',
+    '  { "id": "pdfzen",   "url": "pdf-m-erger.vercel.app" },',
+    '  { "id": "sahyatri", "url": "travel-os-eight-liard.vercel.app" },',
+    '  { "id": "afgear",   "url": "af-gear.vercel.app" },',
+    '  { "id": "ocms",     "url": "ocms-one.vercel.app" },',
+    '  { "id": "gogo",     "url": "gogo-2.vercel.app" }',
     ']'
   ],
   'README.md': [
@@ -131,10 +133,10 @@ const EDITOR_FILES = {
 };
 
 const BROWSER_PROJECTS = {
-  prismhand: { label: 'PrismHand', url: 'github.com/GovindTripathi22', imgKey: 'prismhand' },
-  voyage: { label: 'GamanChakra', url: 'gaman-chakra.vercel.app', imgKey: 'voyage' },
-  obsidian: { label: 'Obsidian', url: 'github.com/GovindTripathi22/Obsidian', imgKey: 'obsidian' },
-  ocms: { label: 'OCMS Portal', url: 'ocms-one.vercel.app', imgKey: 'ocms' }
+  voyage:   { label: 'Voyage v3', url: 'gaman-chakra.vercel.app', imgKey: 'voyage', page: 'projects/voyage.html' },
+  pdfzen:   { label: 'PDFZen',    url: 'pdf-m-erger.vercel.app',  imgKey: 'pdfzen', page: 'projects/pdfzen.html' },
+  sahyatri: { label: 'Sahyatri',  url: 'travel-os-eight-liard.vercel.app', imgKey: 'sahyatri', page: 'projects/sahyatri.html' },
+  afgear:   { label: 'AF Gear',   url: 'af-gear.vercel.app',      imgKey: 'afgear', page: 'projects/af-gear.html' }
 };
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -351,10 +353,12 @@ export function initPortfolioScene(options = {}) {
 
   const projectImages = {};
   Object.entries({
-    prismhand: 'images/prismhand.jpg',
-    voyage: 'images/voyage.jpg',
-    obsidian: 'images/obsidian.jpg',
-    ocms: 'images/ocms.jpg'
+    voyage: 'images/projects/gamanchakra.jpg',
+    pdfzen: 'images/projects/pdfzen.jpg',
+    sahyatri: 'images/projects/travelos.jpg',
+    afgear: 'images/projects/afgear.jpg',
+    ocms: 'images/projects/ocms.jpg',
+    gogo: 'images/projects/gogo2.jpg'
   }).forEach(([key, src]) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -374,7 +378,7 @@ export function initPortfolioScene(options = {}) {
   const os = {
     activeApp: 'editor', // editor | terminal | browser | notes | settings | architecture | standby
     activeFile: 'portfolio.ts',
-    browserProj: 'prismhand',
+    browserProj: 'voyage',
     cursorX: 640,
     cursorY: 380,
     showCursor: false,
@@ -455,16 +459,18 @@ export function initPortfolioScene(options = {}) {
     } else if (low === 'about' || low === 'whoami') {
       push('Govind Tripathi — B.Tech CS student & Full-Stack Developer (India).', 'Stack: React, Next.js, TypeScript, Java, Spring Boot, PostgreSQL, Three.js.');
     } else if (low === 'projects' || low === 'ls') {
-      push('01 prismhand   WebGL / MediaPipe', '02 voyage      gaman-chakra.vercel.app', '03 obsidian    github.com/GovindTripathi22/Obsidian', '04 ocms        ocms-one.vercel.app');
+      push('01 voyage    gaman-chakra.vercel.app', '02 pdfzen    pdf-m-erger.vercel.app', '03 sahyatri  travel-os-eight-liard.vercel.app', '04 afgear    af-gear.vercel.app', '05 ocms      ocms-one.vercel.app', '06 gogo      gogo-2.vercel.app');
     } else if (low.startsWith('open ')) {
       const target = low.slice(5).trim();
-      const map = { prismhand: 'prismhand', voyage: 'voyage', gamanchakra: 'voyage', obsidian: 'obsidian', ocms: 'ocms' };
+      const map = { voyage: 'voyage', gamanchakra: 'voyage', pdfzen: 'pdfzen', pdf: 'pdfzen', sahyatri: 'sahyatri', travelos: 'sahyatri', afgear: 'afgear', 'af-gear': 'afgear' };
       if (map[target]) {
         os.browserProj = map[target];
         os.activeApp = 'browser';
         push(`Opening ${target} in Browser...`);
+      } else if (target === 'ocms' || target === 'gogo') {
+        window.location.href = `projects/${target}.html`;
       } else {
-        push(`Unknown project: ${target}. Try: open ocms`);
+        push(`Unknown project: ${target}. Try: open voyage | pdfzen | sahyatri | afgear`);
       }
     } else if (low === 'stats' || low === 'views' || low === 'github') {
       const repos = document.getElementById('stat-gh-repos')?.textContent || '63';
@@ -785,7 +791,7 @@ export function initPortfolioScene(options = {}) {
       }
       drawDock();
     } else if (os.activeApp === 'browser') {
-      const proj = BROWSER_PROJECTS[os.browserProj] || BROWSER_PROJECTS.prismhand;
+      const proj = BROWSER_PROJECTS[os.browserProj] || BROWSER_PROJECTS.voyage;
       drawMenuBar(proj.label);
 
       // Browser bar
@@ -1437,7 +1443,7 @@ export function initPortfolioScene(options = {}) {
   }, 530);
 
   // Dynamic chapter scroll sync
-  const CHAPTER_IDS = ['intro', 'about', 'proj-prismhand', 'proj-voyage', 'proj-obsidian', 'proj-ocms', 'stack', 'connect'];
+  const CHAPTER_IDS = ['intro', 'about', 'proj-voyage', 'proj-pdfzen', 'proj-sahyatri', 'proj-afgear', 'stack', 'connect'];
   function syncKeyframePositions() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     CHAPTER_IDS.forEach((id, idx) => {
