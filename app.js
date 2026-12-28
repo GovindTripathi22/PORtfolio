@@ -1,72 +1,106 @@
 /* ============================================================================
    Govind Tripathi — Portfolio Controller
-   Clean ES module wiring 3D hardware scene, mobile drawer, live telemetry,
-   GitHub API + contributions grid, theme sync, and project modals.
+   Connects real rigged MacBook Pro M3 16" GLB stage, Project Index Ledger,
+   tactile Web Audio SFX, live GitHub API heatmap, real CounterAPI views,
+   Paper/Carbon theme sync, and responsive mobile drawer.
    ============================================================================ */
 
 import { initPortfolioScene } from './scene3d.js';
 
-const PROJECT_PAGES = {
-  voyage: 'projects/voyage.html',
-  pdfzen: 'projects/pdfzen.html',
-  sahyatri: 'projects/sahyatri.html',
-  parishad: 'projects/parishad.html',
-  ocms: 'projects/ocms.html',
-  gogo: 'projects/gogo.html'
-};
-
-const PROJECT_DATABASE = {
+const PROJECTS = {
   voyage: {
-    title: 'Voyage v3 (GamanChakra)',
-    category: 'Travel-Risk OS · Next.js',
-    desc: 'Autonomous travel-risk OS monitoring live world news with Chakra-Nano (in-house SLM), multilingual voice co-pilot, and automated advisories.',
-    arch: 'Next.js App Router, Prisma, Leaflet/d3-geo maps, fast-xml-parser news feeds, and offline DRILL fallback.',
-    tech: ['Next.js', 'TypeScript', 'Prisma', 'Leaflet'],
+    index: '01 / 07',
+    title: 'Voyage v3',
+    repo: 'GamanChakra',
+    url: 'gaman-chakra.vercel.app',
+    live: 'https://gaman-chakra.vercel.app',
+    code: 'https://github.com/GovindTripathi22/GamanChakra',
+    page: 'projects/voyage.html',
     img: 'images/projects/gamanchakra.jpg',
-    github: 'https://github.com/GovindTripathi22/GamanChakra',
-    demo: 'https://gaman-chakra.vercel.app'
+    desc: 'Autonomous travel-risk OS pairing real-time world news monitoring with Chakra-Nano (in-house small language model trained in the repo) and a multilingual voice co-pilot.',
+    tags: ['Next.js', 'TypeScript', 'Prisma', 'Leaflet', 'd3-geo']
   },
   pdfzen: {
+    index: '02 / 07',
     title: 'PDFZen',
-    category: 'Client-Side Browser Tools',
-    desc: 'Privacy-first suite of 572 registered tools (PDF, Image, Dev, Text/LaTeX, Audio & Converter) running locally in browser RAM.',
-    arch: 'Zero-upload client-side processing with service worker caching, OmniConvert, and automated E2E audits.',
-    tech: ['JavaScript', 'PWA', 'WASM', 'OmniConvert'],
+    repo: 'PDF-MErger',
+    url: 'pdf-m-erger.vercel.app',
+    live: 'https://pdf-m-erger.vercel.app',
+    code: 'https://github.com/GovindTripathi22/PDF-MErger',
+    page: 'projects/pdfzen.html',
     img: 'images/projects/pdfzen.jpg',
-    github: 'https://github.com/GovindTripathi22/PDF-MErger',
-    demo: 'https://pdf-m-erger.vercel.app'
+    desc: 'Privacy-first suite of 572 registered client-side browser tools covering PDF, image, developer, text/LaTeX, audio, and OmniConvert running locally in browser RAM.',
+    tags: ['JavaScript', 'PWA', 'WASM', 'Service Worker']
   },
   sahyatri: {
-    title: 'Sahyatri (Travel-OS)',
-    category: 'Group Travel OS',
-    desc: 'Collaborative group travel OS with proactive dietary schedule adaptation, group decision voting, debt minimization, and Sahayak voice copilot.',
-    arch: 'Next.js 14, TypeScript, Tailwind CSS, and Firebase Auth.',
-    tech: ['Next.js 14', 'TypeScript', 'Firebase', 'Tailwind'],
+    index: '03 / 07',
+    title: 'Sahyatri',
+    repo: 'Travel-OS',
+    url: 'travel-os-eight-liard.vercel.app',
+    live: 'https://travel-os-eight-liard.vercel.app',
+    code: 'https://github.com/GovindTripathi22/Travel-OS',
+    page: 'projects/sahyatri.html',
     img: 'images/projects/travelos.jpg',
-    github: 'https://github.com/GovindTripathi22/Travel-OS',
-    demo: 'https://travel-os-eight-liard.vercel.app'
+    desc: 'Collaborative group travel OS combining shared timelines, proactive dietary schedule adaptation, group decision voting, debt minimization, and Sahayak voice copilot.',
+    tags: ['Next.js 14', 'TypeScript', 'Firebase', 'Tailwind']
   },
   parishad: {
+    index: '04 / 07',
     title: 'Parishad',
-    category: 'Company Brain · FastAPI',
-    desc: 'Autonomous company brain & decision ledger using Hybrid RAG, a 3-stage Council of Agents, human sign-off gate, and SHA-256 audit chain.',
-    arch: 'FastAPI, SQLAlchemy (async), aiosqlite, Pydantic v2, PyJWT, BM25/TF-IDF Hybrid RAG, and 12 automated verification checks.',
-    tech: ['FastAPI', 'Python', 'Hybrid RAG', 'SHA-256'],
+    repo: 'Parishad',
+    url: 'parishad.vercel.app',
+    live: 'https://parishad.vercel.app',
+    code: 'https://github.com/GovindTripathi22/Parishad',
+    page: 'projects/parishad.html',
     img: 'images/projects/parishad.jpg',
-    github: 'https://github.com/GovindTripathi22/Parishad',
-    demo: 'https://parishad.vercel.app'
+    desc: 'Autonomous company brain & decision ledger combining FastAPI, Hybrid RAG (BM25 + TF-IDF), a 3-stage Council of Agents, human approval gate, and SHA-256 audit ledger.',
+    tags: ['FastAPI', 'Python 3.12', 'Hybrid RAG', 'SHA-256']
+  },
+  ocms: {
+    index: '05 / 07',
+    title: 'OCMS',
+    repo: 'OCMS',
+    url: 'ocms-one.vercel.app',
+    live: 'https://ocms-one.vercel.app',
+    code: 'https://github.com/GovindTripathi22/OCMS',
+    page: 'projects/ocms.html',
+    img: 'images/projects/ocms.jpg',
+    desc: 'Visual headless CMS for code repositories featuring Babel AST JSX patching, Cheerio SSRF-safe scraping, React Three Fiber 3D inspection, and gltf-transform optimization.',
+    tags: ['Next.js 14', 'Prisma', 'Babel AST', 'R3F']
+  },
+  gogo: {
+    index: '06 / 07',
+    title: 'GoGo Energy',
+    repo: 'GOGO2',
+    url: 'gogo-2.vercel.app',
+    live: 'https://gogo-2.vercel.app',
+    code: 'https://github.com/GovindTripathi22/GOGO2',
+    page: 'projects/gogo.html',
+    img: 'images/projects/gogo2.jpg',
+    desc: 'Bilingual (EN/FR) fuel logistics and delivery platform built for Benin with Next.js 16, AWS S3 uploads, SendGrid notifications, and JWT/bcrypt authentication.',
+    tags: ['Next.js 16', 'AWS S3', 'SendGrid', 'JWT']
+  },
+  alpha: {
+    index: '07 / 07',
+    title: 'Alpha Script',
+    repo: 'ALPHA-SCRIPT',
+    url: 'alpha-script.vercel.app',
+    live: 'https://alpha-script.vercel.app',
+    code: 'https://github.com/GovindTripathi22/ALPHA-SCRIPT',
+    page: 'projects/alpha-script.html',
+    img: 'images/projects/alphascript.jpg',
+    desc: 'Real-time municipal water telemetry map combining a Vite/Leaflet geospatial UI with a Node.js graph neural network simulator backend.',
+    tags: ['Vite', 'Leaflet', 'Node.js', 'GNN Sim']
   }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Declare DOM refs up front (zero TDZ risk)
   const inspectToggle = document.getElementById('inspect-toggle');
   const inspectLabel = document.getElementById('inspect-toggle-label');
   const inspectorControls = document.getElementById('inspector-controls');
   const inspectExit = document.getElementById('inspect-exit');
   const laptopSoundBtn = document.getElementById('laptop-sound-btn');
   const focusScreenBtn = document.getElementById('focus-screen-btn');
-  const inspectorHint = document.getElementById('inspector-hint');
   const lidSlider = document.getElementById('lid-angle-slider');
   const finishSwatches = document.querySelectorAll('.finish-swatch');
   const screenChips = document.querySelectorAll('.screen-chip');
@@ -75,14 +109,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const scrollBar = document.getElementById('scroll-progress');
   const muteToggle = document.getElementById('mute-toggle');
   const themeToggle = document.getElementById('theme-toggle');
+  const posterWord1 = document.querySelector('.poster-word-1');
+  const posterWord2 = document.querySelector('.poster-word-2');
 
   function syncFinishSwatch(name) {
     finishSwatches.forEach((btn) => btn.classList.toggle('active', btn.dataset.finish === name));
   }
+  function syncAppChip(app) {
+    screenChips.forEach((c) => c.classList.toggle('active', c.dataset.screen === app));
+  }
 
-  // Tactile Web Audio FX Engine (zero-latency shared AudioContext)
-  let soundMuted = localStorage.getItem('muted') === 'true'; // default ON for tactile laptop FX once unlocked
-  let userExplicitlyMuted = localStorage.getItem('muted') === 'true';
+  // Tactile Web Audio FX Engine
+  let soundMuted = localStorage.getItem('muted') === 'true';
+  let userExplicitlyMuted = soundMuted;
   let audioCtx = null;
   let noiseBuf = null;
 
@@ -145,32 +184,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (soundMuted) return;
     if (kind === 'key') {
       const heavy = detail === 'Space' || detail === 'Enter' || detail === 'Backspace';
-      const jitter = (Math.random() - 0.5) * 260;
-      playNoiseTick(heavy ? 1650 + jitter : 2650 + jitter, 2.4, heavy ? 0.14 : 0.1, heavy ? 0.024 : 0.015);
-      playTone(heavy ? 155 : 230 + Math.random() * 45, heavy ? 0.038 : 0.026, heavy ? 0.065 : 0.038, 'triangle', 72);
-    } else if (kind === 'trackpad') {
-      // Crisp Force Touch dual transient
-      playNoiseTick(2200, 3.2, 0.09, 0.014);
-      playTone(140, 0.024, 0.05, 'sine', 65);
-    } else if (kind === 'mouse') {
-      playNoiseTick(3600, 3.0, 0.11, 0.014);
-      playTone(920, 0.018, 0.026, 'triangle', 380);
-    } else if (kind === 'dial') {
-      playTone(1850, 0.012, 0.02, 'triangle', 980);
+      const jitter = (Math.random() - 0.5) * 240;
+      playNoiseTick(heavy ? 1650 + jitter : 2650 + jitter, 2.5, heavy ? 0.14 : 0.095, heavy ? 0.024 : 0.015);
+      playTone(heavy ? 155 : 230 + Math.random() * 45, heavy ? 0.036 : 0.025, heavy ? 0.06 : 0.036, 'triangle', 74);
+    } else if (kind === 'mouse' || kind === 'trackpad') {
+      playNoiseTick(3100, 3.1, 0.09, 0.014);
+      playTone(760, 0.016, 0.024, 'triangle', 320);
     } else if (kind === 'app') {
-      playTone(520, 0.075, 0.018, 'sine', 680);
-    } else if (kind === 'power-sleep') {
-      playTone(520, 0.18, 0.022, 'sine', 190);
+      playTone(540, 0.07, 0.016, 'sine', 700);
     } else if (kind === 'power-wake') {
-      playTone(260, 0.18, 0.024, 'sine', 620);
+      playTone(280, 0.16, 0.022, 'sine', 620);
     } else if (kind === 'term-ok') {
       playTone(660, 0.045, 0.015, 'sine', 880);
     } else if (kind === 'term-err') {
-      playTone(220, 0.09, 0.022, 'sawtooth', 160);
+      playTone(210, 0.09, 0.02, 'sawtooth', 150);
     } else if (kind === 'lid') {
       playNoiseTick(1100, 1.8, 0.05, 0.028);
     } else {
-      playNoiseTick(2900, 2.8, 0.07, 0.012);
+      playNoiseTick(2800, 2.8, 0.06, 0.012);
     }
   }
 
@@ -198,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     if (!soundMuted && e.target.closest('.clickable-element')) {
       ensureAudio();
-      playNoiseTick(2800, 3.0, 0.04, 0.012);
+      playNoiseTick(2700, 3.0, 0.032, 0.011);
     }
   });
 
@@ -209,43 +240,44 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileDrawer.hidden = !open;
   }
   menuToggle?.addEventListener('click', () => {
-    const open = menuToggle.getAttribute('aria-expanded') === 'true';
-    setMenuOpen(!open);
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
 
-  // Initialize 3D Stage with full OS & mechanical sound callbacks
+  // Initialize Real GLB 3D MacBook Stage
   let sceneApi = null;
   try {
     sceneApi = initPortfolioScene({
       onKeySound: (kind, detail) => playLaptopSfx(kind, detail),
       onThemeChange: (theme) => applyThemeChoice(theme),
       onFinishChange: (finish) => syncFinishSwatch(finish),
+      onAppChange: (app) => syncAppChip(app),
+      onScreenClick: () => setInspectMode(true),
       onOpenProject: (id) => {
-        if (PROJECT_PAGES[id]) window.location.href = PROJECT_PAGES[id];
-        else { setInspectMode(false); setTimeout(() => openModal(id), 120); }
+        if (PROJECTS[id]) window.location.href = PROJECTS[id].page;
       }
     });
   } catch (err) {
-    console.warn('3D scene failed:', err);
+    console.warn('3D stage failed:', err);
     const fb = document.getElementById('webgl-fallback');
     if (fb) fb.hidden = false;
   }
 
-  // Theme Toggle (syncs UI + 3D workstation finish)
-  const savedTheme = localStorage.getItem('theme') || 'dark';
+  // Theme Sync (Default: Raw Gallery Paper / Light)
+  const savedTheme = localStorage.getItem('theme') || 'light';
   function applyThemeChoice(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
     document.body.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f6f5f1' : '#050506');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#111214' : '#EAE7E1');
     if (sceneApi) sceneApi.setTheme(theme);
     syncFinishSwatch(theme === 'light' ? 'silver' : 'space-black');
   }
   applyThemeChoice(savedTheme);
 
   themeToggle?.addEventListener('click', (e) => {
-    const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    playTone(next === 'dark' ? 480 : 640, 0.12, 0.018);
+    const next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    playTone(next === 'dark' ? 460 : 640, 0.1, 0.016);
     if (!document.startViewTransition || !e.clientX) {
       applyThemeChoice(next);
       return;
@@ -255,21 +287,18 @@ document.addEventListener('DOMContentLoaded', () => {
     tr.ready.then(() => {
       document.documentElement.animate(
         { clipPath: [`circle(0px at ${e.clientX}px ${e.clientY}px)`, `circle(${r}px at ${e.clientX}px ${e.clientY}px)`] },
-        { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)', fill: 'forwards' }
+        { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)', fill: 'forwards' }
       );
     });
   });
 
-  // 3D Inspector / Interactive Laptop Mode
+  // 3D Machine Inspect Mode
   function setInspectMode(on) {
     document.body.classList.toggle('inspect-mode', on);
     inspectToggle?.setAttribute('aria-pressed', String(on));
-    if (inspectLabel) inspectLabel.textContent = on ? 'Interactive' : 'Use 3D Laptop';
+    if (inspectLabel) inspectLabel.textContent = on ? 'MACHINE ACTIVE' : 'USE 3D MACHINE';
     if (inspectorControls) inspectorControls.hidden = !on;
-    if (laptopSoundBtn) laptopSoundBtn.hidden = !on;
-    if (focusScreenBtn) focusScreenBtn.hidden = !on;
-    if (inspectorHint) inspectorHint.hidden = !on;
-    if (inspectExit) inspectExit.hidden = !on;
+    document.body.style.overflow = on ? 'hidden' : '';
     if (on) {
       setMenuOpen(false);
       if (!userExplicitlyMuted) { soundMuted = false; ensureAudio(); syncMuteUI(); }
@@ -279,9 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (sceneApi) sceneApi.setInspectMode(on);
   }
-  inspectToggle?.addEventListener('click', () => {
-    setInspectMode(inspectToggle.getAttribute('aria-pressed') !== 'true');
-  });
+  inspectToggle?.addEventListener('click', () => setInspectMode(!document.body.classList.contains('inspect-mode')));
   focusScreenBtn?.addEventListener('click', () => sceneApi?.focusLaptop?.());
   inspectExit?.addEventListener('click', () => setInspectMode(false));
 
@@ -290,6 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btn.dataset.finish && sceneApi) {
         sceneApi.setFinish(btn.dataset.finish);
         syncFinishSwatch(btn.dataset.finish);
+        playLaptopSfx('mouse');
       }
     });
   });
@@ -300,15 +328,76 @@ document.addEventListener('DOMContentLoaded', () => {
     chip.addEventListener('click', () => {
       if (chip.dataset.screen && sceneApi) {
         sceneApi.setScreen(chip.dataset.screen);
-        screenChips.forEach((c) => c.classList.toggle('active', c === chip));
+        syncAppChip(chip.dataset.screen);
       }
     });
   });
 
-  // Smooth Scroll Links & Drawer Close
-  document.querySelectorAll('[data-scroll-to], .rail-tick').forEach((el) => {
+  // Project Index Ledger Hover / Tap Sync + Desktop Preview Monitor
+  const ledgerRows = document.querySelectorAll('.ledger-row');
+  const previewIndex = document.getElementById('preview-index');
+  const previewUrl = document.getElementById('preview-url');
+  const previewImg = document.getElementById('preview-img');
+  const previewTitle = document.getElementById('preview-title');
+  const previewRepo = document.getElementById('preview-repo');
+  const previewDesc = document.getElementById('preview-desc');
+  const previewTags = document.getElementById('preview-tags');
+  const previewMediaLink = document.getElementById('preview-media-link');
+  const previewCaseLink = document.getElementById('preview-case-link');
+  const previewLiveLink = document.getElementById('preview-live-link');
+  const previewCodeLink = document.getElementById('preview-code-link');
+
+  let activeProjId = 'voyage';
+  function selectLedgerProject(id) {
+    const p = PROJECTS[id];
+    if (!p || id === activeProjId) return;
+    activeProjId = id;
+    ledgerRows.forEach((row) => {
+      const isMatch = row.dataset.projectId === id;
+      row.classList.toggle('is-active', isMatch);
+      row.querySelector('.ledger-row-head')?.setAttribute('aria-expanded', String(isMatch));
+    });
+    if (previewIndex) previewIndex.textContent = p.index;
+    if (previewUrl) previewUrl.textContent = p.url;
+    if (previewImg) { previewImg.src = p.img; previewImg.alt = `${p.title} live screenshot`; }
+    if (previewTitle) previewTitle.textContent = p.title;
+    if (previewRepo) previewRepo.textContent = p.repo;
+    if (previewDesc) previewDesc.textContent = p.desc;
+    if (previewTags) previewTags.innerHTML = p.tags.map((t) => `<span>${t}</span>`).join('');
+    if (previewMediaLink) previewMediaLink.href = p.page;
+    if (previewCaseLink) previewCaseLink.href = p.page;
+    if (previewLiveLink) previewLiveLink.href = p.live;
+    if (previewCodeLink) previewCodeLink.href = p.code;
+    if (sceneApi) sceneApi.setActiveProjectPreview(id);
+  }
+
+  ledgerRows.forEach((row) => {
+    const id = row.dataset.projectId;
+    const head = row.querySelector('.ledger-row-head');
+    row.addEventListener('pointerenter', () => {
+      if (window.matchMedia('(min-width: 980px)').matches) selectLedgerProject(id);
+    });
+    head?.addEventListener('click', () => {
+      if (window.matchMedia('(min-width: 980px)').matches) {
+        window.location.href = PROJECTS[id].page;
+      } else {
+        selectLedgerProject(id);
+        playLaptopSfx('mouse');
+      }
+    });
+    head?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (window.matchMedia('(min-width: 980px)').matches) window.location.href = PROJECTS[id].page;
+        else selectLedgerProject(id);
+      }
+    });
+  });
+
+  // Smooth Scroll Navigation
+  document.querySelectorAll('[data-scroll-to]').forEach((el) => {
     el.addEventListener('click', (e) => {
-      const id = el.dataset.scrollTo || el.dataset.target;
+      const id = el.dataset.scrollTo;
       const target = id ? document.getElementById(id) : null;
       if (!target) return;
       e.preventDefault();
@@ -318,38 +407,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Scroll progress bar
-  function updateProgress() {
-    if (!scrollBar) return;
+  // Scroll Progress + Subtle Poster Type Parallax
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll() {
+    const y = window.scrollY;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    scrollBar.style.width = `${Math.min(100, Math.max(0, (window.scrollY / max) * 100)).toFixed(2)}%`;
+    if (scrollBar) scrollBar.style.width = `${Math.min(100, Math.max(0, (y / max) * 100)).toFixed(2)}%`;
+    if (!reducedMotion && y < window.innerHeight * 1.1) {
+      if (posterWord1) posterWord1.style.transform = `translate3d(${(y * 0.06).toFixed(1)}px, ${(y * 0.05).toFixed(1)}px, 0)`;
+      if (posterWord2) posterWord2.style.transform = `translate3d(${(-y * 0.07).toFixed(1)}px, 0, 0)`;
+    }
   }
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  // Scrollspy for Desktop Nav & Chapter Rail
-  const railTicks = document.querySelectorAll('.rail-tick');
+  // Nav Scrollspy
   const navLinks = document.querySelectorAll('.nav-link');
-  const sectionObserver = new IntersectionObserver(
+  const sectionObs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
-        railTicks.forEach((t) => t.classList.toggle('active', t.dataset.target === id));
-        const mapped = id.startsWith('proj-') ? 'proj-voyage' : (id === 'intro' ? '__none__' : id);
-        navLinks.forEach((l) => l.classList.toggle('active', l.dataset.scrollTo === mapped));
+        navLinks.forEach((l) => l.classList.toggle('active', l.dataset.scrollTo === id));
       });
     },
-    { rootMargin: '-36% 0px -48% 0px', threshold: 0 }
+    { rootMargin: '-32% 0px -54% 0px', threshold: 0 }
   );
-  document.querySelectorAll('section.chapter[id]').forEach((s) => sectionObserver.observe(s));
+  ['work', 'about', 'experience', 'connect'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) sectionObs.observe(el);
+  });
 
   // Scroll Reveal
-  const revealObserver = new IntersectionObserver(
+  const revealObs = new IntersectionObserver(
     (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-visible'); }),
-    { threshold: 0.1 }
+    { threshold: 0.08 }
   );
-  document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
+  document.querySelectorAll('[data-reveal]').forEach((el) => revealObs.observe(el));
 
   // Avatar Toggle
   const avatarBtn = document.getElementById('profile-avatar-switch');
@@ -362,59 +456,24 @@ document.addEventListener('DOMContentLoaded', () => {
       altOn = !altOn;
       if (avatarMain) avatarMain.hidden = altOn;
       if (avatarAlt) avatarAlt.hidden = !altOn;
-    }, 170);
+    }, 160);
     setTimeout(() => avatarBtn.classList.remove('flipping'), 360);
   });
 
   // Experience Accordion
   document.querySelectorAll('.exp-accordion').forEach((acc) => {
     const tr = acc.querySelector('.exp-trigger');
+    const mark = acc.querySelector('.exp-toggle-mark');
     tr?.addEventListener('click', () => {
       const exp = acc.classList.toggle('expanded');
       tr.setAttribute('aria-expanded', String(exp));
+      if (mark) mark.textContent = exp ? '−' : '+';
     });
   });
 
-  // Project Modal
-  const modal = document.getElementById('project-modal');
-  function openModal(id) {
-    const data = PROJECT_DATABASE[id];
-    if (!data || !modal) return;
-    document.getElementById('modal-proj-tag').textContent = data.category;
-    document.getElementById('modal-proj-title').textContent = data.title;
-    document.getElementById('modal-proj-desc').textContent = data.desc;
-    document.getElementById('modal-proj-arch').textContent = data.arch;
-    document.getElementById('modal-proj-img').src = data.img;
-    document.getElementById('modal-proj-img').alt = `${data.title} preview`;
-    const tech = document.getElementById('modal-proj-tech');
-    tech.innerHTML = '';
-    data.tech.forEach((t) => {
-      const s = document.createElement('span');
-      s.textContent = t;
-      tech.appendChild(s);
-    });
-    const demo = document.getElementById('modal-demo-link');
-    demo.style.display = data.demo ? 'inline-flex' : 'none';
-    if (data.demo) demo.href = data.demo;
-    document.getElementById('modal-github-link').href = data.github;
-
-    modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal() {
-    modal?.classList.remove('active');
-    modal?.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-  document.querySelectorAll('[data-project-id]').forEach((el) => {
-    el.addEventListener('click', () => openModal(el.dataset.projectId));
-  });
-  document.getElementById('modal-close')?.addEventListener('click', closeModal);
-  document.getElementById('modal-backdrop')?.addEventListener('click', closeModal);
+  // Escape closes menu / machine mode
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeModal();
       setMenuOpen(false);
       if (document.body.classList.contains('inspect-mode')) setInspectMode(false);
     }
@@ -426,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('copy-email-btn')?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('govindtripathi62@gmail.com'); } catch (_) {}
     if (toast) {
-      toast.textContent = 'Copied govindtripathi62@gmail.com';
+      toast.textContent = 'COPIED GOVINDTRIPATHI62@GMAIL.COM';
       toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
@@ -447,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateClock();
   setInterval(updateClock, 1000);
 
-  // Real Visitor Counter (CounterAPI — no dummy base offset)
+  // Real Visitor Counter (CounterAPI — zero dummy base offset)
   async function initVisitorCounter() {
     let visits = null;
     try {
@@ -465,13 +524,13 @@ document.addEventListener('DOMContentLoaded', () => {
       visits = cached ? parseInt(cached, 10) : 6;
     }
     const fmt = visits.toLocaleString();
-    const ids = {
+    const map = {
       'visitor-count-number': fmt,
       'hub-live-views': fmt,
-      'mobile-views-readout': `${fmt} views`,
+      'mobile-views-readout': `${fmt} VIEWS`,
       'visitor-count': `${fmt} real views`
     };
-    Object.entries(ids).forEach(([id, txt]) => {
+    Object.entries(map).forEach(([id, txt]) => {
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
     });
@@ -479,7 +538,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initVisitorCounter();
 
-  // Live GitHub Profile & 24-Week Contributions Grid
+  // Live GitHub Repos & 24-Week Contributions Matrix
   async function fetchGithubProfile() {
     try {
       const res = await fetch('https://api.github.com/users/GovindTripathi22');
@@ -529,7 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const display = (total || sum).toLocaleString();
     const totalEl = document.getElementById('github-contrib-total');
     const statEl = document.getElementById('stat-gh-commits');
-    if (totalEl) totalEl.textContent = `${display} commits`;
+    if (totalEl) totalEl.textContent = `${display} COMMITS`;
     if (statEl) statEl.textContent = display;
   }
 
