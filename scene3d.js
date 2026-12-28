@@ -34,7 +34,7 @@ const KEYFRAMES = [
   { t: 0.28, cam: [-0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: 1.32, stageRotY: -0.18, lidDeg: 101, explode: 0.0, screen: 'voyage' },
   { t: 0.42, cam: [0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: -1.32, stageRotY: 0.18, lidDeg: 101, explode: 0.0, screen: 'pdfzen' },
   { t: 0.56, cam: [-0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: 1.32, stageRotY: -0.18, lidDeg: 101, explode: 0.0, screen: 'sahyatri' },
-  { t: 0.70, cam: [0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: -1.32, stageRotY: 0.18, lidDeg: 101, explode: 0.0, screen: 'afgear' },
+  { t: 0.70, cam: [0.15, 1.62, 6.05], target: [0.0, 1.06, -0.2], stageX: -1.32, stageRotY: 0.18, lidDeg: 101, explode: 0.0, screen: 'parishad' },
   { t: 0.84, cam: [-1.2, 3.75, 8.4], target: [0.0, 1.48, 0.0], stageX: 1.54, stageRotY: -0.36, lidDeg: 120, explode: 1.0, screen: 'architecture' },
   { t: 1.00, cam: [0.0, 1.8, 7.8], target: [0.0, 0.96, 0.0], stageX: 0.0, stageRotY: 0.0, lidDeg: 84, explode: 0.0, screen: 'standby' }
 ];
@@ -89,7 +89,7 @@ const EDITOR_FILES = {
     '    voyage: "gaman-chakra.vercel.app",',
     '    pdfzen: "pdf-m-erger.vercel.app",',
     '    sahyatri: "travel-os-eight-liard.vercel.app",',
-    '    afGear: "af-gear.vercel.app",',
+    '    parishad: "parishad.vercel.app",',
     '    ocms: "ocms-one.vercel.app",',
     '    gogo: "gogo-2.vercel.app"',
     '  },',
@@ -113,7 +113,7 @@ const EDITOR_FILES = {
     '  { "id": "voyage",   "url": "gaman-chakra.vercel.app" },',
     '  { "id": "pdfzen",   "url": "pdf-m-erger.vercel.app" },',
     '  { "id": "sahyatri", "url": "travel-os-eight-liard.vercel.app" },',
-    '  { "id": "afgear",   "url": "af-gear.vercel.app" },',
+    '  { "id": "parishad", "url": "parishad.vercel.app" },',
     '  { "id": "ocms",     "url": "ocms-one.vercel.app" },',
     '  { "id": "gogo",     "url": "gogo-2.vercel.app" }',
     ']'
@@ -136,7 +136,7 @@ const BROWSER_PROJECTS = {
   voyage:   { label: 'Voyage v3', url: 'gaman-chakra.vercel.app', imgKey: 'voyage', page: 'projects/voyage.html' },
   pdfzen:   { label: 'PDFZen',    url: 'pdf-m-erger.vercel.app',  imgKey: 'pdfzen', page: 'projects/pdfzen.html' },
   sahyatri: { label: 'Sahyatri',  url: 'travel-os-eight-liard.vercel.app', imgKey: 'sahyatri', page: 'projects/sahyatri.html' },
-  afgear:   { label: 'AF Gear',   url: 'af-gear.vercel.app',      imgKey: 'afgear', page: 'projects/af-gear.html' }
+  parishad: { label: 'Parishad',  url: 'parishad.vercel.app',      imgKey: 'parishad', page: 'projects/parishad.html' }
 };
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -356,7 +356,7 @@ export function initPortfolioScene(options = {}) {
     voyage: 'images/projects/gamanchakra.jpg',
     pdfzen: 'images/projects/pdfzen.jpg',
     sahyatri: 'images/projects/travelos.jpg',
-    afgear: 'images/projects/afgear.jpg',
+    parishad: 'images/projects/parishad.jpg',
     ocms: 'images/projects/ocms.jpg',
     gogo: 'images/projects/gogo2.jpg'
   }).forEach(([key, src]) => {
@@ -393,7 +393,7 @@ export function initPortfolioScene(options = {}) {
     termInput: '',
     termHistory: [
       'GT-OS 2.0  ·  Interactive Shell',
-      "Type 'help' to list commands, or 'open ocms' to preview.",
+      "Type 'help' to list commands, or 'open parishad' to preview.",
       ''
     ],
     notesText: savedNotes,
@@ -444,7 +444,7 @@ export function initPortfolioScene(options = {}) {
         'Commands:',
         '  about          Developer summary',
         '  projects       List shipped projects',
-        '  open <name>    prismhand | voyage | obsidian | ocms',
+        '  open <name>    voyage | pdfzen | sahyatri | parishad',
         '  stats          Live views, repos & commits',
         '  contact        Email, phone & profiles',
         '  theme          Toggle Obsidian / Porcelain theme',
@@ -459,18 +459,19 @@ export function initPortfolioScene(options = {}) {
     } else if (low === 'about' || low === 'whoami') {
       push('Govind Tripathi — B.Tech CS student & Full-Stack Developer (India).', 'Stack: React, Next.js, TypeScript, Java, Spring Boot, PostgreSQL, Three.js.');
     } else if (low === 'projects' || low === 'ls') {
-      push('01 voyage    gaman-chakra.vercel.app', '02 pdfzen    pdf-m-erger.vercel.app', '03 sahyatri  travel-os-eight-liard.vercel.app', '04 afgear    af-gear.vercel.app', '05 ocms      ocms-one.vercel.app', '06 gogo      gogo-2.vercel.app');
+      push('01 voyage    gaman-chakra.vercel.app', '02 pdfzen    pdf-m-erger.vercel.app', '03 sahyatri  travel-os-eight-liard.vercel.app', '04 parishad  parishad.vercel.app', '05 ocms      ocms-one.vercel.app', '06 gogo      gogo-2.vercel.app');
     } else if (low.startsWith('open ')) {
       const target = low.slice(5).trim();
-      const map = { voyage: 'voyage', gamanchakra: 'voyage', pdfzen: 'pdfzen', pdf: 'pdfzen', sahyatri: 'sahyatri', travelos: 'sahyatri', afgear: 'afgear', 'af-gear': 'afgear' };
+      const map = { voyage: 'voyage', gamanchakra: 'voyage', pdfzen: 'pdfzen', pdf: 'pdfzen', sahyatri: 'sahyatri', travelos: 'sahyatri', parishad: 'parishad' };
       if (map[target]) {
         os.browserProj = map[target];
         os.activeApp = 'browser';
         push(`Opening ${target} in Browser...`);
+        renderScreen();
       } else if (target === 'ocms' || target === 'gogo') {
         window.location.href = `projects/${target}.html`;
       } else {
-        push(`Unknown project: ${target}. Try: open voyage | pdfzen | sahyatri | afgear`);
+        push(`Unknown project: ${target}. Try: open voyage | pdfzen | sahyatri | parishad`);
       }
     } else if (low === 'stats' || low === 'views' || low === 'github') {
       const repos = document.getElementById('stat-gh-repos')?.textContent || '63';
@@ -494,7 +495,13 @@ export function initPortfolioScene(options = {}) {
     } else if (low.startsWith('echo ')) {
       push(cmd.slice(5));
     } else {
+      options.onKeySound?.('term-err');
       push(`zsh: command not found: ${cmd}  (type 'help')`);
+    }
+
+    if (cmd && !low.startsWith('sleep') && low !== 'clear') {
+      const last = os.termHistory[os.termHistory.length - 1] || '';
+      if (!last.includes('command not found') && !last.includes('Unknown project')) options.onKeySound?.('term-ok');
     }
 
     if (os.termHistory.length > 26) os.termHistory = os.termHistory.slice(-26);
@@ -504,6 +511,7 @@ export function initPortfolioScene(options = {}) {
   function handleVirtualKey(kDef) {
     if (os.asleep) {
       os.asleep = false;
+      options.onKeySound?.('power-wake');
       markScreenDirty();
       showOsToast('Awake');
       return;
@@ -511,6 +519,7 @@ export function initPortfolioScene(options = {}) {
     const code = kDef.code;
     if (code === 'Power') {
       os.asleep = true;
+      options.onKeySound?.('power-sleep');
       markScreenDirty();
       return;
     }
@@ -643,7 +652,11 @@ export function initPortfolioScene(options = {}) {
         sCtx.fillStyle = '#d4c5a9';
         sCtx.beginPath(); sCtx.arc(x + slotW / 2, dy + dh - 7, 3, 0, Math.PI * 2); sCtx.fill();
       }
-      addZone(x, dy, slotW, dh, () => { os.activeApp = app.id; markScreenDirty(); });
+      addZone(x, dy, slotW, dh, () => {
+        if (os.activeApp !== app.id) options.onKeySound?.('app');
+        os.activeApp = app.id;
+        markScreenDirty();
+      });
     });
     sCtx.textAlign = 'left';
   }
@@ -769,7 +782,7 @@ export function initPortfolioScene(options = {}) {
 
       sCtx.fillStyle = '#d4c5a9';
       sCtx.font = '500 14px "JetBrains Mono", monospace';
-      sCtx.fillText('TERMINAL  ·  Click keys or type commands (try: help, projects, open ocms, theme)', 96, 116);
+      sCtx.fillText('TERMINAL  ·  Click keys or type commands (try: help, projects, open parishad, theme)', 96, 116);
       sCtx.strokeStyle = 'rgba(255,255,255,0.08)';
       sCtx.beginPath(); sCtx.moveTo(66, 134); sCtx.lineTo(1214, 134); sCtx.stroke();
 
@@ -1114,7 +1127,7 @@ export function initPortfolioScene(options = {}) {
     k.targetPress = 1;
     setTimeout(() => { k.targetPress = 0; }, 115);
     if (emit) {
-      options.onKeySound?.('key');
+      options.onKeySound?.('key', k.code);
       handleVirtualKey(k);
     }
   }
@@ -1334,7 +1347,7 @@ export function initPortfolioScene(options = {}) {
       controls.enabled = false;
       canvas.setPointerCapture?.(e.pointerId);
       mouseClickDip = 1;
-      options.onKeySound?.('click');
+      options.onKeySound?.('mouse');
       return;
     }
 
@@ -1344,7 +1357,7 @@ export function initPortfolioScene(options = {}) {
       controls.enabled = false;
       canvas.setPointerCapture?.(e.pointerId);
       tpPress = 1;
-      options.onKeySound?.('click');
+      options.onKeySound?.('trackpad');
       return;
     }
 
@@ -1378,8 +1391,10 @@ export function initPortfolioScene(options = {}) {
         os.cursorY = clamp(os.cursorY + dy * 3.1, 0, 799);
         markScreenDirty();
       } else if (activeDrag === 'dial') {
+        const prevStep = Math.round(os.brightness * 20);
         manualDialAngle += dx * 0.025;
         os.brightness = clamp(os.brightness + dx * 0.004, 0.35, 1.0);
+        if (Math.round(os.brightness * 20) !== prevStep) options.onKeySound?.('dial');
         showOsToast(`Brightness ${Math.round(os.brightness * 100)}%`);
       }
       return;
@@ -1443,7 +1458,7 @@ export function initPortfolioScene(options = {}) {
   }, 530);
 
   // Dynamic chapter scroll sync
-  const CHAPTER_IDS = ['intro', 'about', 'proj-voyage', 'proj-pdfzen', 'proj-sahyatri', 'proj-afgear', 'stack', 'connect'];
+  const CHAPTER_IDS = ['intro', 'about', 'proj-voyage', 'proj-pdfzen', 'proj-sahyatri', 'proj-parishad', 'stack', 'connect'];
   function syncKeyframePositions() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     CHAPTER_IDS.forEach((id, idx) => {
@@ -1617,8 +1632,10 @@ export function initPortfolioScene(options = {}) {
     setFinish: applyFinish,
     setScreen: (m) => setScreenMode(m),
     setLidAngle: (deg) => {
+      const prev = state.manualLidDeg;
       state.manualLidDeg = clamp(deg, 0, 128);
-      if (state.manualLidDeg >= 24 && os.asleep) { os.asleep = false; markScreenDirty(); }
+      if (prev >= 24 && state.manualLidDeg < 24) options.onKeySound?.('lid');
+      if (state.manualLidDeg >= 24 && os.asleep) { os.asleep = false; options.onKeySound?.('power-wake'); markScreenDirty(); }
     },
     setVisitorCount: (val) => { os.liveVisitorText = String(val); markScreenDirty(); },
     focusLaptop: () => {

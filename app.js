@@ -10,7 +10,7 @@ const PROJECT_PAGES = {
   voyage: 'projects/voyage.html',
   pdfzen: 'projects/pdfzen.html',
   sahyatri: 'projects/sahyatri.html',
-  afgear: 'projects/af-gear.html',
+  parishad: 'projects/parishad.html',
   ocms: 'projects/ocms.html',
   gogo: 'projects/gogo.html'
 };
@@ -46,15 +46,15 @@ const PROJECT_DATABASE = {
     github: 'https://github.com/GovindTripathi22/Travel-OS',
     demo: 'https://travel-os-eight-liard.vercel.app'
   },
-  afgear: {
-    title: 'AF Gear',
-    category: 'Custom Teamwear E-Commerce',
-    desc: 'Custom athletic apparel storefront featuring 3D jersey preview, server-side checkout pricing, Supabase RLS, Clerk admin CMS, and WhatsApp orders.',
-    arch: 'Next.js 16, React 19, React Three Fiber, Supabase PostgreSQL, Clerk RBAC, and Resend email receipts.',
-    tech: ['Next.js 16', 'Three.js', 'Supabase', 'Clerk'],
-    img: 'images/projects/afgear.jpg',
-    github: 'https://github.com/GovindTripathi22/AF-Gear',
-    demo: 'https://af-gear.vercel.app'
+  parishad: {
+    title: 'Parishad',
+    category: 'Company Brain · FastAPI',
+    desc: 'Autonomous company brain & decision ledger using Hybrid RAG, a 3-stage Council of Agents, human sign-off gate, and SHA-256 audit chain.',
+    arch: 'FastAPI, SQLAlchemy (async), aiosqlite, Pydantic v2, PyJWT, BM25/TF-IDF Hybrid RAG, and 12 automated verification checks.',
+    tech: ['FastAPI', 'Python', 'Hybrid RAG', 'SHA-256'],
+    img: 'images/projects/parishad.jpg',
+    github: 'https://github.com/GovindTripathi22/Parishad',
+    demo: 'https://parishad.vercel.app'
   }
 };
 
@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const inspectLabel = document.getElementById('inspect-toggle-label');
   const inspectorControls = document.getElementById('inspector-controls');
   const inspectExit = document.getElementById('inspect-exit');
+  const laptopSoundBtn = document.getElementById('laptop-sound-btn');
   const focusScreenBtn = document.getElementById('focus-screen-btn');
   const inspectorHint = document.getElementById('inspector-hint');
   const lidSlider = document.getElementById('lid-angle-slider');
@@ -79,19 +80,58 @@ document.addEventListener('DOMContentLoaded', () => {
     finishSwatches.forEach((btn) => btn.classList.toggle('active', btn.dataset.finish === name));
   }
 
-  // Audio FX (muted by default)
-  let soundMuted = localStorage.getItem('muted') !== 'false';
-  const clickAudio = new Audio('click.mp3');
-  clickAudio.volume = 0.22;
+  // Tactile Web Audio FX Engine (zero-latency shared AudioContext)
+  let soundMuted = localStorage.getItem('muted') === 'true'; // default ON for tactile laptop FX once unlocked
+  let userExplicitlyMuted = localStorage.getItem('muted') === 'true';
+  let audioCtx = null;
+  let noiseBuf = null;
 
-  function playTone(freq = 600, duration = 0.04, gainVal = 0.014) {
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      const len = Math.floor(audioCtx.sampleRate * 0.04);
+      noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playNoiseTick(freq, q, gainVal, dur = 0.018) {
     if (soundMuted) return;
+    const ctx = ensureAudio();
+    if (!ctx || !noiseBuf) return;
     try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(freq, ctx.currentTime);
+      filter.Q.setValueAtTime(q, ctx.currentTime);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(gainVal, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(ctx.destination);
+      src.start();
+      src.stop(ctx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function playTone(freq = 600, duration = 0.04, gainVal = 0.014, type = 'sine', endFreq = null) {
+    if (soundMuted) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
-      osc.type = 'sine';
+      osc.type = type;
       osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + duration);
       g.gain.setValueAtTime(gainVal, ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
       osc.connect(g);
@@ -101,20 +141,64 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_) {}
   }
 
+  function playLaptopSfx(kind = 'key', detail = '') {
+    if (soundMuted) return;
+    if (kind === 'key') {
+      const heavy = detail === 'Space' || detail === 'Enter' || detail === 'Backspace';
+      const jitter = (Math.random() - 0.5) * 260;
+      playNoiseTick(heavy ? 1650 + jitter : 2650 + jitter, 2.4, heavy ? 0.14 : 0.1, heavy ? 0.024 : 0.015);
+      playTone(heavy ? 155 : 230 + Math.random() * 45, heavy ? 0.038 : 0.026, heavy ? 0.065 : 0.038, 'triangle', 72);
+    } else if (kind === 'trackpad') {
+      // Crisp Force Touch dual transient
+      playNoiseTick(2200, 3.2, 0.09, 0.014);
+      playTone(140, 0.024, 0.05, 'sine', 65);
+    } else if (kind === 'mouse') {
+      playNoiseTick(3600, 3.0, 0.11, 0.014);
+      playTone(920, 0.018, 0.026, 'triangle', 380);
+    } else if (kind === 'dial') {
+      playTone(1850, 0.012, 0.02, 'triangle', 980);
+    } else if (kind === 'app') {
+      playTone(520, 0.075, 0.018, 'sine', 680);
+    } else if (kind === 'power-sleep') {
+      playTone(520, 0.18, 0.022, 'sine', 190);
+    } else if (kind === 'power-wake') {
+      playTone(260, 0.18, 0.024, 'sine', 620);
+    } else if (kind === 'term-ok') {
+      playTone(660, 0.045, 0.015, 'sine', 880);
+    } else if (kind === 'term-err') {
+      playTone(220, 0.09, 0.022, 'sawtooth', 160);
+    } else if (kind === 'lid') {
+      playNoiseTick(1100, 1.8, 0.05, 0.028);
+    } else {
+      playNoiseTick(2900, 2.8, 0.07, 0.012);
+    }
+  }
+
   function syncMuteUI() {
     const icon = muteToggle?.querySelector('i');
     if (icon) icon.className = soundMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+    if (laptopSoundBtn) {
+      laptopSoundBtn.setAttribute('aria-pressed', String(!soundMuted));
+      const li = laptopSoundBtn.querySelector('i');
+      if (li) li.className = soundMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+    }
   }
   syncMuteUI();
-  muteToggle?.addEventListener('click', () => {
+
+  function toggleSound() {
     soundMuted = !soundMuted;
+    userExplicitlyMuted = soundMuted;
     localStorage.setItem('muted', String(soundMuted));
     syncMuteUI();
-    if (!soundMuted) playTone(520, 0.08, 0.02);
-  });
+    if (!soundMuted) { ensureAudio(); playLaptopSfx('app'); }
+  }
+  muteToggle?.addEventListener('click', toggleSound);
+  laptopSoundBtn?.addEventListener('click', toggleSound);
+
   document.addEventListener('click', (e) => {
     if (!soundMuted && e.target.closest('.clickable-element')) {
-      try { clickAudio.currentTime = 0; clickAudio.play().catch(() => {}); } catch (_) {}
+      ensureAudio();
+      playNoiseTick(2800, 3.0, 0.04, 0.012);
     }
   });
 
@@ -133,10 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let sceneApi = null;
   try {
     sceneApi = initPortfolioScene({
-      onKeySound: (kind) => {
-        if (kind === 'key') playTone(320 + Math.random() * 90, 0.025, 0.018);
-        else playTone(780, 0.022, 0.014);
-      },
+      onKeySound: (kind, detail) => playLaptopSfx(kind, detail),
       onThemeChange: (theme) => applyThemeChoice(theme),
       onFinishChange: (finish) => syncFinishSwatch(finish),
       onOpenProject: (id) => {
@@ -185,10 +266,17 @@ document.addEventListener('DOMContentLoaded', () => {
     inspectToggle?.setAttribute('aria-pressed', String(on));
     if (inspectLabel) inspectLabel.textContent = on ? 'Interactive' : 'Use 3D Laptop';
     if (inspectorControls) inspectorControls.hidden = !on;
+    if (laptopSoundBtn) laptopSoundBtn.hidden = !on;
     if (focusScreenBtn) focusScreenBtn.hidden = !on;
     if (inspectorHint) inspectorHint.hidden = !on;
     if (inspectExit) inspectExit.hidden = !on;
-    if (on) setMenuOpen(false);
+    if (on) {
+      setMenuOpen(false);
+      if (!userExplicitlyMuted) { soundMuted = false; ensureAudio(); syncMuteUI(); }
+      playLaptopSfx('power-wake');
+    } else {
+      playLaptopSfx('lid');
+    }
     if (sceneApi) sceneApi.setInspectMode(on);
   }
   inspectToggle?.addEventListener('click', () => {

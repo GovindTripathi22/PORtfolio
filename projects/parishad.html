@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Parishad — Govind Tripathi</title>
+  <meta name="description" content="Parishad — Autonomous Company Brain & Decision Ledger with FastAPI, Council of Agents consensus, Hybrid RAG, and SHA-256 audit trail.">
+  <meta name="theme-color" content="#050506">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body data-theme="dark">
+  <header class="case-nav">
+    <div class="case-nav-inner">
+      <a href="../index.html#proj-parishad" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i><span>Back to portfolio</span>
+      </a>
+      <div class="nav-right">
+        <span class="nav-crumb font-mono">04 / 07 · Parishad</span>
+        <button class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon icon-moon"></i>
+          <i class="fa-solid fa-sun icon-sun"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-main">
+    <section class="case-hero" data-reveal>
+      <div class="case-eyebrow font-mono">
+        <span>Case study 04</span>
+        <span class="status-pill"><span class="status-dot"></span>Live on Vercel</span>
+      </div>
+      <h1 class="case-title">Parishad <span class="case-title-sub">/ Company Brain</span></h1>
+      <p class="case-summary">
+        Autonomous Company Brain &amp; Decision Ledger inspired by multi-agent consensus architectures. Screens incoming updates against official specs using Hybrid RAG, a 3-stage Council of Agents, a human-in-the-loop approval gate, and a SHA-256 tamper-evident ledger.
+      </p>
+      <div class="case-actions">
+        <a href="https://parishad.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+          Open live site <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="https://github.com/GovindTripathi22/Parishad" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <i class="fa-brands fa-github"></i> View repository
+        </a>
+      </div>
+    </section>
+
+    <dl class="specs-strip" data-reveal>
+      <div class="spec-block"><dt>Role</dt><dd>Full-Stack &amp; AI Systems Engineer</dd></div>
+      <div class="spec-block"><dt>Core Stack</dt><dd>FastAPI · SQLAlchemy · Hybrid RAG</dd></div>
+      <div class="spec-block"><dt>Deployment</dt><dd>Vercel · Docker Compose</dd></div>
+      <div class="spec-block"><dt>Repository</dt><dd class="font-mono">Parishad</dd></div>
+    </dl>
+
+    <figure class="showcase-frame" data-reveal>
+      <div class="frame-chrome">
+        <div class="frame-dots"><span></span><span></span><span></span></div>
+        <div class="frame-url font-mono">https://parishad.vercel.app</div>
+        <a href="https://parishad.vercel.app" target="_blank" rel="noopener noreferrer" class="frame-ext" aria-label="Open live site"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="frame-viewport">
+        <img src="../images/projects/parishad.jpg" alt="Live screenshot of Parishad at parishad.vercel.app">
+      </div>
+    </figure>
+
+    <section class="case-grid" data-reveal>
+      <article class="case-card">
+        <span class="card-label font-mono">Overview</span>
+        <h2>Keeps official specs synced with real team decisions.</h2>
+        <p>
+          Teams routinely lose track of why a technical threshold, SLA, or budget limit changed in PR comments and Slack threads. Parishad catches drift automatically across PRs, Slack, Jira, and Drive, flags conflicts inside a "Drafts Only" human sign-off gate, and chains every approved decision into a SHA-256 ledger.
+        </p>
+        <p>
+          Includes 12 automated end-to-end verification checks, a read-only SQL explorer, and OpenAPI Swagger docs at <code>/docs</code>.
+        </p>
+      </article>
+      <aside class="case-card">
+        <span class="card-label font-mono">Verified Tech Stack</span>
+        <h2>Built from repo dependencies.</h2>
+        <div class="tag-cloud">
+          <span>FastAPI</span>
+          <span>Python 3.12</span>
+          <span>SQLAlchemy</span>
+          <span>aiosqlite</span>
+          <span>Pydantic v2</span>
+          <span>Hybrid RAG</span>
+          <span>BM25 + TF-IDF</span>
+          <span>SHA-256 Ledger</span>
+          <span>PyJWT</span>
+          <span>Docker</span>
+          <span>Vercel</span>
+        </div>
+      </aside>
+    </section>
+
+    <section data-reveal>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-num font-mono">01</span>
+          <h3>Privacy &amp; injection guard</h3>
+          <p>Redacts emails and secret keys automatically while scanning incoming text across 15+ prompt-injection and SQLi threat patterns.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">02</span>
+          <h3>Universal fact extractor &amp; Hybrid RAG</h3>
+          <p>Extracts numeric values and units (V, Mbps, $, days) and matches them against official docs using BM25, TF-IDF, and 768-dim cosine similarity.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">03</span>
+          <h3>3-stage Council of Agents</h3>
+          <p>Runs First Opinion conflict checks, Cross-Review cascading impact audits, and Synthesis drafting before queuing changes for review.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-num font-mono">04</span>
+          <h3>Human gate &amp; cryptographic ledger</h3>
+          <p>Enforces side-by-side human sign-off; approvals atomically bump doc versions and append chained SHA-256 records with JSON export.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-pager" aria-label="Project navigation">
+      <a href="sahyatri.html" class="pager-link">
+        <span class="pager-dir font-mono">← Previous</span>
+        <span class="pager-name">Sahyatri (Travel-OS)</span>
+      </a>
+      <a href="ocms.html" class="pager-link pager-next">
+        <span class="pager-dir font-mono">Next →</span>
+        <span class="pager-name">OCMS Headless CMS</span>
+      </a>
+    </nav>
+
+    <footer class="case-footer font-mono">
+      <span>Govind Tripathi · Real live screenshot captured from parishad.vercel.app</span>
+      <a href="../index.html">Portfolio home</a>
+    </footer>
+  </main>
+
+  <script src="project.js"></script>
+</body>
+</html>
