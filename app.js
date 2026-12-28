@@ -1,129 +1,50 @@
 /* ============================================================================
-   Govind Tripathi — Portfolio Controller
-   Connects real rigged MacBook Pro M3 16" GLB stage, Project Index Ledger,
-   tactile Web Audio SFX, live GitHub API heatmap, real CounterAPI views,
-   Paper/Carbon theme sync, and responsive mobile drawer.
+   Govind Tripathi — Living Portfolio Controller
+   Wires: 3D Studio MacBook GLB, Dynamic Light/Dark Floating Chrome,
+          Full-Screen Menu Overlay, Animated Pixel-Dissolve Edge Canvas,
+          Interactive Physics-Tumbling Capability Pills, Iridescent CD Carousel,
+          Real GitHub API Heatmap, Real CounterAPI Views & Tactile Web Audio FX.
    ============================================================================ */
 
 import { initPortfolioScene } from './scene3d.js';
 
-const PROJECTS = {
-  voyage: {
-    index: '01 / 07',
-    title: 'Voyage v3',
-    repo: 'GamanChakra',
-    url: 'gaman-chakra.vercel.app',
-    live: 'https://gaman-chakra.vercel.app',
-    code: 'https://github.com/GovindTripathi22/GamanChakra',
-    page: 'projects/voyage.html',
-    img: 'images/projects/gamanchakra.jpg',
-    desc: 'Autonomous travel-risk OS pairing real-time world news monitoring with Chakra-Nano (in-house small language model trained in the repo) and a multilingual voice co-pilot.',
-    tags: ['Next.js', 'TypeScript', 'Prisma', 'Leaflet', 'd3-geo']
-  },
-  pdfzen: {
-    index: '02 / 07',
-    title: 'PDFZen',
-    repo: 'PDF-MErger',
-    url: 'pdf-m-erger.vercel.app',
-    live: 'https://pdf-m-erger.vercel.app',
-    code: 'https://github.com/GovindTripathi22/PDF-MErger',
-    page: 'projects/pdfzen.html',
-    img: 'images/projects/pdfzen.jpg',
-    desc: 'Privacy-first suite of 572 registered client-side browser tools covering PDF, image, developer, text/LaTeX, audio, and OmniConvert running locally in browser RAM.',
-    tags: ['JavaScript', 'PWA', 'WASM', 'Service Worker']
-  },
-  sahyatri: {
-    index: '03 / 07',
-    title: 'Sahyatri',
-    repo: 'Travel-OS',
-    url: 'travel-os-eight-liard.vercel.app',
-    live: 'https://travel-os-eight-liard.vercel.app',
-    code: 'https://github.com/GovindTripathi22/Travel-OS',
-    page: 'projects/sahyatri.html',
-    img: 'images/projects/travelos.jpg',
-    desc: 'Collaborative group travel OS combining shared timelines, proactive dietary schedule adaptation, group decision voting, debt minimization, and Sahayak voice copilot.',
-    tags: ['Next.js 14', 'TypeScript', 'Firebase', 'Tailwind']
-  },
-  parishad: {
-    index: '04 / 07',
-    title: 'Parishad',
-    repo: 'Parishad',
-    url: 'parishad.vercel.app',
-    live: 'https://parishad.vercel.app',
-    code: 'https://github.com/GovindTripathi22/Parishad',
-    page: 'projects/parishad.html',
-    img: 'images/projects/parishad.jpg',
-    desc: 'Autonomous company brain & decision ledger combining FastAPI, Hybrid RAG (BM25 + TF-IDF), a 3-stage Council of Agents, human approval gate, and SHA-256 audit ledger.',
-    tags: ['FastAPI', 'Python 3.12', 'Hybrid RAG', 'SHA-256']
-  },
-  ocms: {
-    index: '05 / 07',
-    title: 'OCMS',
-    repo: 'OCMS',
-    url: 'ocms-one.vercel.app',
-    live: 'https://ocms-one.vercel.app',
-    code: 'https://github.com/GovindTripathi22/OCMS',
-    page: 'projects/ocms.html',
-    img: 'images/projects/ocms.jpg',
-    desc: 'Visual headless CMS for code repositories featuring Babel AST JSX patching, Cheerio SSRF-safe scraping, React Three Fiber 3D inspection, and gltf-transform optimization.',
-    tags: ['Next.js 14', 'Prisma', 'Babel AST', 'R3F']
-  },
-  gogo: {
-    index: '06 / 07',
-    title: 'GoGo Energy',
-    repo: 'GOGO2',
-    url: 'gogo-2.vercel.app',
-    live: 'https://gogo-2.vercel.app',
-    code: 'https://github.com/GovindTripathi22/GOGO2',
-    page: 'projects/gogo.html',
-    img: 'images/projects/gogo2.jpg',
-    desc: 'Bilingual (EN/FR) fuel logistics and delivery platform built for Benin with Next.js 16, AWS S3 uploads, SendGrid notifications, and JWT/bcrypt authentication.',
-    tags: ['Next.js 16', 'AWS S3', 'SendGrid', 'JWT']
-  },
-  alpha: {
-    index: '07 / 07',
-    title: 'Alpha Script',
-    repo: 'ALPHA-SCRIPT',
-    url: 'alpha-script.vercel.app',
-    live: 'https://alpha-script.vercel.app',
-    code: 'https://github.com/GovindTripathi22/ALPHA-SCRIPT',
-    page: 'projects/alpha-script.html',
-    img: 'images/projects/alphascript.jpg',
-    desc: 'Real-time municipal water telemetry map combining a Vite/Leaflet geospatial UI with a Node.js graph neural network simulator backend.',
-    tags: ['Vite', 'Leaflet', 'Node.js', 'GNN Sim']
-  }
+const PROJECT_PAGES = {
+  voyage: 'projects/voyage.html',
+  pdfzen: 'projects/pdfzen.html',
+  sahyatri: 'projects/sahyatri.html',
+  parishad: 'projects/parishad.html',
+  ocms: 'projects/ocms.html',
+  gogo: 'projects/gogo.html',
+  alpha: 'projects/alpha-script.html'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  const floatingChrome = document.getElementById('floating-chrome');
+  const menuOverlay = document.getElementById('menu-overlay');
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuCloseBtn = document.getElementById('menu-close-btn');
+  const muteToggle = document.getElementById('mute-toggle');
+  const manifestoSoundBtn = document.getElementById('manifesto-sound-btn');
+  const manifestoSoundLabel = document.getElementById('manifesto-sound-label');
   const inspectToggle = document.getElementById('inspect-toggle');
-  const inspectLabel = document.getElementById('inspect-toggle-label');
-  const inspectorControls = document.getElementById('inspector-controls');
   const inspectExit = document.getElementById('inspect-exit');
-  const laptopSoundBtn = document.getElementById('laptop-sound-btn');
   const focusScreenBtn = document.getElementById('focus-screen-btn');
+  const laptopSoundBtn = document.getElementById('laptop-sound-btn');
   const lidSlider = document.getElementById('lid-angle-slider');
+  const inspectorControls = document.getElementById('inspector-controls');
   const finishSwatches = document.querySelectorAll('.finish-swatch');
   const screenChips = document.querySelectorAll('.screen-chip');
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-  const scrollBar = document.getElementById('scroll-progress');
-  const muteToggle = document.getElementById('mute-toggle');
-  const themeToggle = document.getElementById('theme-toggle');
-  const posterWord1 = document.querySelector('.poster-word-1');
-  const posterWord2 = document.querySelector('.poster-word-2');
 
   function syncFinishSwatch(name) {
-    finishSwatches.forEach((btn) => btn.classList.toggle('active', btn.dataset.finish === name));
+    finishSwatches.forEach((b) => b.classList.toggle('active', b.dataset.finish === name));
   }
   function syncAppChip(app) {
     screenChips.forEach((c) => c.classList.toggle('active', c.dataset.screen === app));
   }
 
-  // Tactile Web Audio FX Engine
+  // ---- Tactile Web Audio SFX Engine ----
   let soundMuted = localStorage.getItem('muted') === 'true';
-  let userExplicitlyMuted = soundMuted;
-  let audioCtx = null;
-  let noiseBuf = null;
+  let audioCtx = null, noiseBuf = null;
 
   function ensureAudio() {
     if (!audioCtx) {
@@ -153,15 +74,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const g = ctx.createGain();
       g.gain.setValueAtTime(gainVal, ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-      src.connect(filter);
-      filter.connect(g);
-      g.connect(ctx.destination);
-      src.start();
-      src.stop(ctx.currentTime + dur);
+      src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+      src.start(); src.stop(ctx.currentTime + dur);
     } catch (_) {}
   }
 
-  function playTone(freq = 600, duration = 0.04, gainVal = 0.014, type = 'sine', endFreq = null) {
+  function playTone(freq = 600, dur = 0.04, gainVal = 0.016, type = 'sine', endFreq = null) {
     if (soundMuted) return;
     const ctx = ensureAudio();
     if (!ctx) return;
@@ -170,13 +88,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const g = ctx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + duration);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, ctx.currentTime + dur);
       g.gain.setValueAtTime(gainVal, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-      osc.connect(g);
-      g.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + duration);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + dur);
     } catch (_) {}
   }
 
@@ -184,217 +100,91 @@ document.addEventListener('DOMContentLoaded', () => {
     if (soundMuted) return;
     if (kind === 'key') {
       const heavy = detail === 'Space' || detail === 'Enter' || detail === 'Backspace';
-      const jitter = (Math.random() - 0.5) * 240;
-      playNoiseTick(heavy ? 1650 + jitter : 2650 + jitter, 2.5, heavy ? 0.14 : 0.095, heavy ? 0.024 : 0.015);
-      playTone(heavy ? 155 : 230 + Math.random() * 45, heavy ? 0.036 : 0.025, heavy ? 0.06 : 0.036, 'triangle', 74);
+      playNoiseTick(heavy ? 1650 : 2650 + (Math.random() - 0.5) * 240, 2.5, heavy ? 0.14 : 0.095, heavy ? 0.024 : 0.015);
+      playTone(heavy ? 155 : 230 + Math.random() * 45, heavy ? 0.036 : 0.024, heavy ? 0.06 : 0.036, 'triangle', 72);
     } else if (kind === 'mouse' || kind === 'trackpad') {
       playNoiseTick(3100, 3.1, 0.09, 0.014);
       playTone(760, 0.016, 0.024, 'triangle', 320);
-    } else if (kind === 'app') {
-      playTone(540, 0.07, 0.016, 'sine', 700);
-    } else if (kind === 'power-wake') {
-      playTone(280, 0.16, 0.022, 'sine', 620);
+    } else if (kind === 'app' || kind === 'power-wake') {
+      playTone(480, 0.09, 0.018, 'sine', 740);
     } else if (kind === 'term-ok') {
       playTone(660, 0.045, 0.015, 'sine', 880);
     } else if (kind === 'term-err') {
       playTone(210, 0.09, 0.02, 'sawtooth', 150);
     } else if (kind === 'lid') {
       playNoiseTick(1100, 1.8, 0.05, 0.028);
-    } else {
-      playNoiseTick(2800, 2.8, 0.06, 0.012);
     }
   }
 
   function syncMuteUI() {
-    const icon = muteToggle?.querySelector('i');
-    if (icon) icon.className = soundMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
-    if (laptopSoundBtn) {
-      laptopSoundBtn.setAttribute('aria-pressed', String(!soundMuted));
-      const li = laptopSoundBtn.querySelector('i');
-      if (li) li.className = soundMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
-    }
+    const cls = soundMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+    const mIcon = muteToggle?.querySelector('i'); if (mIcon) mIcon.className = cls;
+    const msIcon = manifestoSoundBtn?.querySelector('i'); if (msIcon) msIcon.className = cls;
+    const lsIcon = laptopSoundBtn?.querySelector('i'); if (lsIcon) lsIcon.className = cls;
+    if (manifestoSoundLabel) manifestoSoundLabel.textContent = soundMuted ? 'SOUND OFF' : 'SOUND ON';
+    if (laptopSoundBtn) laptopSoundBtn.setAttribute('aria-pressed', String(!soundMuted));
   }
   syncMuteUI();
 
   function toggleSound() {
     soundMuted = !soundMuted;
-    userExplicitlyMuted = soundMuted;
     localStorage.setItem('muted', String(soundMuted));
     syncMuteUI();
     if (!soundMuted) { ensureAudio(); playLaptopSfx('app'); }
   }
   muteToggle?.addEventListener('click', toggleSound);
+  manifestoSoundBtn?.addEventListener('click', toggleSound);
   laptopSoundBtn?.addEventListener('click', toggleSound);
 
-  document.addEventListener('click', (e) => {
-    if (!soundMuted && e.target.closest('.clickable-element')) {
-      ensureAudio();
-      playNoiseTick(2700, 3.0, 0.032, 0.011);
-    }
-  });
-
-  // Mobile Menu Drawer
-  function setMenuOpen(open) {
-    if (!menuToggle || !mobileDrawer) return;
-    menuToggle.setAttribute('aria-expanded', String(open));
-    mobileDrawer.hidden = !open;
-  }
-  menuToggle?.addEventListener('click', () => {
-    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
-  });
-
-  // Initialize Real GLB 3D MacBook Stage
+  // ---- Real 3D MacBook Pro M3 Studio ----
   let sceneApi = null;
   try {
     sceneApi = initPortfolioScene({
-      onKeySound: (kind, detail) => playLaptopSfx(kind, detail),
-      onThemeChange: (theme) => applyThemeChoice(theme),
-      onFinishChange: (finish) => syncFinishSwatch(finish),
-      onAppChange: (app) => syncAppChip(app),
+      onKeySound: playLaptopSfx,
+      onFinishChange: syncFinishSwatch,
+      onAppChange: syncAppChip,
       onScreenClick: () => setInspectMode(true),
-      onOpenProject: (id) => {
-        if (PROJECTS[id]) window.location.href = PROJECTS[id].page;
-      }
+      onOpenProject: (id) => { if (PROJECT_PAGES[id]) window.location.href = PROJECT_PAGES[id]; }
     });
   } catch (err) {
-    console.warn('3D stage failed:', err);
-    const fb = document.getElementById('webgl-fallback');
-    if (fb) fb.hidden = false;
+    console.warn('3D studio unavailable:', err);
   }
 
-  // Theme Sync (Default: Raw Gallery Paper / Light)
-  const savedTheme = localStorage.getItem('theme') || 'light';
-  function applyThemeChoice(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    document.body.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#111214' : '#EAE7E1');
-    if (sceneApi) sceneApi.setTheme(theme);
-    syncFinishSwatch(theme === 'light' ? 'silver' : 'space-black');
-  }
-  applyThemeChoice(savedTheme);
-
-  themeToggle?.addEventListener('click', (e) => {
-    const next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    playTone(next === 'dark' ? 460 : 640, 0.1, 0.016);
-    if (!document.startViewTransition || !e.clientX) {
-      applyThemeChoice(next);
-      return;
-    }
-    const r = Math.hypot(Math.max(e.clientX, window.innerWidth - e.clientX), Math.max(e.clientY, window.innerHeight - e.clientY));
-    const tr = document.startViewTransition(() => applyThemeChoice(next));
-    tr.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${e.clientX}px ${e.clientY}px)`, `circle(${r}px at ${e.clientX}px ${e.clientY}px)`] },
-        { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)', fill: 'forwards' }
-      );
-    });
-  });
-
-  // 3D Machine Inspect Mode
   function setInspectMode(on) {
     document.body.classList.toggle('inspect-mode', on);
     inspectToggle?.setAttribute('aria-pressed', String(on));
-    if (inspectLabel) inspectLabel.textContent = on ? 'MACHINE ACTIVE' : 'USE 3D MACHINE';
     if (inspectorControls) inspectorControls.hidden = !on;
     document.body.style.overflow = on ? 'hidden' : '';
     if (on) {
       setMenuOpen(false);
-      if (!userExplicitlyMuted) { soundMuted = false; ensureAudio(); syncMuteUI(); }
       playLaptopSfx('power-wake');
     } else {
       playLaptopSfx('lid');
     }
-    if (sceneApi) sceneApi.setInspectMode(on);
+    sceneApi?.setInspectMode(on);
   }
-  inspectToggle?.addEventListener('click', () => setInspectMode(!document.body.classList.contains('inspect-mode')));
-  focusScreenBtn?.addEventListener('click', () => sceneApi?.focusLaptop?.());
+  inspectToggle?.addEventListener('click', () => setInspectMode(true));
+  document.getElementById('hero-emblem-btn')?.addEventListener('click', () => setInspectMode(true));
+  document.getElementById('menu-open-3d')?.addEventListener('click', (e) => { e.preventDefault(); setMenuOpen(false); setInspectMode(true); });
   inspectExit?.addEventListener('click', () => setInspectMode(false));
+  focusScreenBtn?.addEventListener('click', () => sceneApi?.focusLaptop());
+  finishSwatches.forEach((b) => b.addEventListener('click', () => { sceneApi?.setFinish(b.dataset.finish); syncFinishSwatch(b.dataset.finish); playLaptopSfx('mouse'); }));
+  lidSlider?.addEventListener('input', () => sceneApi?.setLidAngle(Number(lidSlider.value)));
+  screenChips.forEach((c) => c.addEventListener('click', () => { sceneApi?.setScreen(c.dataset.screen); syncAppChip(c.dataset.screen); }));
 
-  finishSwatches.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.finish && sceneApi) {
-        sceneApi.setFinish(btn.dataset.finish);
-        syncFinishSwatch(btn.dataset.finish);
-        playLaptopSfx('mouse');
-      }
-    });
-  });
-  lidSlider?.addEventListener('input', () => {
-    if (sceneApi) sceneApi.setLidAngle(Number(lidSlider.value));
-  });
-  screenChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (chip.dataset.screen && sceneApi) {
-        sceneApi.setScreen(chip.dataset.screen);
-        syncAppChip(chip.dataset.screen);
-      }
-    });
-  });
-
-  // Project Index Ledger Hover / Tap Sync + Desktop Preview Monitor
-  const ledgerRows = document.querySelectorAll('.ledger-row');
-  const previewIndex = document.getElementById('preview-index');
-  const previewUrl = document.getElementById('preview-url');
-  const previewImg = document.getElementById('preview-img');
-  const previewTitle = document.getElementById('preview-title');
-  const previewRepo = document.getElementById('preview-repo');
-  const previewDesc = document.getElementById('preview-desc');
-  const previewTags = document.getElementById('preview-tags');
-  const previewMediaLink = document.getElementById('preview-media-link');
-  const previewCaseLink = document.getElementById('preview-case-link');
-  const previewLiveLink = document.getElementById('preview-live-link');
-  const previewCodeLink = document.getElementById('preview-code-link');
-
-  let activeProjId = 'voyage';
-  function selectLedgerProject(id) {
-    const p = PROJECTS[id];
-    if (!p || id === activeProjId) return;
-    activeProjId = id;
-    ledgerRows.forEach((row) => {
-      const isMatch = row.dataset.projectId === id;
-      row.classList.toggle('is-active', isMatch);
-      row.querySelector('.ledger-row-head')?.setAttribute('aria-expanded', String(isMatch));
-    });
-    if (previewIndex) previewIndex.textContent = p.index;
-    if (previewUrl) previewUrl.textContent = p.url;
-    if (previewImg) { previewImg.src = p.img; previewImg.alt = `${p.title} live screenshot`; }
-    if (previewTitle) previewTitle.textContent = p.title;
-    if (previewRepo) previewRepo.textContent = p.repo;
-    if (previewDesc) previewDesc.textContent = p.desc;
-    if (previewTags) previewTags.innerHTML = p.tags.map((t) => `<span>${t}</span>`).join('');
-    if (previewMediaLink) previewMediaLink.href = p.page;
-    if (previewCaseLink) previewCaseLink.href = p.page;
-    if (previewLiveLink) previewLiveLink.href = p.live;
-    if (previewCodeLink) previewCodeLink.href = p.code;
-    if (sceneApi) sceneApi.setActiveProjectPreview(id);
+  // ---- Full-Screen Menu Overlay ----
+  function setMenuOpen(open) {
+    if (!menuOverlay) return;
+    menuOverlay.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+    menuToggle?.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open || document.body.classList.contains('inspect-mode') ? 'hidden' : '';
+    playLaptopSfx(open ? 'app' : 'mouse');
   }
+  menuToggle?.addEventListener('click', () => setMenuOpen(menuOverlay?.hidden));
+  menuCloseBtn?.addEventListener('click', () => setMenuOpen(false));
 
-  ledgerRows.forEach((row) => {
-    const id = row.dataset.projectId;
-    const head = row.querySelector('.ledger-row-head');
-    row.addEventListener('pointerenter', () => {
-      if (window.matchMedia('(min-width: 980px)').matches) selectLedgerProject(id);
-    });
-    head?.addEventListener('click', () => {
-      if (window.matchMedia('(min-width: 980px)').matches) {
-        window.location.href = PROJECTS[id].page;
-      } else {
-        selectLedgerProject(id);
-        playLaptopSfx('mouse');
-      }
-    });
-    head?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        if (window.matchMedia('(min-width: 980px)').matches) window.location.href = PROJECTS[id].page;
-        else selectLedgerProject(id);
-      }
-    });
-  });
-
-  // Smooth Scroll Navigation
+  // Smooth Scroll Links
   document.querySelectorAll('[data-scroll-to]').forEach((el) => {
     el.addEventListener('click', (e) => {
       const id = el.dataset.scrollTo;
@@ -407,35 +197,227 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Scroll Progress + Subtle Poster Type Parallax
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function onScroll() {
+  // ---- Dynamic Floating Chrome Color Inversion (Light vs Dark bands) ----
+  const bands = document.querySelectorAll('[data-theme-band]');
+  function updateChromeTheme() {
+    if (!floatingChrome) return;
     const y = window.scrollY;
-    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if (scrollBar) scrollBar.style.width = `${Math.min(100, Math.max(0, (y / max) * 100)).toFixed(2)}%`;
-    if (!reducedMotion && y < window.innerHeight * 1.1) {
-      if (posterWord1) posterWord1.style.transform = `translate3d(${(y * 0.06).toFixed(1)}px, ${(y * 0.05).toFixed(1)}px, 0)`;
-      if (posterWord2) posterWord2.style.transform = `translate3d(${(-y * 0.07).toFixed(1)}px, 0, 0)`;
-    }
+    floatingChrome.classList.toggle('hero-docked', y < 60);
+    const probeY = y + 36;
+    let isDark = false;
+    bands.forEach((b) => {
+      const top = b.offsetTop;
+      const bot = top + b.offsetHeight;
+      if (probeY >= top && probeY < bot) isDark = b.dataset.themeBand === 'dark';
+    });
+    floatingChrome.classList.toggle('on-dark', isDark);
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  window.addEventListener('scroll', updateChromeTheme, { passive: true });
+  window.addEventListener('resize', updateChromeTheme);
+  updateChromeTheme();
 
-  // Nav Scrollspy
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sectionObs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.id;
-        navLinks.forEach((l) => l.classList.toggle('active', l.dataset.scrollTo === id));
+  // ---- Animated Pixel-Block Dissolve Transition (#0A0412 -> #FFFFFF) ----
+  const dissCanvas = document.getElementById('pixel-dissolve-canvas');
+  if (dissCanvas) {
+    const ctx = dissCanvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cols = 0, seeds = [];
+    const block = 16;
+
+    function setupDissolve() {
+      dissCanvas.width = dissCanvas.clientWidth || window.innerWidth;
+      dissCanvas.height = 112;
+      cols = Math.ceil(dissCanvas.width / block);
+      seeds = Array.from({ length: cols }, (_, i) => Math.sin(i * 1.7) * 0.5 + Math.cos(i * 0.6) * 0.5);
+    }
+    setupDissolve();
+    window.addEventListener('resize', setupDissolve);
+
+    let tick = 0;
+    function drawDissolve() {
+      const W = dissCanvas.width, H = dissCanvas.height;
+      const rows = Math.ceil(H / block);
+      ctx.clearRect(0, 0, W, H);
+      for (let c = 0; c < cols; c++) {
+        const wave = Math.sin(tick * 0.018 + seeds[c] * 3.1) * 0.22;
+        const heightBias = (seeds[c] * 0.35 + 0.5 + wave);
+        for (let r = 0; r < rows; r++) {
+          const normY = (r + 0.5) / rows;
+          if (normY > 1 - heightBias * 0.92) {
+            const p = (normY - (1 - heightBias * 0.92)) / 0.55;
+            if (p > 0.72) ctx.fillStyle = '#FFFFFF';
+            else if (p > 0.42) ctx.fillStyle = `rgba(218, 212, 232, ${(0.55 + Math.sin(tick * 0.03 + c * 2 + r) * 0.25).toFixed(2)})`;
+            else ctx.fillStyle = `rgba(109, 40, 255, ${(0.22 + Math.cos(tick * 0.04 + c + r * 2) * 0.14).toFixed(2)})`;
+            ctx.fillRect(c * block, r * block, block, block);
+          }
+        }
+      }
+      tick++;
+      if (!reduced) requestAnimationFrame(drawDissolve);
+    }
+    drawDissolve();
+  }
+
+  // ---- Interactive 2D Physics-Tumbling Capability Pills ----
+  const arenas = document.querySelectorAll('.pill-arena');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arenaSims = [];
+
+  arenas.forEach((arena) => {
+    const raw = (arena.dataset.pills || '').split(',').filter(Boolean);
+    const bodies = [];
+    raw.forEach((entry, idx) => {
+      const [label, cls] = entry.split('|');
+      const el = document.createElement('span');
+      el.className = `phys-pill ${cls || 'v-violet'}`;
+      el.textContent = label;
+      arena.appendChild(el);
+      bodies.push({
+        el, w: 120, h: 36,
+        x: 20 + (idx % 2) * 140,
+        y: 12 + Math.floor(idx / 2) * 42,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: 0,
+        angle: (Math.random() - 0.5) * 0.28,
+        va: (Math.random() - 0.5) * 0.012,
+        dragging: false
       });
-    },
-    { rootMargin: '-32% 0px -54% 0px', threshold: 0 }
-  );
-  ['work', 'about', 'experience', 'connect'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) sectionObs.observe(el);
+    });
+
+    // Measure after layout
+    requestAnimationFrame(() => {
+      bodies.forEach((b, idx) => {
+        const r = b.el.getBoundingClientRect();
+        b.w = Math.max(84, r.width);
+        b.h = Math.max(32, r.height);
+        const aw = arena.clientWidth || 320;
+        const lane = idx % 2 === 0 ? 16 : Math.max(24, aw - b.w - 18);
+        b.x = Math.min(Math.max(12, lane + (Math.random() - 0.5) * 28), aw - b.w - 12);
+      });
+    });
+
+    // Grab & toss interaction
+    bodies.forEach((b) => {
+      let lastX = 0, lastY = 0;
+      b.el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        b.dragging = true;
+        b.el.setPointerCapture?.(e.pointerId);
+        lastX = e.clientX; lastY = e.clientY;
+        b.vx = 0; b.vy = 0;
+        playLaptopSfx('mouse');
+      });
+      b.el.addEventListener('pointermove', (e) => {
+        if (!b.dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        b.x += dx; b.y += dy;
+        b.vx = dx * 0.65; b.vy = dy * 0.65;
+        b.va = dx * 0.004;
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      const release = () => { b.dragging = false; };
+      b.el.addEventListener('pointerup', release);
+      b.el.addEventListener('pointercancel', release);
+    });
+
+    arenaSims.push({ arena, bodies, started: reducedMotion });
+  });
+
+  // Trigger drop-in physics when capability cards enter viewport
+  const capObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const arena = e.target.querySelector('.pill-arena');
+      const sim = arenaSims.find((s) => s.arena === arena);
+      if (sim && !sim.started) sim.started = true;
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.cap-card').forEach((c) => capObs.observe(c));
+
+  function stepPhysics() {
+    arenaSims.forEach((sim) => {
+      if (!sim.started) return;
+      const W = sim.arena.clientWidth || 320;
+      const H = sim.arena.clientHeight || 410;
+      const bodies = sim.bodies;
+      bodies.forEach((b) => {
+        if (!b.dragging) {
+          b.vy += 0.42;
+          b.vx *= 0.992;
+          b.x += b.vx;
+          b.y += b.vy;
+          b.angle += b.va;
+          b.va *= 0.97;
+
+          // Ceiling + Floor bounce (stay inside dedicated pill zone)
+          if (b.y < 4) { b.y = 4; b.vy = Math.abs(b.vy) * 0.35; }
+          if (b.y + b.h > H - 14) {
+            b.y = H - 14 - b.h;
+            b.vy = -b.vy * 0.34;
+            b.vx *= 0.88;
+            if (Math.abs(b.vy) < 0.35) b.vy = 0;
+          }
+          // Walls
+          if (b.x < 10) { b.x = 10; b.vx = Math.abs(b.vx) * 0.5; }
+          if (b.x + b.w > W - 10) { b.x = W - 10 - b.w; b.vx = -Math.abs(b.vx) * 0.5; }
+        }
+        b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.angle.toFixed(3)}rad)`;
+      });
+      // Soft AABB separation between pills so they stack playfully
+      for (let i = 0; i < bodies.length; i++) {
+        for (let j = i + 1; j < bodies.length; j++) {
+          const a = bodies[i], b = bodies[j];
+          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+          const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+          if (ox > 0 && oy > 0) {
+            if (oy < ox) {
+              const push = oy * 0.45;
+              if (a.y < b.y) { if (!a.dragging) a.y -= push; if (!b.dragging) b.y += push; }
+              else { if (!a.dragging) a.y += push; if (!b.dragging) b.y -= push; }
+              const avgVy = (a.vy + b.vy) * 0.28;
+              a.vy = avgVy; b.vy = avgVy;
+            } else {
+              const push = ox * 0.35;
+              if (a.x < b.x) { if (!a.dragging) a.x -= push; if (!b.dragging) b.x += push; }
+              else { if (!a.dragging) a.x += push; if (!b.dragging) b.x -= push; }
+            }
+          }
+        }
+      }
+    });
+    if (!reducedMotion) requestAnimationFrame(stepPhysics);
+  }
+  stepPhysics();
+
+  // ---- Iridescent Holographic CD Carousel ----
+  const discs = Array.from(document.querySelectorAll('.cd-disc'));
+  let cdIdx = 1; // Govind centered initially
+  function renderCDs() {
+    discs.forEach((d, i) => {
+      d.classList.remove('is-left', 'is-center', 'is-right');
+      const diff = (i - cdIdx + 3) % 3;
+      if (diff === 0) d.classList.add('is-center');
+      else if (diff === 1) d.classList.add('is-right');
+      else d.classList.add('is-left');
+    });
+  }
+  document.getElementById('cd-prev')?.addEventListener('click', () => { cdIdx = (cdIdx + 2) % 3; renderCDs(); playLaptopSfx('mouse'); });
+  document.getElementById('cd-next')?.addEventListener('click', () => { cdIdx = (cdIdx + 1) % 3; renderCDs(); playLaptopSfx('mouse'); });
+
+  const avatarMain = document.getElementById('avatar-img-main');
+  const avatarAlt = document.getElementById('avatar-img-alt');
+  let altOn = false;
+  discs.forEach((d, i) => {
+    d.addEventListener('click', () => {
+      if (i !== cdIdx) { cdIdx = i; renderCDs(); playLaptopSfx('mouse'); }
+      else if (i === 1) {
+        altOn = !altOn;
+        if (avatarMain) avatarMain.hidden = altOn;
+        if (avatarAlt) avatarAlt.hidden = !altOn;
+        playLaptopSfx('app');
+      }
+    });
   });
 
   // Scroll Reveal
@@ -445,33 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   document.querySelectorAll('[data-reveal]').forEach((el) => revealObs.observe(el));
 
-  // Avatar Toggle
-  const avatarBtn = document.getElementById('profile-avatar-switch');
-  const avatarMain = document.getElementById('avatar-img-main');
-  const avatarAlt = document.getElementById('avatar-img-alt');
-  let altOn = false;
-  avatarBtn?.addEventListener('click', () => {
-    avatarBtn.classList.add('flipping');
-    setTimeout(() => {
-      altOn = !altOn;
-      if (avatarMain) avatarMain.hidden = altOn;
-      if (avatarAlt) avatarAlt.hidden = !altOn;
-    }, 160);
-    setTimeout(() => avatarBtn.classList.remove('flipping'), 360);
-  });
-
-  // Experience Accordion
-  document.querySelectorAll('.exp-accordion').forEach((acc) => {
-    const tr = acc.querySelector('.exp-trigger');
-    const mark = acc.querySelector('.exp-toggle-mark');
-    tr?.addEventListener('click', () => {
-      const exp = acc.classList.toggle('expanded');
-      tr.setAttribute('aria-expanded', String(exp));
-      if (mark) mark.textContent = exp ? '−' : '+';
-    });
-  });
-
-  // Escape closes menu / machine mode
+  // Escape closes overlay / machine mode
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       setMenuOpen(false);
@@ -485,23 +441,24 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('copy-email-btn')?.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('govindtripathi62@gmail.com'); } catch (_) {}
     if (toast) {
-      toast.textContent = 'COPIED GOVINDTRIPATHI62@GMAIL.COM';
+      toast.textContent = 'Copied govindtripathi62@gmail.com';
       toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
+    playLaptopSfx('app');
   });
 
   // Live IST / GMT Clock
   let showGMT = false;
   const footerClock = document.getElementById('live-time');
-  const heroClock = document.getElementById('hero-live-time');
+  const maniTime = document.getElementById('manifesto-time');
   footerClock?.addEventListener('click', () => { showGMT = !showGMT; updateClock(); });
   function updateClock() {
     const now = new Date();
     const ist = new Date(now.getTime() + 5.5 * 3600 * 1000);
     if (footerClock) footerClock.textContent = showGMT ? `GMT: ${now.toUTCString().slice(17, 25)}` : `IST: ${ist.toUTCString().slice(17, 25)}`;
-    if (heroClock) heroClock.textContent = `IST ${ist.toUTCString().slice(17, 22)}`;
+    if (maniTime) maniTime.textContent = `INDIA · IST ${ist.toUTCString().slice(17, 22)}`;
   }
   updateClock();
   setInterval(updateClock, 1000);
@@ -525,27 +482,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const fmt = visits.toLocaleString();
     const map = {
-      'visitor-count-number': fmt,
       'hub-live-views': fmt,
-      'mobile-views-readout': `${fmt} VIEWS`,
-      'visitor-count': `${fmt} real views`
+      'visitor-count': `${fmt} real views`,
+      'menu-views-readout': `${fmt} real views`,
+      'manifesto-views': `${fmt} REAL VIEWS`
     };
     Object.entries(map).forEach(([id, txt]) => {
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
     });
-    if (sceneApi) sceneApi.setVisitorCount(fmt);
+    sceneApi?.setVisitorCount(fmt);
   }
   initVisitorCounter();
 
-  // Live GitHub Repos & 24-Week Contributions Matrix
+  // Live GitHub Profile & 24-Week Contributions Grid
   async function fetchGithubProfile() {
     try {
       const res = await fetch('https://api.github.com/users/GovindTripathi22');
       if (!res.ok) return;
       const data = await res.json();
-      const el = document.getElementById('stat-gh-repos');
-      if (el && typeof data.public_repos === 'number') el.textContent = String(data.public_repos);
+      if (typeof data.public_repos === 'number') {
+        const r = String(data.public_repos);
+        const s1 = document.getElementById('stat-gh-repos'); if (s1) s1.textContent = r;
+        const s2 = document.getElementById('cd-gh-repos'); if (s2) s2.textContent = `${r} Public Repositories`;
+        const s3 = document.getElementById('manifesto-repos'); if (s3) s3.textContent = `${r} PUBLIC REPOS`;
+      }
     } catch (_) {}
   }
 
@@ -553,8 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('github-grid-container');
     if (!container) return;
     const totalCells = 24 * 7;
-    let items = [];
-    let total = 0;
+    let items = [], total = 0;
     try {
       const res = await fetch('https://github-contributions-api.jogruber.de/v4/GovindTripathi22?y=last');
       if (res.ok) {
@@ -569,9 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let sum = 0;
     for (let i = 0; i < totalCells; i++) {
       const cell = document.createElement('div');
-      let count = 0;
-      let lvl = 0;
-      let label = '';
+      let count = 0, lvl = 0, label = '';
       if (items[i]) {
         count = items[i].count || 0;
         lvl = items[i].level ?? (count > 6 ? 4 : count > 4 ? 3 : count > 2 ? 2 : count > 0 ? 1 : 0);
@@ -586,10 +544,10 @@ document.addEventListener('DOMContentLoaded', () => {
     container.appendChild(grid);
 
     const display = (total || sum).toLocaleString();
-    const totalEl = document.getElementById('github-contrib-total');
-    const statEl = document.getElementById('stat-gh-commits');
-    if (totalEl) totalEl.textContent = `${display} COMMITS`;
-    if (statEl) statEl.textContent = display;
+    const a = document.getElementById('github-contrib-total'); if (a) a.textContent = `${display} commits`;
+    const b = document.getElementById('stat-gh-commits'); if (b) b.textContent = display;
+    const c = document.getElementById('cd-gh-commits'); if (c) c.textContent = display;
+    const d = document.getElementById('manifesto-commits'); if (d) d.textContent = `${display} YEARLY COMMITS`;
   }
 
   fetchGithubProfile();

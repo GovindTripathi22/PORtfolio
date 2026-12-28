@@ -3,30 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Govind Tripathi — Full-Stack Developer &amp; Interactive 3D</title>
+  <title>Govind Tripathi — Living, Breathing Digital Software</title>
 
-  <meta name="description" content="Govind Tripathi — B.Tech CS student and freelance full-stack developer building production web apps, APIs, AI systems, and interactive 3D software.">
+  <meta name="description" content="Govind Tripathi — B.Tech CS student and freelance full-stack developer building web applications, AI systems, and living interactive 3D experiences.">
   <meta name="author" content="Govind Tripathi">
-  <meta name="theme-color" content="#EAE7E1">
+  <meta name="theme-color" content="#F4F0FF">
 
   <meta property="og:title" content="Govind Tripathi — Full-Stack Developer">
   <meta property="og:description" content="Full-stack web software, AI systems, and interactive 3D work by Govind Tripathi.">
   <meta property="og:type" content="website">
 
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    })();
-  </script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <script type="importmap">
@@ -40,599 +29,622 @@
 
   <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="light">
+<body>
 
-  <!-- Subtle architectural paper grain -->
-  <div class="paper-grain" aria-hidden="true"></div>
+  <!-- Dynamic Floating Chrome (inverts ink across Light / Dark scenes) -->
+  <header class="floating-chrome hero-docked" id="floating-chrome">
+    <button class="chrome-btn clickable-element" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+      <span class="grid-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="menu-btn-label">MENU</span>
+    </button>
 
-  <!-- Hairline scroll indicator -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Top Architectural Navigation Bar -->
-  <header class="site-nav" id="site-nav">
-    <div class="nav-inner">
-      <a href="#intro" class="nav-brand clickable-element" data-scroll-to="intro">
-        <span class="brand-code font-mono">GT/26</span>
-        <span class="brand-name">GOVIND TRIPATHI</span>
-      </a>
-
-      <nav class="nav-links font-mono" aria-label="Primary">
-        <a href="#work" class="nav-link clickable-element" data-scroll-to="work">WORK <span class="nav-count">07</span></a>
-        <a href="#about" class="nav-link clickable-element" data-scroll-to="about">SPEC</a>
-        <a href="#experience" class="nav-link clickable-element" data-scroll-to="experience">EXP</a>
-        <a href="#connect" class="nav-link clickable-element" data-scroll-to="connect">CONTACT</a>
-      </nav>
-
-      <div class="nav-actions font-mono">
-        <span class="nav-views" id="visitor-count-header" title="Live views via CounterAPI">
-          <span class="signal-dot" aria-hidden="true"></span>
-          <span id="visitor-count-number">--</span> VIEWS
-        </span>
-        <button class="nav-btn clickable-element" id="mute-toggle" aria-label="Toggle sound effects" title="Sound effects">
-          <i class="fa-solid fa-volume-high"></i>
-        </button>
-        <button class="nav-btn theme-btn clickable-element" id="theme-toggle" aria-label="Switch Paper or Carbon theme" title="Switch Paper / Carbon">
-          <span class="theme-label-light">CARBON</span>
-          <span class="theme-label-dark">PAPER</span>
-        </button>
-        <button class="nav-btn menu-btn clickable-element" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <span class="menu-text-open">MENU</span>
-          <span class="menu-text-close">CLOSE</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Sheet -->
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <a href="#intro" class="drawer-link clickable-element" data-scroll-to="intro"><span>00</span><span>MACHINE</span></a>
-      <a href="#work" class="drawer-link clickable-element" data-scroll-to="work"><span>01</span><span>WORK (07)</span></a>
-      <a href="#about" class="drawer-link clickable-element" data-scroll-to="about"><span>02</span><span>SPEC SHEET</span></a>
-      <a href="#experience" class="drawer-link clickable-element" data-scroll-to="experience"><span>03</span><span>EXPERIENCE</span></a>
-      <a href="#connect" class="drawer-link clickable-element" data-scroll-to="connect"><span>04</span><span>CONTACT</span></a>
-      <div class="drawer-foot font-mono">
-        <span><span class="signal-dot"></span> AVAILABLE · INDIA</span>
-        <span id="mobile-views-readout">-- VIEWS</span>
-      </div>
+    <div class="chrome-right">
+      <button class="chrome-sfx clickable-element" id="mute-toggle" aria-label="Toggle sound effects" title="Sound effects">
+        <i class="fa-solid fa-volume-high"></i>
+      </button>
+      <a href="#connect" class="chrome-btn clickable-element" data-scroll-to="connect">LET'S TALK</a>
     </div>
   </header>
 
-  <main class="page" id="page">
-
-    <!-- ================================================================
-         ACT I — FULL-BLEED 3D POSTER HERO ("THE MACHINE")
-         Real rigged MacBook Pro M3 16" GLB in front of monumental type
-         ================================================================ -->
-    <section class="hero" id="intro" aria-label="Interactive 3D workstation showcase">
-      <div class="hero-stage" id="scene-3d-wrap">
-        <!-- Giant editorial poster typography layered behind the 3D hardware -->
-        <div class="hero-poster-type" id="hero-poster-type" aria-hidden="true">
-          <div class="poster-line poster-line-top">
-            <span class="poster-meta font-mono">INDEX 01 — 2026</span>
-            <span class="poster-meta font-mono">IN / REMOTE</span>
-          </div>
-          <div class="poster-word poster-word-1">GOVIND</div>
-          <div class="poster-word poster-word-2">TRIPATHI</div>
-        </div>
-
-        <!-- Subtle studio crosshair registration marks -->
-        <span class="reg-mark reg-tl" aria-hidden="true"></span>
-        <span class="reg-mark reg-tr" aria-hidden="true"></span>
-        <span class="reg-mark reg-bl" aria-hidden="true"></span>
-        <span class="reg-mark reg-br" aria-hidden="true"></span>
-
-        <!-- Real-time 3D WebGL stage -->
-        <canvas id="scene-3d-canvas" aria-label="Interactive 3D MacBook Pro M3"></canvas>
-
-        <!-- Minimal hairline loader while GLB streams -->
-        <div class="stage-loader font-mono" id="stage-loader">
-          <div class="stage-loader-bar" id="stage-loader-bar"></div>
-          <span id="stage-loader-text">LOADING HARDWARE · 0%</span>
-        </div>
-
-        <!-- WebGL fallback -->
-        <div class="webgl-fallback" id="webgl-fallback" hidden>
-          <img src="images/projects/gamanchakra.jpg" alt="Voyage v3 live project screenshot">
-        </div>
-
-        <!-- Subtle drag cue (fades once inspecting) -->
-        <div class="hero-cue font-mono" id="hero-cue">
-          <span>DRAG TO ORBIT</span>
-          <span class="cue-sep">/</span>
-          <span>CLICK SCREEN TO USE</span>
-        </div>
-      </div>
-
-      <!-- Hairline-divided industrial spec strip anchoring the hero -->
-      <div class="hero-strip">
-        <div class="strip-cell">
-          <span class="cell-lbl font-mono">STATUS</span>
-          <span class="cell-val"><span class="signal-dot" aria-hidden="true"></span>Available for freelance</span>
-        </div>
-        <div class="strip-cell">
-          <span class="cell-lbl font-mono">DISCIPLINE</span>
-          <span class="cell-val">Full-Stack · AI · 3D Web</span>
-        </div>
-        <div class="strip-cell strip-cell-time">
-          <span class="cell-lbl font-mono">LOCAL TIME</span>
-          <span class="cell-val font-mono" id="hero-live-time">IST --:--</span>
-        </div>
-        <div class="strip-cell strip-cell-cta">
-          <button class="hero-machine-btn clickable-element" id="inspect-toggle" aria-pressed="false">
-            <span class="machine-btn-dot" aria-hidden="true"></span>
-            <span id="inspect-toggle-label">USE 3D MACHINE</span>
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACT II — SELECTED WORKS: ARCHITECTURAL INDEX LEDGER (01–07)
-         Zero rounded cards. Full-width hairline rows + sticky live screen.
-         ================================================================ -->
-    <section class="section work-section" id="work" aria-labelledby="work-heading">
-      <div class="section-bar font-mono">
-        <span>01 / SELECTED WORKS</span>
-        <span>07 LIVE DEPLOYMENTS · VERCEL</span>
-      </div>
-
-      <div class="work-header">
-        <h1 class="section-title" id="work-heading">
-          REAL SOFTWARE,<br>
-          <span class="title-accent">SHIPPED LIVE.</span>
-        </h1>
-        <p class="section-lead">
-          Every project below is deployed in production with real source code and a real live screenshot captured directly from its running URL. Select any row to preview it here and on the 3D machine.
-        </p>
-      </div>
-
-      <div class="ledger-layout">
-        <!-- Left: Full-width numbered project ledger -->
-        <div class="ledger-list" role="list" id="ledger-list">
-
-          <article class="ledger-row is-active" data-project-id="voyage" role="listitem">
-            <div class="ledger-row-head" role="button" tabindex="0" aria-expanded="true">
-              <span class="row-num font-mono">01</span>
-              <div class="row-title-wrap">
-                <h2 class="row-title">VOYAGE V3</h2>
-                <span class="row-sub font-mono">GamanChakra · Autonomous Travel-Risk OS</span>
-              </div>
-              <span class="row-stack font-mono">NEXT.JS / PRISMA / SLM</span>
-              <span class="row-status font-mono"><span class="signal-dot"></span>LIVE</span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="ledger-mobile-body">
-              <img src="images/projects/gamanchakra.jpg" alt="Voyage v3 live screenshot" loading="lazy">
-              <p>Monitors live world news using Chakra-Nano (in-house small language model), Leaflet/d3-geo maps, and a multilingual voice co-pilot.</p>
-              <div class="row-mobile-actions font-mono">
-                <a href="projects/voyage.html" class="act-btn act-primary">CASE STUDY →</a>
-                <a href="https://gaman-chakra.vercel.app" target="_blank" rel="noopener noreferrer" class="act-btn">LIVE ↗</a>
-                <a href="https://github.com/GovindTripathi22/GamanChakra" target="_blank" rel="noopener noreferrer" class="act-btn">CODE</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-project-id="pdfzen" role="listitem">
-            <div class="ledger-row-head" role="button" tabindex="0" aria-expanded="false">
-              <span class="row-num font-mono">02</span>
-              <div class="row-title-wrap">
-                <h2 class="row-title">PDFZEN</h2>
-                <span class="row-sub font-mono">572 Registered Client-Side Browser Tools</span>
-              </div>
-              <span class="row-stack font-mono">JS / PWA / WASM</span>
-              <span class="row-status font-mono"><span class="signal-dot"></span>LIVE</span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="ledger-mobile-body">
-              <img src="images/projects/pdfzen.jpg" alt="PDFZen live screenshot" loading="lazy">
-              <p>Privacy-first local suite covering PDF, image, developer, text/LaTeX, audio, and OmniConvert tools running in browser RAM.</p>
-              <div class="row-mobile-actions font-mono">
-                <a href="projects/pdfzen.html" class="act-btn act-primary">CASE STUDY →</a>
-                <a href="https://pdf-m-erger.vercel.app" target="_blank" rel="noopener noreferrer" class="act-btn">LIVE ↗</a>
-                <a href="https://github.com/GovindTripathi22/PDF-MErger" target="_blank" rel="noopener noreferrer" class="act-btn">CODE</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-project-id="sahyatri" role="listitem">
-            <div class="ledger-row-head" role="button" tabindex="0" aria-expanded="false">
-              <span class="row-num font-mono">03</span>
-              <div class="row-title-wrap">
-                <h2 class="row-title">SAHYATRI</h2>
-                <span class="row-sub font-mono">Travel-OS · Collaborative Group Travel</span>
-              </div>
-              <span class="row-stack font-mono">NEXT.JS 14 / FIREBASE</span>
-              <span class="row-status font-mono"><span class="signal-dot"></span>LIVE</span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="ledger-mobile-body">
-              <img src="images/projects/travelos.jpg" alt="Sahyatri live screenshot" loading="lazy">
-              <p>Shared group itineraries with dietary adaptation, decision voting, automated debt minimization, and Sahayak voice copilot.</p>
-              <div class="row-mobile-actions font-mono">
-                <a href="projects/sahyatri.html" class="act-btn act-primary">CASE STUDY →</a>
-                <a href="https://travel-os-eight-liard.vercel.app" target="_blank" rel="noopener noreferrer" class="act-btn">LIVE ↗</a>
-                <a href="https://github.com/GovindTripathi22/Travel-OS" target="_blank" rel="noopener noreferrer" class="act-btn">CODE</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-project-id="parishad" role="listitem">
-            <div class="ledger-row-head" role="button" tabindex="0" aria-expanded="false">
-              <span class="row-num font-mono">04</span>
-              <div class="row-title-wrap">
-                <h2 class="row-title">PARISHAD</h2>
-                <span class="row-sub font-mono">Autonomous Company Brain &amp; Ledger</span>
-              </div>
-              <span class="row-stack font-mono">FASTAPI / RAG / SHA-256</span>
-              <span class="row-status font-mono"><span class="signal-dot"></span>LIVE</span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="ledger-mobile-body">
-              <img src="images/projects/parishad.jpg" alt="Parishad live screenshot" loading="lazy">
-              <p>Multi-agent consensus engine using Hybrid RAG (BM25 + TF-IDF), human approval gate, and SHA-256 tamper-evident audit ledger.</p>
-              <div class="row-mobile-actions font-mono">
-                <a href="projects/parishad.html" class="act-btn act-primary">CASE STUDY →</a>
-                <a href="https://parishad.vercel.app" target="_blank" rel="noopener noreferrer" class="act-btn">LIVE ↗</a>
-                <a href="https://github.com/GovindTripathi22/Parishad" target="_blank" rel="noopener noreferrer" class="act-btn">CODE</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-project-id="ocms" role="listitem">
-            <div class="ledger-row-head" role="button" tabindex="0" aria-expanded="false">
-              <span class="row-num font-mono">05</span>
-              <div class="row-title-wrap">
-                <h2 class="row-title">OCMS</h2>
-                <span class="row-sub font-mono">by SPACHT · Visual 3D Headless CMS</span>
-              </div>
-              <span class="row-stack font-mono">NEXT.JS / R3F / AST</span>
-              <span class="row-status font-mono"><span class="signal-dot"></span>LIVE</span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="ledger-mobile-body">
-              <img src="images/projects/ocms.jpg" alt="OCMS live screenshot" loading="lazy">
-              <p>Visual repo CMS pairing Babel AST JSX patching, Cheerio SSRF-safe scraping, gltf-transform optimization, and Octokit PR commits.</p>
-              <div class="row-mobile-actions font-mono">
-                <a href="projects/ocms.html" class="act-btn act-primary">CASE STUDY →</a>
-                <a href="https://ocms-one.vercel.app" target="_blank" rel="noopener noreferrer" class="act-btn">LIVE ↗</a>
-                <a href="https://github.com/GovindTripathi22/OCMS" target="_blank" rel="noopener noreferrer" class="act-btn">CODE</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-project-id="gogo" role="listitem">
-            <div class="ledger-row-head" role="button" tabindex="0" aria-expanded="false">
-              <span class="row-num font-mono">06</span>
-              <div class="row-title-wrap">
-                <h2 class="row-title">GOGO ENERGY</h2>
-                <span class="row-sub font-mono">GOGO2 · Bilingual EN/FR Fuel Delivery</span>
-              </div>
-              <span class="row-stack font-mono">NEXT.JS 16 / S3 / JWT</span>
-              <span class="row-status font-mono"><span class="signal-dot"></span>LIVE</span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="ledger-mobile-body">
-              <img src="images/projects/gogo2.jpg" alt="GoGo Imperial Energy live screenshot" loading="lazy">
-              <p>Fuel logistics &amp; delivery platform built for Benin with bilingual EN/FR workflows, AWS S3 uploads, SendGrid alerts, and JWT auth.</p>
-              <div class="row-mobile-actions font-mono">
-                <a href="projects/gogo.html" class="act-btn act-primary">CASE STUDY →</a>
-                <a href="https://gogo-2.vercel.app" target="_blank" rel="noopener noreferrer" class="act-btn">LIVE ↗</a>
-                <a href="https://github.com/GovindTripathi22/GOGO2" target="_blank" rel="noopener noreferrer" class="act-btn">CODE</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="ledger-row" data-project-id="alpha" role="listitem">
-            <div class="ledger-row-head" role="button" tabindex="0" aria-expanded="false">
-              <span class="row-num font-mono">07</span>
-              <div class="row-title-wrap">
-                <h2 class="row-title">ALPHA SCRIPT</h2>
-                <span class="row-sub font-mono">Water Telemetry &amp; GNN Simulator</span>
-              </div>
-              <span class="row-stack font-mono">VITE / LEAFLET / NODE</span>
-              <span class="row-status font-mono"><span class="signal-dot"></span>LIVE</span>
-              <span class="row-arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="ledger-mobile-body">
-              <img src="images/projects/alphascript.jpg" alt="Alpha Script live screenshot" loading="lazy">
-              <p>Real-time municipal water telemetry map driven by a Node.js graph neural network simulator and Leaflet geospatial visualization.</p>
-              <div class="row-mobile-actions font-mono">
-                <a href="projects/alpha-script.html" class="act-btn act-primary">CASE STUDY →</a>
-                <a href="https://alpha-script.vercel.app" target="_blank" rel="noopener noreferrer" class="act-btn">LIVE ↗</a>
-                <a href="https://github.com/GovindTripathi22/ALPHA-SCRIPT" target="_blank" rel="noopener noreferrer" class="act-btn">CODE</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- Right: Sticky sharp editorial preview monitor (desktop) -->
-        <aside class="ledger-preview" aria-label="Selected project preview">
-          <div class="preview-chrome font-mono">
-            <span id="preview-index">01 / 07</span>
-            <span id="preview-url">gaman-chakra.vercel.app</span>
-          </div>
-          <a href="projects/voyage.html" class="preview-media clickable-element" id="preview-media-link">
-            <img src="images/projects/gamanchakra.jpg" alt="Voyage v3 live screenshot" id="preview-img">
-          </a>
-          <div class="preview-body">
-            <div class="preview-title-row">
-              <h3 class="preview-title" id="preview-title">Voyage v3</h3>
-              <span class="preview-repo font-mono" id="preview-repo">GamanChakra</span>
-            </div>
-            <p class="preview-desc" id="preview-desc">
-              Autonomous travel-risk OS pairing real-time world news monitoring with Chakra-Nano (in-house small language model) and a multilingual voice co-pilot.
-            </p>
-            <div class="preview-tags font-mono" id="preview-tags">
-              <span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>Leaflet</span>
-            </div>
-            <div class="preview-actions font-mono">
-              <a href="projects/voyage.html" class="act-btn act-primary clickable-element" id="preview-case-link">CASE STUDY →</a>
-              <a href="https://gaman-chakra.vercel.app" target="_blank" rel="noopener noreferrer" class="act-btn clickable-element" id="preview-live-link">LIVE ↗</a>
-              <a href="https://github.com/GovindTripathi22/GamanChakra" target="_blank" rel="noopener noreferrer" class="act-btn clickable-element" id="preview-code-link">CODE</a>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACT III — SPEC SHEET: PROFILE, TELEMETRY, STACK & CERTS
-         ================================================================ -->
-    <section class="section spec-section" id="about" aria-labelledby="about-heading">
-      <div class="section-bar font-mono">
-        <span>02 / SPEC SHEET &amp; TELEMETRY</span>
-        <span>GITHUB · GOVINDTRIPATHI22</span>
-      </div>
-
-      <div class="spec-grid">
-        <!-- Left column: Identity + live counters -->
-        <div class="spec-col spec-identity" data-reveal>
-          <div class="identity-head">
-            <button class="avatar-frame clickable-element" id="profile-avatar-switch" title="Click to toggle avatar">
-              <img id="avatar-img-main" src="images/profile.jpg" alt="Govind Tripathi">
-              <img id="avatar-img-alt" src="images/profile_alt.jpg" alt="Ashoka Lion Emblem" hidden>
-              <span class="avatar-tag font-mono">FLIP</span>
-            </button>
-            <div class="identity-meta">
-              <h2 class="spec-name" id="about-heading">GOVIND<br>TRIPATHI</h2>
-              <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="identity-handle font-mono clickable-element">
-                github.com/GovindTripathi22 ↗
-              </a>
-              <p class="identity-loc font-mono">B.TECH CS · INDIA (IST)</p>
-            </div>
-          </div>
-
-          <p class="spec-bio">
-            Computer Science student who likes shipping working software. Most of my work sits between solid backend architecture and fast, direct interfaces — REST APIs, auth flows, multi-agent systems, databases, and WebGL when the problem calls for it.
-          </p>
-
-          <dl class="counters-grid">
-            <div class="counter-cell">
-              <dt class="font-mono">PUBLIC REPOS</dt>
-              <dd id="stat-gh-repos">63</dd>
-            </div>
-            <div class="counter-cell">
-              <dt class="font-mono">YEARLY COMMITS</dt>
-              <dd id="stat-gh-commits">--</dd>
-            </div>
-            <div class="counter-cell">
-              <dt class="font-mono">REAL VIEWS</dt>
-              <dd id="hub-live-views">--</dd>
-            </div>
-          </dl>
-
-          <div class="archive-links font-mono">
-            <span class="cell-lbl">OTHER REPOSITORIES</span>
-            <div class="archive-row">
-              <a href="https://github.com/GovindTripathi22/Obsidian" target="_blank" rel="noopener noreferrer" class="clickable-element">OBSIDIAN ↗</a>
-              <a href="https://github.com/GovindTripathi22/FinRag" target="_blank" rel="noopener noreferrer" class="clickable-element">FINRAG ↗</a>
-              <a href="https://github.com/GovindTripathi22/DocGuru" target="_blank" rel="noopener noreferrer" class="clickable-element">DOCGURU ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right column: Heatmap + Stack + Certs -->
-        <div class="spec-col spec-data" data-reveal>
-          <div class="data-block">
-            <div class="data-head font-mono">
-              <span>CONTRIBUTION MATRIX · 24 WEEKS</span>
-              <span id="github-contrib-total">LOADING…</span>
-            </div>
-            <div class="github-grid-wrap" id="github-grid-container"></div>
-            <div class="data-foot font-mono">
-              <span>LIVE GITHUB API</span>
-              <div class="gh-legend">
-                <span>LESS</span>
-                <span class="legend-box lvl-0"></span>
-                <span class="legend-box lvl-1"></span>
-                <span class="legend-box lvl-2"></span>
-                <span class="legend-box lvl-3"></span>
-                <span class="legend-box lvl-4"></span>
-                <span>MORE</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="data-block">
-            <div class="data-head font-mono">
-              <span>TECHNICAL STACK</span>
-              <span>04 LAYERS</span>
-            </div>
-            <div class="stack-table">
-              <div class="stack-row">
-                <span class="stack-idx font-mono">01</span>
-                <span class="stack-cat">Frontend &amp; 3D</span>
-                <span class="stack-vals font-mono">React · Next.js · TypeScript · Three.js · WebGL · CSS</span>
-              </div>
-              <div class="stack-row">
-                <span class="stack-idx font-mono">02</span>
-                <span class="stack-cat">Backend &amp; AI</span>
-                <span class="stack-vals font-mono">Java · Spring Boot · FastAPI · Node.js · Express · Hybrid RAG</span>
-              </div>
-              <div class="stack-row">
-                <span class="stack-idx font-mono">03</span>
-                <span class="stack-cat">Data Layer</span>
-                <span class="stack-vals font-mono">PostgreSQL · MySQL · MongoDB · SQLite · Redis · Prisma</span>
-              </div>
-              <div class="stack-row">
-                <span class="stack-idx font-mono">04</span>
-                <span class="stack-cat">Infrastructure</span>
-                <span class="stack-vals font-mono">Docker · GitHub Actions · Linux · Postman · Vercel</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="data-block">
-            <div class="data-head font-mono">
-              <span>CERTIFICATIONS</span>
-              <span>2024 — 2025</span>
-            </div>
-            <div class="cert-table">
-              <div class="cert-row"><span>CCNA Cyber Ops</span><span class="font-mono">CISCO · 2025</span></div>
-              <div class="cert-row"><span>Deep Learning Fundamentals</span><span class="font-mono">NVIDIA DLI · 2024</span></div>
-              <div class="cert-row"><span>Google AI &amp; Machine Learning</span><span class="font-mono">GOOGLE · 2024</span></div>
-              <div class="cert-row"><span>JavaScript Essentials</span><span class="font-mono">CISCO · 2024</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACT IV — EXPERIENCE LEDGER
-         ================================================================ -->
-    <section class="section exp-section" id="experience" aria-labelledby="exp-heading">
-      <div class="section-bar font-mono">
-        <span>03 / EXPERIENCE</span>
-        <span>REMOTE · INDEPENDENT</span>
-      </div>
-
-      <div class="exp-accordion expanded" data-reveal>
-        <button class="exp-trigger clickable-element" aria-expanded="true" id="exp-heading">
-          <span class="row-num font-mono">01</span>
-          <div class="exp-heading-group">
-            <h2 class="exp-company">INDEPENDENT CONTRACTOR</h2>
-            <span class="exp-role font-mono">Full-Stack Developer · Freelance</span>
-          </div>
-          <span class="exp-date font-mono">OCT 2025 – PRESENT</span>
-          <span class="exp-toggle-mark font-mono" aria-hidden="true">−</span>
-        </button>
-        <div class="exp-body">
-          <ul class="exp-list">
-            <li><span>01</span>Delivered full-stack web applications using React, Next.js, and Spring Boot for international clients.</li>
-            <li><span>02</span>Cut REST API query execution times by 40% through database indexing and caching.</li>
-            <li><span>03</span>Built real-time collaboration modules using Socket.IO and WebSockets.</li>
-            <li><span>04</span>Set up Dockerized deployments and automated GitHub release pipelines.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         ACT V — INVERTED POSTER CONTACT & INDUSTRIAL COLOPHON
-         ================================================================ -->
-    <section class="connect-section" id="connect" aria-labelledby="connect-heading">
-      <div class="connect-bar font-mono">
-        <span>04 / CONTACT</span>
-        <span><span class="signal-dot"></span>OPEN TO WORK &amp; INTERNSHIPS</span>
-      </div>
-
-      <div class="connect-hero" data-reveal>
-        <h2 class="connect-title" id="connect-heading">
-          LET'S BUILD<br>
-          SOMETHING<br>
-          <span class="connect-accent">REAL.</span>
-        </h2>
-
-        <div class="connect-cta-col">
-          <p class="connect-copy">
-            Available for freelance product builds, backend APIs, AI tooling, internships, and full-time engineering roles. Direct reply within 24 hours.
-          </p>
-          <div class="connect-email-row">
-            <a href="mailto:govindtripathi62@gmail.com?subject=Project%20Inquiry" class="email-primary clickable-element">
-              govindtripathi62@gmail.com
-            </a>
-            <button class="copy-btn font-mono clickable-element" id="copy-email-btn">
-              <i class="fa-regular fa-copy"></i> COPY
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="social-bar" role="list">
-        <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="social-tile social-tile-github clickable-element" role="listitem">
-          <span class="social-idx font-mono">A / CODE</span>
-          <span class="social-name"><i class="fa-brands fa-github"></i> GITHUB ↗</span>
-          <span class="social-handle font-mono">@GovindTripathi22</span>
-        </a>
-        <a href="https://linkedin.com/in/govind-t-35360a290" target="_blank" rel="noopener noreferrer" class="social-tile social-tile-linkedin clickable-element" role="listitem">
-          <span class="social-idx font-mono">B / NETWORK</span>
-          <span class="social-name"><i class="fa-brands fa-linkedin"></i> LINKEDIN ↗</span>
-          <span class="social-handle font-mono">/in/govind-t-35360a290</span>
-        </a>
-        <a href="tel:+919699124496" class="social-tile social-tile-call clickable-element" role="listitem">
-          <span class="social-idx font-mono">C / VOICE</span>
-          <span class="social-name"><i class="fa-solid fa-phone"></i> CALL ↗</span>
-          <span class="social-handle font-mono">+91 96991 24496</span>
-        </a>
-      </div>
-
-      <footer class="site-footer font-mono">
-        <div class="footer-col">
-          <button class="footer-clock clickable-element" id="live-time" title="Switch IST / GMT">IST: --:--:--</button>
-          <span class="sep">/</span>
-          <span id="visitor-count">-- real views</span>
-        </div>
-        <div class="footer-col footer-quote">
-          "Talk is cheap. Show me the code." — Linus Torvalds
-        </div>
-        <div class="footer-col footer-credit">
-          3D: MacBook Pro M3 by <a href="https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4" target="_blank" rel="noopener noreferrer">jackbaeten</a> (CC-BY 4.0), rigged by <a href="https://github.com/william-laverty/rigged-macbook-3d" target="_blank" rel="noopener noreferrer">William Laverty</a> (MIT)
-        </div>
-      </footer>
-    </section>
-
-  </main>
-
-  <!-- Interactive 3D Hardware Control Strip (Shown only in Machine Inspect Mode) -->
-  <div class="machine-hud font-mono" id="inspector-controls" hidden>
-    <div class="hud-group">
-      <span class="hud-lbl">FINISH</span>
-      <div class="swatch-group">
-        <button class="finish-swatch clickable-element" data-finish="space-black" aria-label="Space Black" title="Space Black" style="--swatch:#181a1f;"></button>
-        <button class="finish-swatch active clickable-element" data-finish="silver" aria-label="Silver" title="Silver" style="--swatch:#d8dbe0;"></button>
-        <button class="finish-swatch clickable-element" data-finish="titanium" aria-label="Natural Titanium" title="Natural Titanium" style="--swatch:#8f887d;"></button>
-      </div>
+  <!-- Full-Screen Aubergine-Night Menu Overlay -->
+  <div class="menu-overlay" id="menu-overlay" hidden>
+    <div class="masthead">
+      <span class="masthead-word masthead-word-1">GOVIND</span>
+      <span class="masthead-avatar"><img src="images/profile.jpg" alt="Govind Tripathi emblem" class="emblem-screen"></span>
+      <span class="masthead-word masthead-word-2">TRIPATHI</span>
     </div>
 
-    <div class="hud-group hud-lid">
-      <label class="hud-lbl" for="lid-angle-slider">LID <span id="lid-angle-val">106°</span></label>
-      <input type="range" id="lid-angle-slider" min="0" max="125" value="106" aria-label="Laptop lid angle">
-    </div>
-
-    <div class="hud-group hud-apps">
-      <span class="hud-lbl">OS</span>
-      <div class="chip-bar">
-        <button class="screen-chip active clickable-element" data-screen="browser">WORK</button>
-        <button class="screen-chip clickable-element" data-screen="editor">CODE</button>
-        <button class="screen-chip clickable-element" data-screen="terminal">SHELL</button>
-        <button class="screen-chip clickable-element" data-screen="notes">NOTES</button>
-        <button class="screen-chip clickable-element" data-screen="settings">PREFS</button>
-      </div>
-    </div>
-
-    <div class="hud-actions">
-      <button class="hud-btn clickable-element" id="laptop-sound-btn" aria-pressed="true" title="Toggle tactile SFX">
-        <i class="fa-solid fa-volume-high"></i><span>SFX</span>
+    <div class="menu-close-bar">
+      <button class="chrome-btn clickable-element" id="menu-close-btn" aria-label="Close menu">
+        <span class="grid-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>CLOSE</span>
       </button>
-      <button class="hud-btn clickable-element" id="focus-screen-btn" title="Zoom straight onto display">FOCUS</button>
-      <button class="hud-btn hud-exit clickable-element" id="inspect-exit" aria-label="Exit machine mode">EXIT ×</button>
+      <a href="#connect" class="chrome-btn clickable-element" data-scroll-to="connect">LET'S TALK</a>
+    </div>
+
+    <nav class="menu-tabs" aria-label="Overlay categories">
+      <a href="#work" class="active clickable-element" data-scroll-to="work">WORK</a>
+      <a href="#services" class="clickable-element" data-scroll-to="services">CAPABILITIES</a>
+      <a href="#about" class="clickable-element" data-scroll-to="about">ABOUT</a>
+      <a href="#connect" class="clickable-element" data-scroll-to="connect">CONTACT</a>
+    </nav>
+
+    <div class="menu-links">
+      <a href="#work" class="menu-big-link clickable-element" data-scroll-to="work">
+        <span>Case Studies</span>
+        <span>All 7 live Vercel deployments with real screenshots</span>
+      </a>
+      <a href="#intro" class="menu-big-link clickable-element" id="menu-open-3d">
+        <span>3D Machine</span>
+        <span>Type live inside the rigged MacBook Pro M3</span>
+      </a>
+      <a href="#about" class="menu-big-link clickable-element" data-scroll-to="about">
+        <span>Identity &amp; Telemetry</span>
+        <span>GitHub activity, experience &amp; certifications</span>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-col-left">
+        <span class="font-mono" id="menu-views-readout">-- real views</span>
+        <span>B.Tech CS · India (IST)</span>
+      </div>
+      <div class="footer-social-col">
+        <span class="footer-social-lbl">SOCIAL</span>
+        <div class="social-links-stack">
+          <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="social-chip social-chip-github clickable-element"><i class="fa-brands fa-github"></i> GitHub</a>
+          <a href="https://linkedin.com/in/govind-t-35360a290" target="_blank" rel="noopener noreferrer" class="social-chip social-chip-linkedin clickable-element"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+          <a href="tel:+919699124496" class="social-chip social-chip-call clickable-element"><i class="fa-solid fa-phone"></i> Call</a>
+        </div>
+      </div>
+      <div class="footer-col-right">
+        <span>Available for freelance</span>
+        <span>govindtripathi62@gmail.com</span>
+      </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div class="toast font-mono" id="toast" role="status" aria-live="polite"></div>
+  <main id="page">
+
+    <!-- ================================================================
+         SCENE 1 — SOFT LAVENDER-WHITE HERO + REAL 3D STUDIO STAGE
+         ================================================================ -->
+    <section class="hero" id="intro" data-theme-band="light" aria-label="Govind Tripathi Hero">
+      <!-- Monumental Edge-to-Edge Wordmark -->
+      <div class="masthead">
+        <span class="masthead-word masthead-word-1">GOVIND</span>
+        <button class="masthead-avatar clickable-element" id="hero-emblem-btn" title="Open interactive 3D machine" aria-label="Open interactive 3D machine">
+          <img src="images/profile.jpg" alt="Govind Tripathi" class="emblem-screen">
+        </button>
+        <span class="masthead-word masthead-word-2">TRIPATHI</span>
+      </div>
+
+      <!-- Sculptural Condensed Serif Statement -->
+      <div class="hero-copy-layer">
+        <h1 class="hero-statement">
+          I build digital products for teams that care deeply — and craft the moments that prove it.
+        </h1>
+      </div>
+
+      <!-- Live Interactive 3D MacBook Pro M3 Diorama Stage -->
+      <div class="hero-diorama-wrap" id="scene-3d-wrap">
+        <canvas id="scene-3d-canvas" aria-label="Interactive 3D MacBook Pro studio stage"></canvas>
+        <div class="stage-loader" id="stage-loader">
+          <div class="stage-loader-bar" id="stage-loader-bar"></div>
+          <span id="stage-loader-text">LOADING 3D STUDIO · 0%</span>
+        </div>
+        <button class="hero-3d-pill clickable-element" id="inspect-toggle" aria-pressed="false">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="inspect-toggle-label">Play with 3D Laptop</span>
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Built With Ticker -->
+      <div class="hero-ticker">
+        <span class="ticker-label">STACK &amp; SHIPPED WITH</span>
+        <div class="ticker-row">
+          <span>NEXT.JS</span><span class="ticker-sep">·</span>
+          <span>FASTAPI</span><span class="ticker-sep">·</span>
+          <span>TYPESCRIPT</span><span class="ticker-sep">·</span>
+          <span>SPRING BOOT</span><span class="ticker-sep">·</span>
+          <span>THREE.JS</span><span class="ticker-sep">·</span>
+          <span>PRISMA</span><span class="ticker-sep">·</span>
+          <span>DOCKER</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 2 — DEEP NIGHT CRT SCANLINE MANIFESTO + PIXEL DISSOLVE
+         ================================================================ -->
+    <section class="manifesto" id="manifesto" data-theme-band="dark" aria-label="Engineering Manifesto">
+      <div class="manifesto-telemetry">
+        <div class="tele-col">
+          <span id="manifesto-repos">63 PUBLIC REPOS</span>
+          <span class="tele-sub" id="manifesto-commits">1,190 YEARLY COMMITS</span>
+        </div>
+        <div class="tele-col">
+          <span id="manifesto-time">INDIA · IST --:--</span>
+          <span class="tele-sub">AVAILABLE FOR FREELANCE</span>
+        </div>
+        <div class="tele-col">
+          <span id="manifesto-views">-- REAL VIEWS</span>
+          <span class="tele-sub">LIVE COUNTERAPI</span>
+        </div>
+      </div>
+
+      <div class="manifesto-center" data-reveal>
+        <p class="manifesto-pixel">
+          Clean code solves problems.<br>
+          Living software moves people.<br>
+          <span class="manifesto-highlight">I build both.</span>
+        </p>
+      </div>
+
+      <button class="manifesto-sound-btn clickable-element" id="manifesto-sound-btn" aria-label="Toggle sound effects">
+        <i class="fa-solid fa-volume-high"></i>
+        <span id="manifesto-sound-label">SOUND ON</span>
+      </button>
+
+      <!-- Animated staggered pixel dissolve into #FFFFFF -->
+      <canvas class="pixel-dissolve-canvas" id="pixel-dissolve-canvas" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ================================================================
+         SCENE 3 — PURE WHITE FEATURED CASE STUDIES (ALL 7 LIVE PROJECTS)
+         ================================================================ -->
+    <section class="work-section" id="work" data-theme-band="light" aria-labelledby="work-heading">
+      <div class="section-kicker-row">
+        <h2 class="section-kicker" id="work-heading">Featured Case Studies</h2>
+        <span class="section-kicker-sub">07 Live Deployments · Vercel</span>
+      </div>
+
+      <div class="project-list">
+
+        <!-- 01 Voyage v3 -->
+        <article class="project-entry" data-reveal>
+          <div class="project-meta">
+            <a href="projects/voyage.html" class="project-title clickable-element">Voyage v3 — Autonomous Travel-Risk OS</a>
+            <div class="project-tags">
+              <span>NEXT.JS</span><span>TYPESCRIPT</span><span>PRISMA</span><span>LEAFLET</span><span>CHAKRA-NANO SLM</span>
+            </div>
+            <p class="project-desc">
+              Real-time world news risk monitoring paired with Chakra-Nano (an in-house small language model trained inside the repository), interactive d3-geo/Leaflet maps, and a multilingual voice co-pilot.
+            </p>
+            <div class="project-links">
+              <a href="projects/voyage.html" class="proj-link clickable-element">View Case Study →</a>
+              <a href="https://gaman-chakra.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">Live Site ↗</a>
+              <a href="https://github.com/GovindTripathi22/GamanChakra" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">GitHub</a>
+            </div>
+          </div>
+          <div class="project-showcase">
+            <a href="projects/voyage.html" class="shot-card clickable-element" style="--mat-bg: linear-gradient(135deg, #241038 0%, #6D28FF 62%, #FF7A2F 100%);">
+              <div class="shot-frame"><img src="images/projects/gamanchakra.jpg" alt="Voyage v3 live screenshot" loading="lazy"></div>
+            </a>
+            <a href="projects/voyage.html" class="spec-card clickable-element" style="--tile-bg: #170C2B;">
+              <div class="spec-card-top"><span>01 / 07 · GamanChakra</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <ul class="spec-card-facts">
+                <li>In-house Chakra-Nano SLM advisory scoring</li>
+                <li>Live RSS &amp; fast-xml-parser alert pipeline</li>
+                <li>Offline DRILL fallback &amp; multilingual voice</li>
+              </ul>
+              <div class="spec-card-foot"><span class="spec-card-url">gaman-chakra.vercel.app</span><span>Open →</span></div>
+            </a>
+          </div>
+        </article>
+
+        <!-- 02 PDFZen -->
+        <article class="project-entry" data-reveal>
+          <div class="project-meta">
+            <a href="projects/pdfzen.html" class="project-title clickable-element">PDFZen — 572 Browser Tools Suite</a>
+            <div class="project-tags">
+              <span>JAVASCRIPT</span><span>PWA</span><span>WASM</span><span>SERVICE WORKER</span><span>OMNICONVERT</span>
+            </div>
+            <p class="project-desc">
+              Privacy-first suite running PDF, image, developer, text/LaTeX, audio, and conversion workflows directly inside browser RAM with zero server uploads.
+            </p>
+            <div class="project-links">
+              <a href="projects/pdfzen.html" class="proj-link clickable-element">View Case Study →</a>
+              <a href="https://pdf-m-erger.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">Live Site ↗</a>
+              <a href="https://github.com/GovindTripathi22/PDF-MErger" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">GitHub</a>
+            </div>
+          </div>
+          <div class="project-showcase">
+            <a href="projects/pdfzen.html" class="shot-card clickable-element" style="--mat-bg: linear-gradient(135deg, #0E1F2A 0%, #2563EB 60%, #7C3AED 100%);">
+              <div class="shot-frame"><img src="images/projects/pdfzen.jpg" alt="PDFZen live screenshot" loading="lazy"></div>
+            </a>
+            <a href="projects/pdfzen.html" class="spec-card clickable-element" style="--tile-bg: #12152E;">
+              <div class="spec-card-top"><span>02 / 07 · PDF-MErger</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <ul class="spec-card-facts">
+                <li>572 registered tools (549 active in suite)</li>
+                <li>100% local in-RAM execution, offline PWA</li>
+                <li>jsQR, OmniConvert &amp; automated E2E audits</li>
+              </ul>
+              <div class="spec-card-foot"><span class="spec-card-url">pdf-m-erger.vercel.app</span><span>Open →</span></div>
+            </a>
+          </div>
+        </article>
+
+        <!-- 03 Sahyatri -->
+        <article class="project-entry" data-reveal>
+          <div class="project-meta">
+            <a href="projects/sahyatri.html" class="project-title clickable-element">Sahyatri — Group Travel Operating System</a>
+            <div class="project-tags">
+              <span>NEXT.JS 14</span><span>TYPESCRIPT</span><span>FIREBASE</span><span>TAILWIND</span><span>VOICE COPILOT</span>
+            </div>
+            <p class="project-desc">
+              Collaborative group itinerary planner featuring proactive dietary schedule adaptation, group decision voting, automated debt minimization, and the Sahayak voice copilot.
+            </p>
+            <div class="project-links">
+              <a href="projects/sahyatri.html" class="proj-link clickable-element">View Case Study →</a>
+              <a href="https://travel-os-eight-liard.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">Live Site ↗</a>
+              <a href="https://github.com/GovindTripathi22/Travel-OS" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">GitHub</a>
+            </div>
+          </div>
+          <div class="project-showcase">
+            <a href="projects/sahyatri.html" class="shot-card clickable-element" style="--mat-bg: linear-gradient(135deg, #0D2B24 0%, #10B981 55%, #6D28FF 100%);">
+              <div class="shot-frame"><img src="images/projects/travelos.jpg" alt="Sahyatri live screenshot" loading="lazy"></div>
+            </a>
+            <a href="projects/sahyatri.html" class="spec-card clickable-element" style="--tile-bg: #0E231D;">
+              <div class="spec-card-top"><span>03 / 07 · Travel-OS</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <ul class="spec-card-facts">
+                <li>Firebase Auth &amp; real-time shared timelines</li>
+                <li>Dietary-aware adaptation &amp; group voting</li>
+                <li>Automated splitwise-style debt minimization</li>
+              </ul>
+              <div class="spec-card-foot"><span class="spec-card-url">travel-os-eight-liard.vercel.app</span><span>Open →</span></div>
+            </a>
+          </div>
+        </article>
+
+        <!-- 04 Parishad -->
+        <article class="project-entry" data-reveal>
+          <div class="project-meta">
+            <a href="projects/parishad.html" class="project-title clickable-element">Parishad — Autonomous Company Brain</a>
+            <div class="project-tags">
+              <span>FASTAPI</span><span>PYTHON 3.12</span><span>HYBRID RAG</span><span>SQLALCHEMY</span><span>SHA-256</span>
+            </div>
+            <p class="project-desc">
+              Multi-agent decision ledger that screens incoming updates against official specs using BM25 + TF-IDF Hybrid RAG, a 3-stage Council of Agents, human approval gate, and SHA-256 tamper-evident ledger.
+            </p>
+            <div class="project-links">
+              <a href="projects/parishad.html" class="proj-link clickable-element">View Case Study →</a>
+              <a href="https://parishad.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">Live Site ↗</a>
+              <a href="https://github.com/GovindTripathi22/Parishad" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">GitHub</a>
+            </div>
+          </div>
+          <div class="project-showcase">
+            <a href="projects/parishad.html" class="shot-card clickable-element" style="--mat-bg: linear-gradient(135deg, #0E0720 0%, #5B21B6 58%, #9333EA 100%);">
+              <div class="shot-frame"><img src="images/projects/parishad.jpg" alt="Parishad live screenshot" loading="lazy"></div>
+            </a>
+            <a href="projects/parishad.html" class="spec-card clickable-element" style="--tile-bg: #120926;">
+              <div class="spec-card-top"><span>04 / 07 · Parishad</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <ul class="spec-card-facts">
+                <li>15+ prompt-injection &amp; secret redaction guards</li>
+                <li>3-stage Council of Agents consensus pipeline</li>
+                <li>12 verified end-to-end API health checks</li>
+              </ul>
+              <div class="spec-card-foot"><span class="spec-card-url">parishad.vercel.app</span><span>Open →</span></div>
+            </a>
+          </div>
+        </article>
+
+        <!-- 05 OCMS -->
+        <article class="project-entry" data-reveal>
+          <div class="project-meta">
+            <a href="projects/ocms.html" class="project-title clickable-element">OCMS — Visual 3D Headless CMS</a>
+            <div class="project-tags">
+              <span>NEXT.JS 14</span><span>PRISMA</span><span>BABEL AST</span><span>REACT THREE FIBER</span><span>OCTOKIT</span>
+            </div>
+            <p class="project-desc">
+              Visual content studio for Git repositories combining Babel AST JSX patching, SSRF-safe Cheerio scraping, gltf-transform/meshoptimizer 3D optimization, and direct GitHub PR commits.
+            </p>
+            <div class="project-links">
+              <a href="projects/ocms.html" class="proj-link clickable-element">View Case Study →</a>
+              <a href="https://ocms-one.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">Live Site ↗</a>
+              <a href="https://github.com/GovindTripathi22/OCMS" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">GitHub</a>
+            </div>
+          </div>
+          <div class="project-showcase">
+            <a href="projects/ocms.html" class="shot-card clickable-element" style="--mat-bg: linear-gradient(135deg, #18181B 0%, #4F46E5 60%, #A855F7 100%);">
+              <div class="shot-frame"><img src="images/projects/ocms.jpg" alt="OCMS live screenshot" loading="lazy"></div>
+            </a>
+            <a href="projects/ocms.html" class="spec-card clickable-element" style="--tile-bg: #17132A;">
+              <div class="spec-card-top"><span>05 / 07 · OCMS</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <ul class="spec-card-facts">
+                <li>NextAuth v5 + safe JSX AST code patching</li>
+                <li>Live 3D GLTF asset inspection &amp; compression</li>
+                <li>Commits edits straight back via Octokit</li>
+              </ul>
+              <div class="spec-card-foot"><span class="spec-card-url">ocms-one.vercel.app</span><span>Open →</span></div>
+            </a>
+          </div>
+        </article>
+
+        <!-- 06 GoGo Energy -->
+        <article class="project-entry" data-reveal>
+          <div class="project-meta">
+            <a href="projects/gogo.html" class="project-title clickable-element">GoGo Imperial Energy — Logistics Platform</a>
+            <div class="project-tags">
+              <span>NEXT.JS 16</span><span>AWS S3</span><span>SENDGRID</span><span>JWT / BCRYPT</span><span>EN / FR</span>
+            </div>
+            <p class="project-desc">
+              Bilingual English &amp; French fuel delivery and B2B order portal built for Benin, backed by AWS S3 document uploads, SendGrid notifications, and hardened JWT authentication.
+            </p>
+            <div class="project-links">
+              <a href="projects/gogo.html" class="proj-link clickable-element">View Case Study →</a>
+              <a href="https://gogo-2.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">Live Site ↗</a>
+              <a href="https://github.com/GovindTripathi22/GOGO2" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">GitHub</a>
+            </div>
+          </div>
+          <div class="project-showcase">
+            <a href="projects/gogo.html" class="shot-card clickable-element" style="--mat-bg: linear-gradient(135deg, #2B1206 0%, #EA580C 60%, #F59E0B 100%);">
+              <div class="shot-frame"><img src="images/projects/gogo2.jpg" alt="GoGo Imperial Energy live screenshot" loading="lazy"></div>
+            </a>
+            <a href="projects/gogo.html" class="spec-card clickable-element" style="--tile-bg: #231109;">
+              <div class="spec-card-top"><span>06 / 07 · GOGO2</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <ul class="spec-card-facts">
+                <li>Full bilingual EN/FR customer workflow</li>
+                <li>AWS S3 asset storage &amp; SendGrid alerts</li>
+                <li>Production Next.js 16 + JWT/bcrypt auth</li>
+              </ul>
+              <div class="spec-card-foot"><span class="spec-card-url">gogo-2.vercel.app</span><span>Open →</span></div>
+            </a>
+          </div>
+        </article>
+
+        <!-- 07 Alpha Script -->
+        <article class="project-entry" data-reveal>
+          <div class="project-meta">
+            <a href="projects/alpha-script.html" class="project-title clickable-element">Alpha Script — Water Telemetry &amp; GNN</a>
+            <div class="project-tags">
+              <span>VITE</span><span>LEAFLET</span><span>NODE.JS</span><span>GNN SIMULATOR</span><span>GEOSPATIAL</span>
+            </div>
+            <p class="project-desc">
+              Real-time municipal water distribution telemetry map pairing a fast Vite/Leaflet interface with a Node.js graph neural network simulator backend.
+            </p>
+            <div class="project-links">
+              <a href="projects/alpha-script.html" class="proj-link clickable-element">View Case Study →</a>
+              <a href="https://alpha-script.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">Live Site ↗</a>
+              <a href="https://github.com/GovindTripathi22/ALPHA-SCRIPT" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">GitHub</a>
+            </div>
+          </div>
+          <div class="project-showcase">
+            <a href="projects/alpha-script.html" class="shot-card clickable-element" style="--mat-bg: linear-gradient(135deg, #07202C 0%, #0EA5E9 58%, #6D28FF 100%);">
+              <div class="shot-frame"><img src="images/projects/alphascript.jpg" alt="Alpha Script live screenshot" loading="lazy"></div>
+            </a>
+            <a href="projects/alpha-script.html" class="spec-card clickable-element" style="--tile-bg: #0A1B29;">
+              <div class="spec-card-top"><span>07 / 07 · ALPHA-SCRIPT</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <ul class="spec-card-facts">
+                <li>Node.js gnnSimulator.js streaming engine</li>
+                <li>Interactive geospatial Leaflet node map</li>
+                <li>Real-time pressure &amp; anomaly telemetry</li>
+              </ul>
+              <div class="spec-card-foot"><span class="spec-card-url">alpha-script.vercel.app</span><span>Open →</span></div>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 4 — PHYSICS-DRIVEN CAPABILITIES (Tumbling Grabbable Pills!)
+         ================================================================ -->
+    <section class="services-section" id="services" data-theme-band="light" aria-labelledby="services-heading">
+      <div class="section-kicker-row">
+        <h2 class="section-kicker" id="services-heading">What I Build</h2>
+        <span class="section-kicker-sub">Drag &amp; toss the skills</span>
+      </div>
+
+      <div class="services-grid">
+        <article class="cap-card" data-reveal>
+          <h3 class="cap-title">Frontend</h3>
+          <p class="cap-copy">Interfaces that feel tactile, responsive, and obsessively smooth across every screen size.</p>
+          <div class="pill-arena" data-pills="REACT|v-violet,NEXT.JS|v-night,TYPESCRIPT|v-indigo,TAILWIND|v-lime,ANIMATION|v-night,ACCESSIBILITY|v-violet"></div>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <h3 class="cap-title">Backend &amp; AI</h3>
+          <p class="cap-copy">Reliable APIs, auth flows, databases, and multi-agent RAG pipelines built to ship.</p>
+          <div class="pill-arena" data-pills="SPRING BOOT|v-night,FASTAPI|v-violet,HYBRID RAG|v-lime,POSTGRESQL|v-indigo,NODE.JS|v-night,DOCKER|v-violet"></div>
+        </article>
+
+        <article class="cap-card" data-reveal>
+          <h3 class="cap-title">Creative 3D</h3>
+          <p class="cap-copy">Real-time WebGL hardware, GLB rigging, spatial lighting, and Web Audio micro-FX.</p>
+          <div class="pill-arena" data-pills="THREE.JS|v-lime,WEBGL|v-night,GLTF / GLB|v-violet,SHADERS|v-indigo,WEB AUDIO|v-night,PARALLAX|v-violet"></div>
+        </article>
+      </div>
+
+      <div class="services-cta-wrap">
+        <a href="#connect" class="split-cta clickable-element" data-scroll-to="connect">
+          <span class="split-cta-text">Let's Discuss Your Project</span>
+          <span class="split-cta-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 5 — DEEP NIGHT IDENTITY + IRIDESCENT CD CAROUSEL
+         ================================================================ -->
+    <section class="identity-section" id="about" data-theme-band="dark" aria-labelledby="about-heading">
+      <div class="identity-head" data-reveal>
+        <h2 class="identity-title" id="about-heading">One developer.<br>Obsessed with every detail.</h2>
+        <p class="identity-sub">B.Tech CS student in India shipping working software from Spring Boot APIs to interactive WebGL. Spin the discs below.</p>
+      </div>
+
+      <!-- Iridescent Holographic CD Carousel -->
+      <div class="cd-stage" id="cd-stage">
+        <!-- Disc 0: GitHub Stats -->
+        <div class="cd-disc is-left" data-cd="0" role="button" tabindex="0" aria-label="GitHub Activity Disc">
+          <div class="cd-badge-area">
+            <span class="cd-big-num" id="cd-gh-commits">1,190</span>
+            <span class="cd-note">COMMITS IN LAST YEAR</span>
+          </div>
+          <div class="cd-hub" aria-hidden="true"></div>
+          <div class="cd-content">
+            <span class="cd-name">GitHub Activity</span>
+            <span class="cd-role" id="cd-gh-repos">63 Public Repositories</span>
+            <span class="cd-note">github.com/GovindTripathi22</span>
+          </div>
+        </div>
+
+        <!-- Disc 1 (Center): Govind Portrait (click to flip avatar!) -->
+        <div class="cd-disc is-center" data-cd="1" id="cd-profile-disc" role="button" tabindex="0" aria-label="Govind Tripathi — click to flip avatar">
+          <img id="avatar-img-main" src="images/profile.jpg" alt="Govind Tripathi" class="cd-photo">
+          <img id="avatar-img-alt" src="images/profile_alt.jpg" alt="Ashoka Lion Emblem" class="cd-photo is-alt-photo" hidden>
+          <div class="cd-hub" aria-hidden="true"></div>
+          <div class="cd-content">
+            <span class="cd-name">Govind Tripathi</span>
+            <span class="cd-role">Full-Stack &amp; 3D Developer</span>
+            <span class="cd-note">Click disc to flip emblem</span>
+          </div>
+        </div>
+
+        <!-- Disc 2: Credentials -->
+        <div class="cd-disc is-right" data-cd="2" role="button" tabindex="0" aria-label="Experience and Certifications Disc">
+          <div class="cd-badge-area">
+            <span class="cd-big-num">4×</span>
+            <span class="cd-note">VERIFIED CERTIFICATIONS</span>
+          </div>
+          <div class="cd-hub" aria-hidden="true"></div>
+          <div class="cd-content">
+            <span class="cd-name">Credentials</span>
+            <span class="cd-role">Cisco · NVIDIA · Google</span>
+            <span class="cd-note">Freelance · Oct 2025 – Present</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cd-controls">
+        <button class="cd-arrow clickable-element" id="cd-prev" aria-label="Previous disc"><i class="fa-solid fa-arrow-left"></i></button>
+        <button class="cd-arrow clickable-element" id="cd-next" aria-label="Next disc"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+
+      <!-- Live Heatmap + Experience & Certs -->
+      <div class="telemetry-board" data-reveal>
+        <div class="tele-panel">
+          <div class="tele-panel-head">
+            <span>24-Week GitHub Contributions</span>
+            <strong id="github-contrib-total">Loading…</strong>
+          </div>
+          <div class="github-grid-wrap" id="github-grid-container"></div>
+          <div class="stats-trio">
+            <div class="stat-box"><dt>Public Repos</dt><dd id="stat-gh-repos">63</dd></div>
+            <div class="stat-box"><dt>Yearly Commits</dt><dd id="stat-gh-commits">--</dd></div>
+            <div class="stat-box"><dt>Real Views</dt><dd id="hub-live-views">--</dd></div>
+          </div>
+          <div class="tele-panel-head">
+            <span>Also on GitHub: <a href="https://github.com/GovindTripathi22/Obsidian" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;">Obsidian</a> · <a href="https://github.com/GovindTripathi22/FinRag" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;">FinRag</a> · <a href="https://github.com/GovindTripathi22/DocGuru" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;">DocGuru</a></span>
+            <div class="gh-legend">
+              <span>Less</span>
+              <span class="legend-box lvl-0"></span><span class="legend-box lvl-1"></span><span class="legend-box lvl-2"></span><span class="legend-box lvl-3"></span><span class="legend-box lvl-4"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tele-panel">
+          <div class="tele-panel-head">
+            <span>Experience &amp; Certifications</span>
+            <strong>Oct 2025 – Present</strong>
+          </div>
+          <ul class="exp-bullets">
+            <li>• Full-stack freelance apps with React, Next.js &amp; Spring Boot.</li>
+            <li>• Cut REST query execution time by 40% via indexing &amp; caching.</li>
+            <li>• Real-time collaboration with Socket.IO, WebSockets &amp; Docker CI.</li>
+          </ul>
+          <div class="exp-certs-list">
+            <div class="ec-row"><strong>CCNA Cyber Ops</strong><span>Cisco · 2025</span></div>
+            <div class="ec-row"><strong>Deep Learning Fundamentals</strong><span>NVIDIA DLI · 2024</span></div>
+            <div class="ec-row"><strong>Google AI &amp; Machine Learning</strong><span>Google · 2024</span></div>
+            <div class="ec-row"><strong>JavaScript Essentials</strong><span>Cisco · 2024</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 6 — SIGNATURE ELECTRIC-VIOLET FOOTER
+         ================================================================ -->
+    <footer class="site-footer" id="connect" data-theme-band="dark">
+      <div class="footer-cta-block" data-reveal>
+        <h2 class="footer-serif">Have an idea?<br>Get in touch</h2>
+        <div class="footer-contact-links">
+          <button id="copy-email-btn" class="clickable-element" title="Click to copy email">GOVINDTRIPATHI62@GMAIL.COM</button>
+          <a href="tel:+919699124496" class="clickable-element">+91 96991 24496</a>
+        </div>
+      </div>
+
+      <!-- Massive Two-Line Electric Violet Wordmark -->
+      <div class="footer-wordmark" aria-hidden="true">
+        <div class="fw-line">GOVIND</div>
+        <div class="fw-line">
+          <span class="fw-avatar"><img src="images/profile.jpg" alt="" class="emblem-screen"></span>
+          <span>TRIPATHI</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-col-left">
+          <button class="footer-clock clickable-element" id="live-time" title="Switch IST / GMT">IST: --:--:--</button>
+          <span id="visitor-count">-- real views</span>
+          <span>"Talk is cheap. Show me the code." — Linus Torvalds</span>
+        </div>
+
+        <div class="footer-social-col">
+          <span class="footer-social-lbl">SOCIAL</span>
+          <div class="social-links-stack">
+            <a href="https://github.com/GovindTripathi22" target="_blank" rel="noopener noreferrer" class="social-chip social-chip-github clickable-element">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="https://linkedin.com/in/govind-t-35360a290" target="_blank" rel="noopener noreferrer" class="social-chip social-chip-linkedin clickable-element">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="tel:+919699124496" class="social-chip social-chip-call clickable-element">
+              <i class="fa-solid fa-phone"></i> Call
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col-right footer-credit">
+          <span>3D: MacBook Pro M3 by <a href="https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4" target="_blank" rel="noopener noreferrer">jackbaeten</a> (CC-BY 4.0)</span>
+          <span>Rigged by <a href="https://github.com/william-laverty/rigged-macbook-3d" target="_blank" rel="noopener noreferrer">William Laverty</a> (MIT)</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Interactive 3D Machine Fullscreen HUD -->
+  <div class="machine-hud" id="inspector-controls" hidden>
+    <div class="hud-group">
+      <span>FINISH</span>
+      <button class="finish-swatch clickable-element" data-finish="space-black" aria-label="Space Black" style="--swatch:#191624;"></button>
+      <button class="finish-swatch active clickable-element" data-finish="silver" aria-label="Silver" style="--swatch:#e4e2ec;"></button>
+      <button class="finish-swatch clickable-element" data-finish="titanium" aria-label="Titanium" style="--swatch:#9890a3;"></button>
+    </div>
+    <div class="hud-group">
+      <label for="lid-angle-slider">LID <span id="lid-angle-val">106°</span></label>
+      <input type="range" id="lid-angle-slider" min="0" max="125" value="106">
+    </div>
+    <div class="chip-bar">
+      <button class="screen-chip active clickable-element" data-screen="browser">WORK</button>
+      <button class="screen-chip clickable-element" data-screen="editor">CODE</button>
+      <button class="screen-chip clickable-element" data-screen="terminal">SHELL</button>
+      <button class="screen-chip clickable-element" data-screen="notes">NOTES</button>
+      <button class="screen-chip clickable-element" data-screen="settings">PREFS</button>
+    </div>
+    <div class="hud-group">
+      <button class="hud-btn clickable-element" id="laptop-sound-btn" aria-pressed="true"><i class="fa-solid fa-volume-high"></i> SFX</button>
+      <button class="hud-btn clickable-element" id="focus-screen-btn">FOCUS</button>
+      <button class="hud-btn hud-exit clickable-element" id="inspect-exit">DONE ×</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script type="module" src="app.js"></script>
 </body>
