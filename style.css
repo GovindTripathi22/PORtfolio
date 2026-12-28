@@ -1133,7 +1133,8 @@ body.inspect-mode .chapter-rail {
   .stack-panel .sub-section { gap: 0.42rem; }
   .connect-panel { width: min(640px, 100%); padding: 2.75rem; }
 
-  .project-thumb { display: none; }
+  /* Show crisp compact real live screenshot directly on desktop cards alongside the 3D laptop! */
+  .project-thumb { display: block; aspect-ratio: 16 / 9; max-height: 185px; }
 
   .footer-inner {
     flex-direction: row;
