@@ -14,7 +14,6 @@ const PROJECT_PAGES = {
   sahyatri: 'projects/sahyatri.html',
   parishad: 'projects/parishad.html',
   ocms: 'projects/ocms.html',
-  gogo: 'projects/gogo.html',
   alpha: 'projects/alpha-script.html'
 };
 
@@ -199,10 +198,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- Dynamic Floating Chrome Color Inversion (Light vs Dark bands) ----
   const bands = document.querySelectorAll('[data-theme-band]');
+  const heroMasthead = document.querySelector('.hero .masthead');
   function updateChromeTheme() {
     if (!floatingChrome) return;
     const y = window.scrollY;
-    floatingChrome.classList.toggle('hero-docked', y < 60);
+    const dockLimit = heroMasthead ? Math.max(40, heroMasthead.offsetHeight + heroMasthead.offsetTop - 8) : 60;
+    floatingChrome.classList.toggle('hero-docked', y < dockLimit * 0.55);
     const probeY = y + 36;
     let isDark = false;
     bands.forEach((b) => {

@@ -72,7 +72,7 @@
     <div class="menu-links">
       <a href="#work" class="menu-big-link clickable-element" data-scroll-to="work">
         <span>Case Studies</span>
-        <span>All 7 live Vercel deployments with real screenshots</span>
+        <span>All 6 live Vercel deployments with real screenshots</span>
       </a>
       <a href="#intro" class="menu-big-link clickable-element" id="menu-open-3d">
         <span>3D Machine</span>
@@ -133,6 +133,10 @@
           <div class="stage-loader-bar" id="stage-loader-bar"></div>
           <span id="stage-loader-text">LOADING 3D STUDIO · 0%</span>
         </div>
+      </div>
+
+      <!-- CTA pill placed cleanly BELOW the 3D canvas (never overlaps trackpad) -->
+      <div class="hero-3d-cta-row">
         <button class="hero-3d-pill clickable-element" id="inspect-toggle" aria-pressed="false">
           <span class="live-dot" aria-hidden="true"></span>
           <span id="inspect-toggle-label">Play with 3D Laptop</span>
@@ -192,12 +196,12 @@
     </section>
 
     <!-- ================================================================
-         SCENE 3 — PURE WHITE FEATURED CASE STUDIES (ALL 7 LIVE PROJECTS)
+         SCENE 3 — PURE WHITE FEATURED CASE STUDIES (ALL 6 LIVE PROJECTS)
          ================================================================ -->
     <section class="work-section" id="work" data-theme-band="light" aria-labelledby="work-heading">
       <div class="section-kicker-row">
         <h2 class="section-kicker" id="work-heading">Featured Case Studies</h2>
-        <span class="section-kicker-sub">07 Live Deployments · Vercel</span>
+        <span class="section-kicker-sub">06 Live Deployments · Vercel</span>
       </div>
 
       <div class="project-list">
@@ -223,7 +227,7 @@
               <div class="shot-frame"><img src="images/projects/gamanchakra.jpg" alt="Voyage v3 live screenshot" loading="lazy"></div>
             </a>
             <a href="projects/voyage.html" class="spec-card clickable-element" style="--tile-bg: #170C2B;">
-              <div class="spec-card-top"><span>01 / 07 · GamanChakra</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <div class="spec-card-top"><span>01 / 06 · GamanChakra</span><span class="live-pill"><span class="dot"></span>Live</span></div>
               <ul class="spec-card-facts">
                 <li>In-house Chakra-Nano SLM advisory scoring</li>
                 <li>Live RSS &amp; fast-xml-parser alert pipeline</li>
@@ -255,7 +259,7 @@
               <div class="shot-frame"><img src="images/projects/pdfzen.jpg" alt="PDFZen live screenshot" loading="lazy"></div>
             </a>
             <a href="projects/pdfzen.html" class="spec-card clickable-element" style="--tile-bg: #12152E;">
-              <div class="spec-card-top"><span>02 / 07 · PDF-MErger</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <div class="spec-card-top"><span>02 / 06 · PDF-MErger</span><span class="live-pill"><span class="dot"></span>Live</span></div>
               <ul class="spec-card-facts">
                 <li>572 registered tools (549 active in suite)</li>
                 <li>100% local in-RAM execution, offline PWA</li>
@@ -287,7 +291,7 @@
               <div class="shot-frame"><img src="images/projects/travelos.jpg" alt="Sahyatri live screenshot" loading="lazy"></div>
             </a>
             <a href="projects/sahyatri.html" class="spec-card clickable-element" style="--tile-bg: #0E231D;">
-              <div class="spec-card-top"><span>03 / 07 · Travel-OS</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <div class="spec-card-top"><span>03 / 06 · Travel-OS</span><span class="live-pill"><span class="dot"></span>Live</span></div>
               <ul class="spec-card-facts">
                 <li>Firebase Auth &amp; real-time shared timelines</li>
                 <li>Dietary-aware adaptation &amp; group voting</li>
@@ -319,7 +323,7 @@
               <div class="shot-frame"><img src="images/projects/parishad.jpg" alt="Parishad live screenshot" loading="lazy"></div>
             </a>
             <a href="projects/parishad.html" class="spec-card clickable-element" style="--tile-bg: #120926;">
-              <div class="spec-card-top"><span>04 / 07 · Parishad</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <div class="spec-card-top"><span>04 / 06 · Parishad</span><span class="live-pill"><span class="dot"></span>Live</span></div>
               <ul class="spec-card-facts">
                 <li>15+ prompt-injection &amp; secret redaction guards</li>
                 <li>3-stage Council of Agents consensus pipeline</li>
@@ -351,7 +355,7 @@
               <div class="shot-frame"><img src="images/projects/ocms.jpg" alt="OCMS live screenshot" loading="lazy"></div>
             </a>
             <a href="projects/ocms.html" class="spec-card clickable-element" style="--tile-bg: #17132A;">
-              <div class="spec-card-top"><span>05 / 07 · OCMS</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <div class="spec-card-top"><span>05 / 06 · OCMS</span><span class="live-pill"><span class="dot"></span>Live</span></div>
               <ul class="spec-card-facts">
                 <li>NextAuth v5 + safe JSX AST code patching</li>
                 <li>Live 3D GLTF asset inspection &amp; compression</li>
@@ -362,39 +366,7 @@
           </div>
         </article>
 
-        <!-- 06 GoGo Energy -->
-        <article class="project-entry" data-reveal>
-          <div class="project-meta">
-            <a href="projects/gogo.html" class="project-title clickable-element">GoGo Imperial Energy — Logistics Platform</a>
-            <div class="project-tags">
-              <span>NEXT.JS 16</span><span>AWS S3</span><span>SENDGRID</span><span>JWT / BCRYPT</span><span>EN / FR</span>
-            </div>
-            <p class="project-desc">
-              Bilingual English &amp; French fuel delivery and B2B order portal built for Benin, backed by AWS S3 document uploads, SendGrid notifications, and hardened JWT authentication.
-            </p>
-            <div class="project-links">
-              <a href="projects/gogo.html" class="proj-link clickable-element">View Case Study →</a>
-              <a href="https://gogo-2.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">Live Site ↗</a>
-              <a href="https://github.com/GovindTripathi22/GOGO2" target="_blank" rel="noopener noreferrer" class="proj-link proj-link-muted clickable-element">GitHub</a>
-            </div>
-          </div>
-          <div class="project-showcase">
-            <a href="projects/gogo.html" class="shot-card clickable-element" style="--mat-bg: linear-gradient(135deg, #2B1206 0%, #EA580C 60%, #F59E0B 100%);">
-              <div class="shot-frame"><img src="images/projects/gogo2.jpg" alt="GoGo Imperial Energy live screenshot" loading="lazy"></div>
-            </a>
-            <a href="projects/gogo.html" class="spec-card clickable-element" style="--tile-bg: #231109;">
-              <div class="spec-card-top"><span>06 / 07 · GOGO2</span><span class="live-pill"><span class="dot"></span>Live</span></div>
-              <ul class="spec-card-facts">
-                <li>Full bilingual EN/FR customer workflow</li>
-                <li>AWS S3 asset storage &amp; SendGrid alerts</li>
-                <li>Production Next.js 16 + JWT/bcrypt auth</li>
-              </ul>
-              <div class="spec-card-foot"><span class="spec-card-url">gogo-2.vercel.app</span><span>Open →</span></div>
-            </a>
-          </div>
-        </article>
-
-        <!-- 07 Alpha Script -->
+        <!-- 06 Alpha Script -->
         <article class="project-entry" data-reveal>
           <div class="project-meta">
             <a href="projects/alpha-script.html" class="project-title clickable-element">Alpha Script — Water Telemetry &amp; GNN</a>
@@ -415,7 +387,7 @@
               <div class="shot-frame"><img src="images/projects/alphascript.jpg" alt="Alpha Script live screenshot" loading="lazy"></div>
             </a>
             <a href="projects/alpha-script.html" class="spec-card clickable-element" style="--tile-bg: #0A1B29;">
-              <div class="spec-card-top"><span>07 / 07 · ALPHA-SCRIPT</span><span class="live-pill"><span class="dot"></span>Live</span></div>
+              <div class="spec-card-top"><span>06 / 06 · ALPHA-SCRIPT</span><span class="live-pill"><span class="dot"></span>Live</span></div>
               <ul class="spec-card-facts">
                 <li>Node.js gnnSimulator.js streaming engine</li>
                 <li>Interactive geospatial Leaflet node map</li>

@@ -16,8 +16,7 @@ const PROJECTS = [
   { id: 'sahyatri', code: '03', name: 'Sahyatri',     repo: 'Travel-OS',    stack: 'Next.js 14 · Firebase',     url: 'travel-os-eight-liard.vercel.app', img: 'images/projects/travelos.jpg' },
   { id: 'parishad', code: '04', name: 'Parishad',     repo: 'Parishad',     stack: 'FastAPI · Hybrid RAG',      url: 'parishad.vercel.app',              img: 'images/projects/parishad.jpg' },
   { id: 'ocms',     code: '05', name: 'OCMS',         repo: 'OCMS',         stack: 'Next.js · R3F · Babel AST', url: 'ocms-one.vercel.app',              img: 'images/projects/ocms.jpg' },
-  { id: 'gogo',     code: '06', name: 'GoGo Energy',  repo: 'GOGO2',        stack: 'Next.js 16 · AWS S3 · JWT', url: 'gogo-2.vercel.app',                img: 'images/projects/gogo2.jpg' },
-  { id: 'alpha',    code: '07', name: 'Alpha Script', repo: 'ALPHA-SCRIPT', stack: 'Vite · Leaflet · GNN Sim',  url: 'alpha-script.vercel.app',          img: 'images/projects/alphascript.jpg' }
+  { id: 'alpha',    code: '06', name: 'Alpha Script', repo: 'ALPHA-SCRIPT', stack: 'Vite · Leaflet · GNN Sim',  url: 'alpha-script.vercel.app',          img: 'images/projects/alphascript.jpg' }
 ];
 
 const CODE_SNIPPETS = {
@@ -317,20 +316,20 @@ export function initPortfolioScene(callbacks = {}) {
       sCtx.fillRect(0, bodyY, railW, H - bodyY);
 
       PROJECTS.forEach((p, idx) => {
-        const ry = bodyY + 18 + idx * 92;
+        const ry = bodyY + 26 + idx * 102;
         const sel = idx === activeProjectIdx;
         if (sel) {
           sCtx.fillStyle = violet;
-          sCtx.beginPath(); sCtx.roundRect(14, ry, railW - 28, 74, 14); sCtx.fill();
+          sCtx.beginPath(); sCtx.roundRect(14, ry, railW - 28, 82, 14); sCtx.fill();
         }
         sCtx.fillStyle = sel ? 'rgba(255,255,255,0.75)' : violet;
         sCtx.font = '700 14px "IBM Plex Mono", monospace';
-        sCtx.fillText(p.code, 34, ry + 29);
+        sCtx.fillText(p.code, 34, ry + 31);
         sCtx.fillStyle = sel ? '#FFFFFF' : ink;
         sCtx.font = '800 22px "Plus Jakarta Sans", sans-serif';
-        sCtx.fillText(p.name, 34, ry + 56);
+        sCtx.fillText(p.name, 34, ry + 60);
         hitZones.push({
-          x: 14, y: ry, w: railW - 28, h: 74,
+          x: 14, y: ry, w: railW - 28, h: 82,
           action: () => { activeProjectIdx = idx; onKeySound('mouse'); renderScreen(); }
         });
       });
@@ -581,10 +580,11 @@ export function initPortfolioScene(callbacks = {}) {
     const w = wrap.clientWidth || window.innerWidth;
     const h = wrap.clientHeight || window.innerHeight;
     const aspect = w / Math.max(1, h);
-    if (aspect < 0.85) return inspectMode ? (focusedView ? 6.4 : 11.4) : 13.0;
-    if (aspect < 1.35) return inspectMode ? (focusedView ? 4.4 : 7.0) : 7.9;
-    if (aspect < 2.2)  return inspectMode ? (focusedView ? 4.15 : 6.4) : 7.1;
-    return inspectMode ? (focusedView ? 4.15 : 6.4) : 6.4;
+    if (aspect < 0.85) return inspectMode ? (focusedView ? 6.8 : 11.8) : 13.6;
+    if (aspect < 1.1)  return inspectMode ? (focusedView ? 5.6 : 9.4) : 10.6;
+    if (aspect < 1.45) return inspectMode ? (focusedView ? 4.8 : 7.8) : 8.5;
+    if (aspect < 2.2)  return inspectMode ? (focusedView ? 4.35 : 6.7) : 7.5;
+    return inspectMode ? (focusedView ? 4.35 : 6.7) : 6.9;
   }
 
   function resize() {
