@@ -171,16 +171,24 @@ document.addEventListener('DOMContentLoaded', () => {
   lidSlider?.addEventListener('input', () => sceneApi?.setLidAngle(Number(lidSlider.value)));
   screenChips.forEach((c) => c.addEventListener('click', () => { sceneApi?.setScreen(c.dataset.screen); syncAppChip(c.dataset.screen); }));
 
-  // ---- Full-Screen Menu Overlay ----
+  // ---- Full-Screen Menu Overlay (smooth open & close transition) ----
+  let menuHideTimer = null;
   function setMenuOpen(open) {
     if (!menuOverlay) return;
-    menuOverlay.hidden = !open;
+    clearTimeout(menuHideTimer);
     document.body.classList.toggle('menu-open', open);
     menuToggle?.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open || document.body.classList.contains('inspect-mode') ? 'hidden' : '';
+    if (open) {
+      menuOverlay.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => menuOverlay.classList.add('is-open')));
+    } else {
+      menuOverlay.classList.remove('is-open');
+      menuHideTimer = setTimeout(() => { if (!document.body.classList.contains('menu-open')) menuOverlay.hidden = true; }, 360);
+    }
     playLaptopSfx(open ? 'app' : 'mouse');
   }
-  menuToggle?.addEventListener('click', () => setMenuOpen(menuOverlay?.hidden));
+  menuToggle?.addEventListener('click', () => setMenuOpen(!menuOverlay?.classList.contains('is-open')));
   menuCloseBtn?.addEventListener('click', () => setMenuOpen(false));
 
   // Smooth Scroll Links
@@ -413,18 +421,27 @@ document.addEventListener('DOMContentLoaded', () => {
     d.addEventListener('click', () => {
       if (i !== cdIdx) { cdIdx = i; renderCDs(); playLaptopSfx('mouse'); }
       else if (i === 1) {
-        altOn = !altOn;
-        if (avatarMain) avatarMain.hidden = altOn;
-        if (avatarAlt) avatarAlt.hidden = !altOn;
+        d.classList.remove('is-flipping');
+        void d.offsetWidth;
+        d.classList.add('is-flipping');
+        setTimeout(() => {
+          altOn = !altOn;
+          if (avatarMain) avatarMain.hidden = altOn;
+          if (avatarAlt) avatarAlt.hidden = !altOn;
+        }, 160);
         playLaptopSfx('app');
       }
     });
   });
 
-  // Scroll Reveal
+  // Scroll Reveal (unobserves once visible for zero flicker & crisp staggered reveals)
   const revealObs = new IntersectionObserver(
-    (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-visible'); }),
-    { threshold: 0.08 }
+    (entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-visible');
+      revealObs.unobserve(e.target);
+    }),
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
   );
   document.querySelectorAll('[data-reveal]').forEach((el) => revealObs.observe(el));
 
@@ -537,7 +554,8 @@ document.addEventListener('DOMContentLoaded', () => {
         label = new Date(items[i].date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       }
       sum += count;
-      cell.className = `contrib-cell lvl-${lvl}`;
+      cell.className = `contrib-cell lvl-${lvl} is-entering`;
+      cell.style.setProperty('--cell-d', `${Math.min(i * 4, 480)}ms`);
       cell.title = label ? `${count} commit${count === 1 ? '' : 's'} on ${label}` : '';
       grid.appendChild(cell);
     }
@@ -550,6 +568,88 @@ document.addEventListener('DOMContentLoaded', () => {
     const c = document.getElementById('cd-gh-commits'); if (c) c.textContent = display;
     const d = document.getElementById('manifesto-commits'); if (d) d.textContent = `${display} YEARLY COMMITS`;
   }
+
+  // ---- Scroll Progress Hairline + Silky Parallax (rAF-throttled) ----
+  const scrollProgressEl = document.getElementById('scroll-progress');
+  const heroCopyLayer = document.querySelector('.hero-copy-layer');
+  const parallaxImgs = Array.from(document.querySelectorAll('.shot-frame img'));
+  let scrollRaf = 0;
+
+  function updateScrollEffects() {
+    scrollRaf = 0;
+    const y = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrollProgressEl) {
+      scrollProgressEl.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll)).toFixed(4)})`;
+    }
+    if (reducedMotion) return;
+
+    // Gentle hero headline depth drift on scroll
+    if (heroCopyLayer && y < window.innerHeight * 0.95) {
+      const p = y / window.innerHeight;
+      heroCopyLayer.style.transform = `translate3d(0, ${(p * -28).toFixed(1)}px, 0)`;
+      heroCopyLayer.style.opacity = String(Math.max(0.15, 1 - p * 1.15).toFixed(3));
+    }
+
+    // Subtle internal parallax inside clipped project screenshot frames
+    const vh = window.innerHeight;
+    parallaxImgs.forEach((img) => {
+      const rect = img.parentElement.getBoundingClientRect();
+      if (rect.bottom < -60 || rect.top > vh + 60) return;
+      const ratio = (rect.top + rect.height / 2 - vh / 2) / (vh / 2 + rect.height / 2);
+      const shift = Math.max(-12, Math.min(12, ratio * 12));
+      img.style.transform = `scale(1.06) translate3d(0, ${shift.toFixed(1)}px, 0)`;
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollEffects);
+  }, { passive: true });
+  updateScrollEffects();
+
+  // ---- Subtle Magnetic Hover Pull (Desktop Fine Pointer Only) ----
+  if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.split-cta, .hero-3d-pill, .cd-arrow, .masthead-avatar').forEach((node) => {
+      node.addEventListener('pointermove', (e) => {
+        const r = node.getBoundingClientRect();
+        const mx = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        const my = ((e.clientY - r.top) / r.height - 0.5) * 8;
+        node.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
+      });
+      node.addEventListener('pointerleave', () => {
+        node.style.transform = '';
+      });
+    });
+  }
+
+  // ---- Smooth Count-Up Helper for Live Telemetry ----
+  function animateCounter(el, targetNum) {
+    if (!el || reducedMotion || Number.isNaN(targetNum)) return;
+    const duration = 900;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(targetNum * eased).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Trigger count-up once when telemetry board enters viewport
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      countObs.unobserve(entry.target);
+      ['stat-gh-repos', 'stat-gh-commits', 'hub-live-views'].forEach((id) => {
+        const node = document.getElementById(id);
+        const val = node ? parseInt(node.textContent.replace(/,/g, ''), 10) : NaN;
+        if (!Number.isNaN(val) && val > 0) animateCounter(node, val);
+      });
+    });
+  }, { threshold: 0.25 });
+  const teleBoard = document.querySelector('.telemetry-board');
+  if (teleBoard) countObs.observe(teleBoard);
 
   fetchGithubProfile();
   drawContributions();

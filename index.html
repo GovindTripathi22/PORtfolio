@@ -31,6 +31,9 @@
 </head>
 <body>
 
+  <!-- Smooth Electric-Violet Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Dynamic Floating Chrome (inverts ink across Light / Dark scenes) -->
   <header class="floating-chrome hero-docked" id="floating-chrome">
     <button class="chrome-btn clickable-element" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
@@ -163,7 +166,7 @@
          SCENE 2 — DEEP NIGHT CRT SCANLINE MANIFESTO + PIXEL DISSOLVE
          ================================================================ -->
     <section class="manifesto" id="manifesto" data-theme-band="dark" aria-label="Engineering Manifesto">
-      <div class="manifesto-telemetry">
+      <div class="manifesto-telemetry" data-reveal>
         <div class="tele-col">
           <span id="manifesto-repos">63 PUBLIC REPOS</span>
           <span class="tele-sub" id="manifesto-commits">1,190 YEARLY COMMITS</span>
@@ -191,6 +194,9 @@
         <span id="manifesto-sound-label">SOUND ON</span>
       </button>
 
+      <!-- Subtle moving CRT scan beam -->
+      <div class="manifesto-scanbeam" aria-hidden="true"></div>
+
       <!-- Animated staggered pixel dissolve into #FFFFFF -->
       <canvas class="pixel-dissolve-canvas" id="pixel-dissolve-canvas" aria-hidden="true"></canvas>
     </section>
@@ -199,7 +205,7 @@
          SCENE 3 — PURE WHITE FEATURED CASE STUDIES (ALL 6 LIVE PROJECTS)
          ================================================================ -->
     <section class="work-section" id="work" data-theme-band="light" aria-labelledby="work-heading">
-      <div class="section-kicker-row">
+      <div class="section-kicker-row" data-reveal>
         <h2 class="section-kicker" id="work-heading">Featured Case Studies</h2>
         <span class="section-kicker-sub">06 Live Deployments · Vercel</span>
       </div>
@@ -405,7 +411,7 @@
          SCENE 4 — PHYSICS-DRIVEN CAPABILITIES (Tumbling Grabbable Pills!)
          ================================================================ -->
     <section class="services-section" id="services" data-theme-band="light" aria-labelledby="services-heading">
-      <div class="section-kicker-row">
+      <div class="section-kicker-row" data-reveal>
         <h2 class="section-kicker" id="services-heading">What I Build</h2>
         <span class="section-kicker-sub">Drag &amp; toss the skills</span>
       </div>
@@ -430,7 +436,7 @@
         </article>
       </div>
 
-      <div class="services-cta-wrap">
+      <div class="services-cta-wrap" data-reveal>
         <a href="#connect" class="split-cta clickable-element" data-scroll-to="connect">
           <span class="split-cta-text">Let's Discuss Your Project</span>
           <span class="split-cta-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
@@ -448,7 +454,7 @@
       </div>
 
       <!-- Iridescent Holographic CD Carousel -->
-      <div class="cd-stage" id="cd-stage">
+      <div class="cd-stage" id="cd-stage" data-reveal>
         <!-- Disc 0: GitHub Stats -->
         <div class="cd-disc is-left" data-cd="0" role="button" tabindex="0" aria-label="GitHub Activity Disc">
           <div class="cd-badge-area">
@@ -490,7 +496,7 @@
         </div>
       </div>
 
-      <div class="cd-controls">
+      <div class="cd-controls" data-reveal>
         <button class="cd-arrow clickable-element" id="cd-prev" aria-label="Previous disc"><i class="fa-solid fa-arrow-left"></i></button>
         <button class="cd-arrow clickable-element" id="cd-next" aria-label="Next disc"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
@@ -551,7 +557,7 @@
       </div>
 
       <!-- Massive Two-Line Electric Violet Wordmark -->
-      <div class="footer-wordmark" aria-hidden="true">
+      <div class="footer-wordmark" id="footer-wordmark" data-reveal aria-hidden="true">
         <div class="fw-line">GOVIND</div>
         <div class="fw-line">
           <span class="fw-avatar"><img src="images/profile.jpg" alt="" class="emblem-screen"></span>
